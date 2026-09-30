@@ -461,22 +461,28 @@ export default function Admin() {
 
   const deleteProject = async (id: string) => {
     try {
-      const { error } = await supabase
-        .from('projects')
-        .delete()
-        .eq('id', id);
+      const admin_code = localStorage.getItem('admin_code') || accessCode;
+      if (!admin_code) {
+        throw new Error('Admin access required. Please log in to the admin panel again.');
+      }
 
-      if (error) throw error;
-      await loadProjects();
+      const { data: fnData, error: fnError } = await supabase.functions.invoke('admin-projects', {
+        body: { action: 'delete', id, admin_code },
+      });
+
+      if (fnError) throw fnError;
+      if (fnData?.error) throw new Error(fnData.error);
+
+      setProjects((prev) => prev.filter((p) => p.id !== id));
       toast({
         title: 'Success',
         description: 'Project deleted successfully.',
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error deleting project:', error);
       toast({
         title: 'Error',
-        description: 'Failed to delete project.',
+        description: error?.message || 'Failed to delete project.',
         variant: 'destructive',
       });
     }

@@ -29,7 +29,7 @@ serve(async (req) => {
       });
     }
 
-    if (!action || !['insert', 'update'].includes(action)) {
+    if (!action || !['insert', 'update', 'delete'].includes(action)) {
       return new Response(JSON.stringify({ error: 'Invalid action' }), {
         status: 400,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -67,6 +67,23 @@ serve(async (req) => {
         .single();
       if (error) throw error;
       return new Response(JSON.stringify({ success: true, project: updated }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    if (action === 'delete') {
+      if (!id) {
+        return new Response(JSON.stringify({ error: 'Missing id for delete' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      const { error } = await supabase
+        .from('projects')
+        .delete()
+        .eq('id', id);
+      if (error) throw error;
+      return new Response(JSON.stringify({ success: true, id }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
