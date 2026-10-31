@@ -8,6 +8,71 @@ import { Calendar, Building2, Users, CheckCircle, Phone, MessageCircle, Star, Lo
 import { useProjects } from "@/hooks/useVideos";
 import OptimizedImage from '@/components/OptimizedImage';
 
+const SITE_URL = "https://www.khandelwaldistributors.com";
+
+interface Project {
+  id: string;
+  title: string;
+  description?: string | null;
+  project_type?: string | null;
+  capacity?: string | null;
+  completion_year?: number | null;
+  client?: string | null;
+  location?: string | null;
+  image_url?: string | null;
+  project_url?: string | null;
+  rating?: number | null;
+}
+
+// Schema.org has no "Project" type, so a portfolio of completed works maps to
+// CollectionPage + ItemList of CreativeWork. Each item links back to the business
+// (@id #business, defined in index.html) and to the client organisation via `about`.
+const buildProjectsJsonLd = (projects: Project[]) => ({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITE_URL}/projects#webpage`,
+      "url": `${SITE_URL}/projects`,
+      "name": "Our Projects - HVAC Installation Portfolio",
+      "description":
+        "Portfolio of commercial, industrial and residential HVAC installation projects delivered by Khandelwal Distributors across Bareilly and Uttar Pradesh.",
+      "isPartOf": { "@id": `${SITE_URL}/#website` },
+      "about": { "@id": `${SITE_URL}/#business` },
+      "mainEntity": { "@id": `${SITE_URL}/projects#itemlist` },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${SITE_URL}/projects#breadcrumb`,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${SITE_URL}/` },
+        { "@type": "ListItem", "position": 2, "name": "Projects", "item": `${SITE_URL}/projects` },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_URL}/projects#itemlist`,
+      "name": "HVAC Installation Projects",
+      "numberOfItems": projects.length,
+      "itemListOrder": "https://schema.org/ItemListUnordered",
+      "itemListElement": projects.map((project, index) => {
+        const work: Record<string, unknown> = {
+          "@type": "CreativeWork",
+          "name": project.title,
+          "creator": { "@id": `${SITE_URL}/#business` },
+        };
+        if (project.description) work.description = project.description;
+        if (project.image_url) work.image = project.image_url;
+        if (project.completion_year) work.dateCreated = String(project.completion_year);
+        if (project.location) work.locationCreated = { "@type": "Place", "name": project.location };
+        if (project.client) work.about = { "@type": "Organization", "name": project.client };
+        if (project.project_type) work.keywords = project.project_type;
+        return { "@type": "ListItem", "position": index + 1, "item": work };
+      }),
+    },
+  ],
+});
+
 const Projects = () => {
   const { data: projects, isLoading, error } = useProjects();
 
@@ -39,7 +104,8 @@ const Projects = () => {
         <title>Our Projects - HVAC Installation Portfolio | Professional Air Conditioning Services</title>
         <meta name="description" content="Explore our comprehensive portfolio of successful HVAC installations across commercial, industrial, and residential projects. Quality air conditioning solutions delivered." />
         <meta name="keywords" content="HVAC projects, air conditioning installation, commercial AC projects, industrial cooling, residential HVAC" />
-        <link rel="canonical" href="/projects" />
+        <link rel="canonical" href={`${SITE_URL}/projects`} />
+        <script type="application/ld+json">{JSON.stringify(buildProjectsJsonLd(projects ?? []))}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">

@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import bda from "@/assets/clients/bda.jpeg";
 import blagro from "@/assets/clients/blagro.png";
 import clGuptaExports from "@/assets/clients/clguptaexports.jpeg";
@@ -31,9 +32,36 @@ const clients: Client[] = [
   { name: "SSVGI", logo: ssvgi },
 ];
 
+const SITE_URL = "https://www.khandelwaldistributors.com";
+
+// Structured data: the organisations we have delivered HVAC/engineering work for.
+// Note: Schema.org has no "client" property; an ItemList of Organization entities is
+// the standards-compliant way to expose this. Rendered once (the marquee repeats visually).
+const clientsJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Our Clients",
+  "description":
+    "Organisations across government, defence, industry, hospitality and education that Khandelwal Distributors has delivered HVAC and engineering solutions for.",
+  "numberOfItems": clients.length,
+  "itemListOrder": "https://schema.org/ItemListUnordered",
+  "itemListElement": clients.map((client, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "item": {
+      "@type": "Organization",
+      "name": client.name,
+      "logo": client.logo.startsWith("http") ? client.logo : `${SITE_URL}${client.logo}`,
+    },
+  })),
+};
+
 const ClientLogos = () => {
   return (
     <section className="py-16 bg-background overflow-hidden">
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(clientsJsonLd)}</script>
+      </Helmet>
       <div className="container mx-auto px-4">
         <div className="text-center mb-12 animate-fade-in-up">
           <h2 className="text-3xl font-bold mb-4">
