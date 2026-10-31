@@ -24,3 +24,9 @@ dist-ssr
 *.sw?
 
 .env
+
+# Generated brochure artifacts and downloaded images
+scripts/brochure.html
+scripts/brochure.pdf
+scripts/download-project-images.sh
+scripts/project-images/
