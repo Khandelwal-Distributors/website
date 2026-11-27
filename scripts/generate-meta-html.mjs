@@ -175,7 +175,7 @@ function generateHtml(baseHtml, { path, title, description, image }) {
   );
   html = replaceMeta(html, 'name', 'twitter:title', title);
   html = replaceMeta(html, 'name', 'twitter:image', image);
-  // fix typo ' twitter: description' that exists in index.html
+  // tolerant of stray whitespace in the attribute name
   html = html.replace(
     /<meta\s[^>]*name="\s*twitter:\s*description"[\s\S]*?\/>/u,
     `<meta name="twitter:description" content="${esc(description)}" />`
