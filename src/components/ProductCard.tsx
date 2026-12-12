@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Star, MessageCircle, ShoppingCart, Zap, Shield, Wind } from 'lucide-react';
+import { Star, ShoppingCart, Zap, Shield, Wind } from 'lucide-react';
 import type { Product } from '@/hooks/useProducts';
 import OptimizedImage from '@/components/OptimizedImage';
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 interface ProductCardProps {
   product: Product;
@@ -73,10 +74,12 @@ export default function ProductCard({ product, onBuyNow, disableSchema = false, 
           </div>
 
           {/* Rating data */}
+          {product.review_count > 0 && (
           <div itemProp="aggregateRating" itemScope itemType="https://schema.org/AggregateRating" style={{ display: 'none' }}>
             <meta itemProp="ratingValue" content={product.star_rating.toString()} />
             <meta itemProp="reviewCount" content={product.review_count.toString()} />
           </div>
+          )}
         </>
       )}
 
@@ -114,6 +117,7 @@ export default function ProductCard({ product, onBuyNow, disableSchema = false, 
             <Badge variant="outline" className="font-medium" itemProp="brand">
               {product.brand}
             </Badge>
+            {product.review_count > 0 && (
             <div className="flex items-center gap-2">
               <div className="flex items-center">
                 {renderStars(product.star_rating)}
@@ -122,6 +126,7 @@ export default function ProductCard({ product, onBuyNow, disableSchema = false, 
                 ({product.review_count})
               </span>
             </div>
+            )}
           </div>
 
           {/* Product Name */}
@@ -204,7 +209,7 @@ export default function ProductCard({ product, onBuyNow, disableSchema = false, 
               onClick={handleWhatsApp}
               className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white hover:text-white border-green-600 hover:border-green-700"
             >
-              <MessageCircle className="h-4 w-4" />
+              <WhatsAppIcon className="h-4 w-4" />
               WhatsApp
             </Button>
             {product.in_stock ? (

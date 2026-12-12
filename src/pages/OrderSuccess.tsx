@@ -4,7 +4,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Phone, MessageCircle, Home, ShoppingCart } from 'lucide-react';
+import { CheckCircle, Phone, Home, ShoppingCart } from 'lucide-react';
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 export default function OrderSuccess() {
   const location = useLocation();
@@ -111,7 +112,7 @@ export default function OrderSuccess() {
                   Call Us
                 </Button>
                 <Button variant="outline" onClick={() => window.open('https://wa.me/919084417884?text=Hello, I have a query regarding my recent order.', '_blank')} className="bg-green-600 text-white border-green-600 hover:bg-green-700">
-                  <MessageCircle className="mr-2 h-4 w-4" />
+                  <WhatsAppIcon className="mr-2 h-4 w-4" />
                   WhatsApp
                 </Button>
               </div>

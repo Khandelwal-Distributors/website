@@ -40,7 +40,7 @@ export default function Shop() {
   const { data: brands = [] } = useBrands();
 
   // Filter brands to match home page showcase - all 8 brands
-  const featuredBrandNames = ["Daikin", "Mitsubishi Heavy", "Carrier", "Voltas", "Amstrad", "Midea", "Godrej", "Cruise"];
+  const featuredBrandNames = ["Daikin", "Mitsubishi Heavy", "Carrier", "Voltas", "Midea", "Godrej", "Cruise"];
   const filteredBrands = brands.filter(brand => featuredBrandNames.includes(brand.name));
 
   const handleSearch = (e: React.FormEvent) => {
@@ -95,7 +95,7 @@ export default function Shop() {
     <>
       <Helmet>
         <title>AC Shopping - Best Air Conditioners Online | Khandelwal Distributors</title>
-        <meta name="description" content="Shop for the best air conditioners and HVAC products online. Wide range of Split, Window, Cassette, Ductable & Tower ACs in 1 ton, 1.5 ton, 2 ton from top brands like Daikin, Carrier, Mitsubishi Heavy. Free installation & warranty. Browse through products like water coolers, dispensers, chest freezers, Alkaline RO, etc. from premium brands like ElanPro, Usha and ZeroB" />
+        <meta name="description" content="Buy ACs online with free delivery across UP: split, window, cassette, ductable and tower ACs from Daikin, Haier, Midea and more, with installation." />
         <meta name="keywords" content="air conditioner, AC, split AC, window AC, cassette AC, ductable AC, tower AC, inverter AC, 1 ton AC, 1.5 ton AC, 2 ton AC, Daikin, Carrier, Mitsubishi Heavy, Voltas, Godrej, buy AC online, HVAC products, water cooler, deep freezer, alkaline RO" />
         <link rel="canonical" href="https://www.khandelwaldistributors.com/shop" />
 
@@ -186,11 +186,13 @@ export default function Shop() {
                   "availability": product.is_available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
                   "itemCondition": "https://schema.org/NewCondition"
                 },
-                "aggregateRating": {
-                  "@type": "AggregateRating",
-                  "ratingValue": product.star_rating,
-                  "reviewCount": product.review_count
-                }
+                ...(product.review_count > 0 ? {
+                  "aggregateRating": {
+                    "@type": "AggregateRating",
+                    "ratingValue": product.star_rating,
+                    "reviewCount": product.review_count
+                  }
+                } : {})
               }))
             })}
           </script>

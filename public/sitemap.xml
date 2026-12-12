@@ -30,6 +30,62 @@
     <priority>0.8</priority>
   </url>
   
+  <!-- Jobs -->
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/hvac-technician</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/hvac-project-engineer</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/project-supervisor-vrv-chiller</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/mep-specialist</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/computer-operator</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/sales-executive-ac-retail</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/field-sales-executive-hvac-projects</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/sales-executive-marketing-tele-sales</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
   <!-- Product Category Pages -->
   <url>
     <loc>https://www.khandelwaldistributors.com/products/inverter-split-ac</loc>

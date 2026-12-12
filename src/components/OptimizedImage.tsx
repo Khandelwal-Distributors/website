@@ -78,7 +78,8 @@ const OptimizedImage = ({
           } ${className}`}
         loading={priority ? 'eager' : loading}
         decoding="async"
-        fetchPriority={priority ? 'high' : 'auto'}
+        // React 18 only knows the lowercase attribute
+        {...{ fetchpriority: priority ? 'high' : 'auto' }}
         onLoad={handleLoad}
         onError={handleError}
       />

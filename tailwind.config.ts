@@ -18,7 +18,28 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				sans: ['Inter', 'system-ui', 'sans-serif'],
+				display: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
+				mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+			},
 			colors: {
+				kd: {
+					navy: 'hsl(var(--kd-navy))',
+					'navy-2': 'hsl(var(--kd-navy-2))',
+					ink: 'hsl(var(--kd-ink))',
+					body: 'hsl(var(--kd-body))',
+					soft: 'hsl(var(--kd-soft))',
+					chip: 'hsl(var(--kd-chip))',
+					blue: 'hsl(var(--kd-blue))',
+					orange: 'hsl(var(--kd-orange))',
+					sky: 'hsl(var(--kd-sky))',
+					green: 'hsl(var(--kd-green))',
+					red: 'hsl(var(--kd-red))',
+					'on-navy': 'hsl(var(--kd-on-navy))',
+					'on-navy-muted': 'hsl(var(--kd-on-navy-muted))',
+					'eyebrow-dark': 'hsl(var(--kd-eyebrow-dark))',
+				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

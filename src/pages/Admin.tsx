@@ -9,13 +9,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Trash2, Edit, Plus, Video, Package, FolderOpen, Save, ShoppingCart, Download } from 'lucide-react';
+import { Trash2, Edit, Plus, Video, Package, FolderOpen, Save, ShoppingCart, Download, Users } from 'lucide-react';
+import ApplicationsPanel from '@/components/admin/ApplicationsPanel';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Product, useBrands } from '@/hooks/useProducts';
 import { Switch } from '@/components/ui/switch';
 
-const ADMIN_CODE = 'HVAC2024';
 
 interface VideoContent {
   id: string;
@@ -93,9 +93,13 @@ export default function Admin() {
   const { toast } = useToast();
   const { data: brands } = useBrands();
 
-  const handleLogin = (e: React.FormEvent) => {
+  // The code is checked on the server (admin-applications "verify"), never in the browser bundle.
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (accessCode === ADMIN_CODE) {
+    const { data, error } = await supabase.functions.invoke('admin-applications', {
+      body: { action: 'verify', admin_code: accessCode },
+    });
+    if (!error && data?.success) {
       setIsAuthenticated(true);
       localStorage.setItem('admin_authenticated', 'true');
       localStorage.setItem('admin_code', accessCode);
@@ -706,7 +710,7 @@ export default function Admin() {
 
         <div className="container mx-auto px-4 py-8">
           <Tabs defaultValue="videos" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-5">
               <TabsTrigger value="videos" className="flex items-center gap-2">
                 <Video className="h-4 w-4" />
                 Videos
@@ -722,6 +726,10 @@ export default function Admin() {
               <TabsTrigger value="orders" className="flex items-center gap-2">
                 <ShoppingCart className="h-4 w-4" />
                 Orders
+              </TabsTrigger>
+              <TabsTrigger value="applications" className="flex items-center gap-2">
+                <Users className="h-4 w-4" />
+                Applications
               </TabsTrigger>
             </TabsList>
 
@@ -1241,6 +1249,9 @@ export default function Admin() {
                   </div>
                 )}
               </div>
+            </TabsContent>
+            <TabsContent value="applications" className="space-y-6">
+              <ApplicationsPanel />
             </TabsContent>
           </Tabs>
         </div>

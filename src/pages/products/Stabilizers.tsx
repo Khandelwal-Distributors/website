@@ -3,11 +3,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Phone, ArrowLeft, Shield, Zap, Activity, AlertTriangle, Home, Building, Hotel, Factory, Hospital, MessageCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { Phone, ArrowLeft, Shield, Zap, Activity, AlertTriangle, Home, Building, Hotel, Factory, Hospital, ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 import inverterSplitAc from "@/assets/inverter-split-ac.jpg";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 const Stabilizers = () => {
     const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -198,7 +199,7 @@ const Stabilizers = () => {
                                 className="bg-green-600 text-white border-green-600 hover:bg-green-700"
                                 onClick={() => window.open("https://wa.me/917017497935?text=Hello, I need information about Stabilizers in Bareilly", "_blank")}
                             >
-                                <MessageCircle className="h-5 w-5" />
+                                <WhatsAppIcon className="h-5 w-5" />
                                 WhatsApp
                             </Button>
                         </div>
@@ -419,7 +420,7 @@ const Stabilizers = () => {
                                     className="bg-green-600 text-white border-green-600 hover:bg-green-700"
                                     onClick={() => window.open("https://wa.me/917017497935?text=Hello, I need a stabilizer quote", "_blank")}
                                 >
-                                    <MessageCircle className="h-5 w-5" />
+                                    <WhatsAppIcon className="h-5 w-5" />
                                     WhatsApp Us
                                 </Button>
                             </div>

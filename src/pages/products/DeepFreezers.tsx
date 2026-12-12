@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import YouTubeVideos from "@/components/YouTubeVideos";
-import { Phone, ArrowLeft, Thermometer, Snowflake, Shield, Zap, Building, Hotel, Factory, Hospital, UtensilsCrossed, Coffee, IceCream, MessageCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { Phone, ArrowLeft, Thermometer, Snowflake, Shield, Zap, Building, Hotel, Factory, Hospital, UtensilsCrossed, Coffee, IceCream, ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
@@ -18,6 +18,7 @@ import softyMachineImg from "@/assets/equipment/softy-machine.jpg";
 import prepTableImg from "@/assets/equipment/prep-table.jpg";
 import dishwasherImg from "@/assets/equipment/dishwasher.jpg";
 import barCoolerImg from "@/assets/equipment/bar-cooler.jpg";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 const DeepFreezers = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -248,7 +249,7 @@ const DeepFreezers = () => {
                 Get Best Price Quote
               </Button>
               <Button variant="outline" size="default" className="w-full sm:w-auto bg-green-600 text-white border-green-600 hover:bg-green-700" onClick={() => window.open('https://wa.me/919084417884?text=Hello, I need information about Kitchen & Restaurant Equipment in Bareilly', '_blank')}>
-                <MessageCircle className="h-4 w-4 md:h-5 md:w-5" />
+                <WhatsAppIcon className="h-4 w-4 md:h-5 md:w-5" />
                 WhatsApp
               </Button>
             </div>
@@ -389,7 +390,7 @@ const DeepFreezers = () => {
                   <span className="text-sm md:text-base">Call: +91-90844-17884</span>
                 </Button>
                 <Button variant="outline" size="default" className="w-full sm:w-auto bg-transparent border-white text-white hover:bg-white/10" onClick={() => window.open('https://wa.me/919084417884?text=Hello, I need information about Kitchen Equipment', '_blank')}>
-                  <MessageCircle className="h-4 w-4 md:h-5 md:w-5" />
+                  <WhatsAppIcon className="h-4 w-4 md:h-5 md:w-5" />
                   <span className="text-sm md:text-base">WhatsApp Us</span>
                 </Button>
               </div>

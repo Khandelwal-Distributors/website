@@ -1,266 +1,168 @@
-import { Phone, Mail, MapPin, Star, Facebook, Instagram, Linkedin } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { SITE } from "@/lib/site";
+import { BRANDS, DISCIPLINES, IconTile } from "@/components/kd";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+
+// Tightly cropped logo, so the white tile needs little padding.
+const LOGO = "/kd-logo.webp";
+
+const linkCls = "text-kd-on-navy-muted transition-colors hover:text-white";
 
 const Footer = () => {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-card border-t border-border">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-5 gap-8">
+    <footer className="kd-grid-bg text-kd-on-navy">
+      {/* Four-discipline colour band */}
+      <div className="grid h-2 grid-cols-4" aria-hidden="true">
+        <i className="bg-kd-blue" />
+        <i className="bg-kd-orange" />
+        <i className="bg-kd-sky" />
+        <i className="bg-kd-green" />
+      </div>
+
+      <div className="container mx-auto px-4 pb-10 pt-16 md:pt-20">
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr]">
+          {/* Brand block */}
           <div>
-            <h3 className="font-bold text-lg text-primary mb-4">Khandelwal Distributors</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Your trusted partner for all HVAC and air conditioning needs.
-              Authorized dealer for premium brands with expert installation and service.
+            <div className="inline-flex rounded-xl bg-white px-4 py-3">
+              <img src={LOGO} alt="Khandelwal Distributors" className="h-12 w-auto md:h-14" loading="lazy" />
+            </div>
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-kd-on-navy-muted">
+              HVAC contractor and authorised dealer delivering design, supply, installation and maintenance across West UP
+              for more than 25 years.
             </p>
-            <div className="flex items-center gap-1 text-sm">
-              <Star className="h-4 w-4 text-accent-warm fill-current" />
-              <span>25+ Years of Excellence</span>
-            </div>
-            <div className="flex items-center gap-3 mt-4">
-              <a 
-                href="https://www.facebook.com/khandelwaldistributor" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://www.instagram.com/kd.bly" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a 
-                href="https://www.linkedin.com/company/khandelwal-distributors" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-            </div>
-          </div>
+            <p className="kd-mono mt-6 text-kd-eyebrow-dark">Authorised Daikin Solution Plaza</p>
 
-          <div>
-            <h4 className="font-semibold mb-4">Our Brands</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/brands/daikin" className="text-muted-foreground hover:text-primary transition-colors">
-                  Daikin (VRV Systems)
-                </Link>
-              </li>
-              <li>
-                <Link to="/brands/mitsubishi-heavy" className="text-muted-foreground hover:text-primary transition-colors">
-                  Mitsubishi Heavy
-                </Link>
-              </li>
-              <li>
-                <Link to="/brands/carrier" className="text-muted-foreground hover:text-primary transition-colors">
-                  Carrier
-                </Link>
-              </li>
-              <li>
-                <Link to="/brands/amstrad" className="text-muted-foreground hover:text-primary transition-colors">
-                  Amstrad
-                </Link>
-              </li>
-              <li>
-                <Link to="/brands/midea" className="text-muted-foreground hover:text-primary transition-colors">
-                  Midea
-                </Link>
-              </li>
-              <li>
-                <Link to="/brands/godrej" className="text-muted-foreground hover:text-primary transition-colors">
-                  Godrej
-                </Link>
-              </li>
-              <li>
-                <Link to="/brands/cruise" className="text-muted-foreground hover:text-primary transition-colors">
-                  Cruise
-                </Link>
-              </li>
-              <li>
-                <Link to="/brands/voltas" className="text-muted-foreground hover:text-primary transition-colors">
-                  Voltas
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4">Residential Products</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/products/inverter-split-ac" className="text-muted-foreground hover:text-primary transition-colors">
-                  Inverter Split AC
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/non-inverter-split-ac" className="text-muted-foreground hover:text-primary transition-colors">
-                  Non-Inverter Split AC
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/window-ac" className="text-muted-foreground hover:text-primary transition-colors">
-                  Window AC
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/portable-ac" className="text-muted-foreground hover:text-primary transition-colors">
-                  Portable AC
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/water-cooler" className="text-muted-foreground hover:text-primary transition-colors">
-                  Water Coolers
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/air-purifier" className="text-muted-foreground hover:text-primary transition-colors">
-                  Air Purifiers & Water Softeners
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/alkaline-ro" className="text-muted-foreground hover:text-primary transition-colors">
-                  Alkaline RO Systems
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/solar-water-heater" className="text-muted-foreground hover:text-primary transition-colors">
-                  Solar Water Heaters
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4">Commercial Products</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link to="/products/vrv-system" className="text-muted-foreground hover:text-primary transition-colors">
-                  VRV Systems
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/cassette-ac" className="text-muted-foreground hover:text-primary transition-colors">
-                  Cassette AC
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/ductable-ac" className="text-muted-foreground hover:text-primary transition-colors">
-                  Ductable AC
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/floor-standing-ac" className="text-muted-foreground hover:text-primary transition-colors">
-                  Floor Standing AC
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/chiller-system" className="text-muted-foreground hover:text-primary transition-colors">
-                  Chiller Systems
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/ahu-system" className="text-muted-foreground hover:text-primary transition-colors">
-                  AHU Systems
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/heat-pump" className="text-muted-foreground hover:text-primary transition-colors">
-                  Heat Pumps
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/ventilation-hrv" className="text-muted-foreground hover:text-primary transition-colors">
-                  Ventilation & HRV
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/cold-room" className="text-muted-foreground hover:text-primary transition-colors">
-                  Cold Rooms
-                </Link>
-              </li>
-              <li>
-                <Link to="/products/deep-freezers" className="text-muted-foreground hover:text-primary transition-colors">
-                  Deep Freezers
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-semibold mb-4">Contact Info</h4>
-            <div className="space-y-3 text-sm">
-              <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-primary flex-shrink-0" />
-                <a href="tel:+917017497935" className="text-muted-foreground hover:text-primary">
-                  +91 7017497935
-                </a>
-              </div>
-              <div className="flex items-start gap-2">
-                <Mail className="h-4 w-4 text-primary flex-shrink-0 mt-1" />
-                <a href="mailto:info@khandelwaldistributors.com" className="text-muted-foreground hover:text-primary break-all">
-                  admin@khandelwaldistributors.com
-                </a>
-              </div>
-              <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-primary flex-shrink-0 mt-1" />
-                <span className="text-muted-foreground">
-                  G-35, MCI Plaza, Mission Market, Civil Lines, Bareilly<br />
-                  Bahadurganj Road, Sadar Bazar, Shahjahanpur
+            <ul className="mt-6 grid gap-3 text-[15px]">
+              <li className="flex items-start gap-3">
+                <Phone className="mt-1 h-4 w-4 flex-none text-kd-sky" aria-hidden="true" />
+                <span>
+                  <span className="kd-mono block text-[10px] text-kd-on-navy-muted">Projects &amp; VRV sales</span>
+                  <a href={`tel:${SITE.phone.tel}`} className="font-mono font-semibold text-white hover:text-kd-sky">
+                    {SITE.phone.display}
+                  </a>
+                  {" · "}
+                  <a href={`tel:${SITE.phoneAlt.tel}`} className="font-mono font-semibold text-white hover:text-kd-sky">
+                    {SITE.phoneAlt.display}
+                  </a>
                 </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Phone className="mt-1 h-4 w-4 flex-none text-kd-sky" aria-hidden="true" />
+                <span>
+                  <span className="kd-mono block text-[10px] text-kd-on-navy-muted">Service &amp; AMC</span>
+                  <a href={`tel:${SITE.service.tel}`} className="font-mono font-semibold text-white hover:text-kd-sky">
+                    {SITE.service.display}
+                  </a>
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <WhatsAppIcon className="h-4 w-4 flex-none text-kd-green" aria-hidden="true" />
+                <a href={SITE.whatsapp.url} target="_blank" rel="noopener noreferrer" className="font-mono font-semibold text-white hover:text-kd-green">
+                  {SITE.whatsapp.display}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="h-4 w-4 flex-none text-kd-sky" aria-hidden="true" />
+                <a href={`mailto:${SITE.email}`} className={`${linkCls} break-all`}>
+                  {SITE.email}
+                </a>
+              </li>
+              {SITE.offices.map((o) => (
+                <li key={o.city} className="flex items-start gap-3">
+                  <MapPin className="mt-1 h-4 w-4 flex-none text-kd-sky" aria-hidden="true" />
+                  <span className="text-kd-on-navy-muted">
+                    <b className="font-semibold text-white">{o.city}</b>: {o.address.replace(`, ${o.city}`, "")}
+                    {" · "}
+                    <a href={`tel:${o.phone.tel}`} className="whitespace-nowrap font-mono text-white hover:text-kd-sky">
+                      {o.phone.display}
+                    </a>
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 flex items-center gap-3">
+              {[
+                { href: SITE.social.facebook, label: "Facebook", Icon: Facebook },
+                { href: SITE.social.instagram, label: "Instagram", Icon: Instagram },
+                { href: SITE.social.linkedin, label: "LinkedIn", Icon: Linkedin },
+              ].map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="grid h-10 w-10 place-items-center rounded-lg border border-white/15 text-kd-on-navy transition-colors hover:border-white/40 hover:text-white"
+                >
+                  <Icon className="h-[18px] w-[18px]" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Link columns */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+            {DISCIPLINES.map((d) => (
+              <div key={d.id}>
+                <div className="mb-4 flex items-center gap-2.5">
+                  <IconTile icon={d.icon} tone={d.tone} size="sm" />
+                  <h4 className="font-display text-base font-bold text-white">{d.name}</h4>
+                </div>
+                <ul className="grid gap-2 text-sm">
+                  {d.categories.map((c) => (
+                    <li key={c.path}>
+                      <Link to={c.path} className={linkCls}>
+                        {c.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
+            ))}
+
+            <div>
+              <h4 className="kd-mono mb-4 text-kd-eyebrow-dark">Brands</h4>
+              <ul className="grid gap-2 text-sm">
+                {BRANDS.map((b) => (
+                  <li key={b.path}>
+                    <Link to={b.path} className={linkCls}>
+                      {b.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="mt-6">
-              <h5 className="font-semibold mb-2 text-sm">Quick Links</h5>
-              <ul className="space-y-1 text-sm">
-                <li>
-                  <Link to="/products" className="text-muted-foreground hover:text-primary transition-colors">
-                    All Products
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/projects" className="text-muted-foreground hover:text-primary transition-colors">
-                    Our Projects
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/privacy-policy" className="text-muted-foreground hover:text-primary transition-colors">
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/terms-and-conditions" className="text-muted-foreground hover:text-primary transition-colors">
-                    Terms & Conditions
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/refund-policy" className="text-muted-foreground hover:text-primary transition-colors">
-                    Refund Policy
-                  </Link>
-                </li>
+            <div>
+              <h4 className="kd-mono mb-4 text-kd-eyebrow-dark">Company</h4>
+              <ul className="grid gap-2 text-sm">
+                <li><Link to="/projects" className={linkCls}>Our Projects</Link></li>
+                <li><Link to="/products" className={linkCls}>All Products</Link></li>
+                <li><Link to="/shop" className={linkCls}>Shop Online</Link></li>
+                <li><Link to="/blogs" className={linkCls}>Blogs</Link></li>
+                <li><Link to="/jobs" className={linkCls}>Careers</Link></li>
+                <li><Link to="/orders" className={linkCls}>Track Orders</Link></li>
               </ul>
+            </div>
+
+            <div className="col-span-2">
+              <h4 className="kd-mono mb-4 text-kd-eyebrow-dark">Find us on</h4>
+              <p className="text-sm text-kd-on-navy-muted">Listed on GeM (Government e-Marketplace) · JustDial · IndiaMART</p>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-border mt-8 pt-6 text-center">
-          <p className="text-sm text-muted-foreground">
-            © 2024 Khandelwal Distributors. All rights reserved. |
-            <span className="text-primary"> Licensed HVAC Contractor</span> |
-            <span className="text-accent-warm"> Authorized Dealer</span> |
-            <Link to="/privacy-policy" className="hover:text-primary transition-colors"> Privacy Policy</Link> |
-            <Link to="/terms-and-conditions" className="hover:text-primary transition-colors"> Terms & Conditions</Link> |
-            <Link to="/refund-policy" className="hover:text-primary transition-colors"> Refund Policy</Link>
-          </p>
+        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] text-kd-on-navy-muted md:flex-row md:items-center md:justify-between">
+          <p>© {year} Khandelwal Distributors. All rights reserved.</p>
+          <nav className="flex flex-wrap gap-x-5 gap-y-1" aria-label="Legal">
+            <Link to="/privacy-policy" className={linkCls}>Privacy Policy</Link>
+            <Link to="/terms-and-conditions" className={linkCls}>Terms &amp; Conditions</Link>
+            <Link to="/refund-policy" className={linkCls}>Refund Policy</Link>
+          </nav>
         </div>
       </div>
     </footer>

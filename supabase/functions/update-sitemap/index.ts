@@ -43,6 +43,62 @@ serve(async (req) => {
     <priority>1.0</priority>
   </url>
   
+  <!-- Jobs -->
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs</loc>
+    <lastmod>${formatDate(new Date().toISOString())}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/hvac-technician</loc>
+    <lastmod>${formatDate(new Date().toISOString())}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/hvac-project-engineer</loc>
+    <lastmod>${formatDate(new Date().toISOString())}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/project-supervisor-vrv-chiller</loc>
+    <lastmod>${formatDate(new Date().toISOString())}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/mep-specialist</loc>
+    <lastmod>${formatDate(new Date().toISOString())}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/computer-operator</loc>
+    <lastmod>${formatDate(new Date().toISOString())}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/sales-executive-ac-retail</loc>
+    <lastmod>${formatDate(new Date().toISOString())}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/field-sales-executive-hvac-projects</loc>
+    <lastmod>${formatDate(new Date().toISOString())}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.khandelwaldistributors.com/jobs/sales-executive-marketing-tele-sales</loc>
+    <lastmod>${formatDate(new Date().toISOString())}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  
   <!-- Main Pages -->
   <url>
     <loc>https://www.khandelwaldistributors.com/products</loc>

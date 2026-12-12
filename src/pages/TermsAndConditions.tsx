@@ -11,7 +11,7 @@ const TermsAndConditions = () => {
     "description": "Terms and Conditions for Khandelwal Distributors - HVAC and Air Conditioning Solutions Provider",
     "url": "https://www.khandelwaldistributors.com/terms-and-conditions",
     "publisher": {
-      "@id": "https://www.khandelwaldistributors.com/#organization"
+      "@id": "https://www.khandelwaldistributors.com/#business"
     }
   };
 

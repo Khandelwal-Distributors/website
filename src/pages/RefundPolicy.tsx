@@ -11,7 +11,7 @@ const RefundPolicy = () => {
     "description": "Refund and Return Policy for Khandelwal Distributors - HVAC and Air Conditioning Solutions",
     "url": "https://www.khandelwaldistributors.com/refund-policy",
     "publisher": {
-      "@id": "https://www.khandelwaldistributors.com/#organization"
+      "@id": "https://www.khandelwaldistributors.com/#business"
     }
   };
 

@@ -3,6 +3,7 @@ import { Play, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRef } from "react";
 import { useVideos } from "@/hooks/useVideos";
+import { SectionHeading } from "@/components/kd";
 
 interface YouTubeVideosProps {
   category?: string;
@@ -34,20 +35,9 @@ const YouTubeVideos = ({
   };
 
   return (
-    <section className="py-16 bg-muted/30">
+    <section className="bg-kd-soft py-10 md:py-24">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            {title.includes('Expert Videos') ? (
-              <>Watch Our <span className="text-primary">Expert Videos</span></>
-            ) : (
-              title
-            )}
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {description}
-          </p>
-        </div>
+        <SectionHeading eyebrow="Videos" title={title} lead={description} />
 
         <div className="relative">
           {videos.length > 0 && (
@@ -88,13 +78,13 @@ const YouTubeVideos = ({
                         className="w-full h-48 object-cover rounded-t-lg"
                       />
                       <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300 rounded-t-lg flex items-center justify-center">
-                        <div className="bg-primary text-primary-foreground rounded-full w-16 h-16 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <div className="bg-kd-orange text-white rounded-full w-16 h-16 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                           <Play className="h-6 w-6 ml-1" />
                         </div>
                       </div>
                     </div>
                     <div className="p-4">
-                      <h3 className="font-semibold text-lg mb-2">{video.title}</h3>
+                      <h3 className="font-display font-bold text-lg text-kd-ink mb-2">{video.title}</h3>
                       <Button 
                         variant="outline" 
                         size="sm" 

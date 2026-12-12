@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import BlogCard from '@/components/BlogCard';
 import { useBlogs } from '@/hooks/useBlogs';
 import { Book, TrendingUp } from 'lucide-react';
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 export default function Blogs() {
   const { data: blogs, isLoading } = useBlogs();
@@ -173,8 +174,9 @@ export default function Blogs() {
                 href="https://wa.me/919084417884"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center bg-white/10 backdrop-blur-sm text-white px-8 py-3 rounded-md font-semibold hover:bg-white/20 transition-colors border border-white/30"
+                className="inline-flex items-center justify-center bg-white/10 backdrop-blur-sm text-white px-8 py-3 rounded-md font-semibold hover:bg-white/20 transition-colors border border-white/30 gap-2"
               >
+                <WhatsAppIcon className="h-5 w-5" />
                 WhatsApp Us
               </a>
             </div>

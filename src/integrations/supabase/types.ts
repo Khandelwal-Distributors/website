@@ -238,6 +238,66 @@ export type Database = {
         }
         Relationships: []
       }
+      job_applications: {
+        Row: {
+          city: string | null
+          created_at: string
+          email: string | null
+          experience_years: number | null
+          id: string
+          job_slug: string
+          job_title: string
+          message: string | null
+          name: string
+          notes: string | null
+          phone: string
+          resume_name: string | null
+          resume_parsed: Json | null
+          resume_path: string | null
+          source: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          city?: string | null
+          created_at?: string
+          email?: string | null
+          experience_years?: number | null
+          id?: string
+          job_slug: string
+          job_title: string
+          message?: string | null
+          name: string
+          notes?: string | null
+          phone: string
+          resume_name?: string | null
+          resume_parsed?: Json | null
+          resume_path?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          city?: string | null
+          created_at?: string
+          email?: string | null
+          experience_years?: number | null
+          id?: string
+          job_slug?: string
+          job_title?: string
+          message?: string | null
+          name?: string
+          notes?: string | null
+          phone?: string
+          resume_name?: string | null
+          resume_parsed?: Json | null
+          resume_path?: string | null
+          source?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       projects: {
         Row: {
           capacity: string | null

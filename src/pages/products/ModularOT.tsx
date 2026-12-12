@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Phone, MessageCircle, CheckCircle2, Shield, Award, Clock, ArrowLeft, ChevronDown, ChevronUp } from "lucide-react";
+import { Phone, CheckCircle2, Shield, Award, Clock, ArrowLeft, ChevronDown, ChevronUp } from "lucide-react";
 import YouTubeVideos from "@/components/YouTubeVideos";
 import { Link } from "react-router-dom";
 import { useState } from "react";
@@ -23,6 +23,7 @@ import flooringImg from "@/assets/ot-flooring.jpg";
 import pressureDampersImg from "@/assets/ot-pressure-damper.webp";
 import instrumentStorageImg from "@/assets/ot-instrument-storage.jpg";
 import otHeroBg from "@/assets/ot-hero-bg.jpg";
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 const ModularOT = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -421,7 +422,7 @@ const ModularOT = () => {
                   onClick={handleWhatsApp}
                   className="gap-2 bg-green-600 hover:bg-green-700 text-white"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <WhatsAppIcon className="w-5 h-5" />
                   WhatsApp Quote
                 </Button>
               </div>
@@ -677,7 +678,7 @@ const ModularOT = () => {
                 Call Now: +91 7017497935
               </Button>
               <Button size="lg" variant="outline" onClick={handleWhatsApp} className="gap-2">
-                <MessageCircle className="w-5 h-5" />
+                <WhatsAppIcon className="w-5 h-5" />
                 WhatsApp for Quote
               </Button>
             </div>

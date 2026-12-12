@@ -1,64 +1,66 @@
-import React from "react";
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "@/hooks/useAuth";
 import ScrollToTop from "@/components/ScrollToTop";
 import PageTransition from "@/components/PageTransition";
 import Index from "./pages/Index";
-import Products from "./pages/Products";
-import Projects from "./pages/Projects";
-import NotFound from "./pages/NotFound";
-import Auth from "./pages/Auth";
-import AuthCallback from "./pages/AuthCallback";
-import Shop from "./pages/Shop";
-import ProductDetail from "./pages/ProductDetail";
-import Checkout from "./pages/Checkout";
-import OrderSuccess from "./pages/OrderSuccess";
-import PaymentSuccess from "./pages/PaymentSuccess";
-import Orders from "./pages/Orders";
-import GuestOrder from "./pages/GuestOrder";
-import Admin from "./pages/Admin";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsAndConditions from "./pages/TermsAndConditions";
-import RefundPolicy from "./pages/RefundPolicy";
-import Blogs from "./pages/Blogs";
-import BlogDetail from "./pages/BlogDetail";
+const Products = lazy(() => import("./pages/Products"));
+const Projects = lazy(() => import("./pages/Projects"));
+const Jobs = lazy(() => import("./pages/Jobs"));
+const JobDetail = lazy(() => import("./pages/JobDetail"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Auth = lazy(() => import("./pages/Auth"));
+const AuthCallback = lazy(() => import("./pages/AuthCallback"));
+const Shop = lazy(() => import("./pages/Shop"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const Checkout = lazy(() => import("./pages/Checkout"));
+const OrderSuccess = lazy(() => import("./pages/OrderSuccess"));
+const PaymentSuccess = lazy(() => import("./pages/PaymentSuccess"));
+const Orders = lazy(() => import("./pages/Orders"));
+const GuestOrder = lazy(() => import("./pages/GuestOrder"));
+const Admin = lazy(() => import("./pages/Admin"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
+const RefundPolicy = lazy(() => import("./pages/RefundPolicy"));
+const Blogs = lazy(() => import("./pages/Blogs"));
+const BlogDetail = lazy(() => import("./pages/BlogDetail"));
 
 // Import individual product category pages
-import InverterSplitAC from "./pages/products/InverterSplitAC";
-import NonInverterSplitAC from "./pages/products/NonInverterSplitAC";
-import CassetteAC from "./pages/products/CassetteAC";
-import FloorStandingAC from "./pages/products/FloorStandingAC";
-import WindowAC from "./pages/products/WindowAC";
-import PortableAC from "./pages/products/PortableAC";
-import WaterCooler from "./pages/products/WaterCooler";
-import AlkalineRO from "./pages/products/AlkalineRO";
-import SolarWaterHeater from "./pages/products/SolarWaterHeater";
-import VentilationHRV from "./pages/products/VentilationHRV";
-import AirPurifier from "./pages/products/AirPurifier";
-import VRVSystem from "./pages/products/VRVSystem";
-import ChillerSystem from "./pages/products/ChillerSystem";
-import HeatPump from "./pages/products/HeatPump";
-import DuctableAC from "./pages/products/DuctableAC";
-import ColdRoom from "./pages/products/ColdRoom";
-import AHUSystem from "./pages/products/AHUSystem";
-import DeepFreezers from "./pages/products/DeepFreezers";
-import ModularOT from "./pages/products/ModularOT";
-import Stabilizers from "./pages/products/Stabilizers";
+const InverterSplitAC = lazy(() => import("./pages/products/InverterSplitAC"));
+const NonInverterSplitAC = lazy(() => import("./pages/products/NonInverterSplitAC"));
+const CassetteAC = lazy(() => import("./pages/products/CassetteAC"));
+const FloorStandingAC = lazy(() => import("./pages/products/FloorStandingAC"));
+const WindowAC = lazy(() => import("./pages/products/WindowAC"));
+const PortableAC = lazy(() => import("./pages/products/PortableAC"));
+const WaterCooler = lazy(() => import("./pages/products/WaterCooler"));
+const AlkalineRO = lazy(() => import("./pages/products/AlkalineRO"));
+const SolarWaterHeater = lazy(() => import("./pages/products/SolarWaterHeater"));
+const VentilationHRV = lazy(() => import("./pages/products/VentilationHRV"));
+const AirPurifier = lazy(() => import("./pages/products/AirPurifier"));
+const VRVSystem = lazy(() => import("./pages/products/VRVSystem"));
+const ChillerSystem = lazy(() => import("./pages/products/ChillerSystem"));
+const HeatPump = lazy(() => import("./pages/products/HeatPump"));
+const DuctableAC = lazy(() => import("./pages/products/DuctableAC"));
+const ColdRoom = lazy(() => import("./pages/products/ColdRoom"));
+const AHUSystem = lazy(() => import("./pages/products/AHUSystem"));
+const DeepFreezers = lazy(() => import("./pages/products/DeepFreezers"));
+const ModularOT = lazy(() => import("./pages/products/ModularOT"));
+const Stabilizers = lazy(() => import("./pages/products/Stabilizers"));
 
 // Import brand pages
-import Voltas from "./pages/brands/Voltas";
-import Carrier from "./pages/brands/Carrier";
-import Daikin from "./pages/brands/Daikin";
-import Midea from "./pages/brands/Midea";
-import Amstrad from "./pages/brands/Amstrad";
-import Godrej from "./pages/brands/Godrej";
-import Cruise from "./pages/brands/Cruise";
-import MitsubishiHeavy from "./pages/brands/MitsubishiHeavy";
+const Voltas = lazy(() => import("./pages/brands/Voltas"));
+const Carrier = lazy(() => import("./pages/brands/Carrier"));
+const Daikin = lazy(() => import("./pages/brands/Daikin"));
+const Midea = lazy(() => import("./pages/brands/Midea"));
+const Amstrad = lazy(() => import("./pages/brands/Amstrad"));
+const Godrej = lazy(() => import("./pages/brands/Godrej"));
+const Cruise = lazy(() => import("./pages/brands/Cruise"));
+const MitsubishiHeavy = lazy(() => import("./pages/brands/MitsubishiHeavy"));
 
 const queryClient = new QueryClient();
 
@@ -73,63 +75,68 @@ const App = () => {
             <BrowserRouter>
               <ScrollToTop />
               <PageTransition>
-                <Routes>
-                  <Route path="/" element={<Index />} />
-                  <Route path="/auth" element={<Auth />} />
-                  <Route path="/auth/callback" element={<AuthCallback />} />
-                  <Route path="/shop" element={<Shop />} />
-                  <Route path="/product/:slug" element={<ProductDetail />} />
-                  <Route path="/checkout" element={<Checkout />} />
-                  <Route path="/order-success" element={<OrderSuccess />} />
-                  <Route path="/payment-success" element={<PaymentSuccess />} />
-                  <Route path="/orders" element={<Orders />} />
-                  <Route path="/orders/guest" element={<GuestOrder />} />
-                  <Route path="/products" element={<Products />} />
-                  <Route path="/projects" element={<Projects />} />
-                  <Route path="/admin" element={<Admin />} />
+                <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+                  <Routes>
+                    <Route path="/" element={<Index />} />
+                    <Route path="/auth" element={<Auth />} />
+                    <Route path="/auth/callback" element={<AuthCallback />} />
+                    <Route path="/shop" element={<Shop />} />
+                    <Route path="/product/:slug" element={<ProductDetail />} />
+                    <Route path="/checkout" element={<Checkout />} />
+                    <Route path="/order-success" element={<OrderSuccess />} />
+                    <Route path="/payment-success" element={<PaymentSuccess />} />
+                    <Route path="/orders" element={<Orders />} />
+                    <Route path="/orders/guest" element={<GuestOrder />} />
+                    <Route path="/products" element={<Products />} />
+                    <Route path="/projects" element={<Projects />} />
+                    <Route path="/jobs" element={<Jobs />} />
+                    <Route path="/jobs/:slug" element={<JobDetail />} />
+                    <Route path="/careers" element={<Navigate to="/jobs" replace />} />
+                    <Route path="/admin" element={<Admin />} />
 
-                  {/* Individual product category routes */}
-                  <Route path="/products/inverter-split-ac" element={<InverterSplitAC />} />
-                  <Route path="/products/non-inverter-split-ac" element={<NonInverterSplitAC />} />
-                  <Route path="/products/cassette-ac" element={<CassetteAC />} />
-                  <Route path="/products/floor-standing-ac" element={<FloorStandingAC />} />
-                  <Route path="/products/window-ac" element={<WindowAC />} />
-                  <Route path="/products/portable-ac" element={<PortableAC />} />
-                  <Route path="/products/water-cooler" element={<WaterCooler />} />
-                  <Route path="/products/alkaline-ro" element={<AlkalineRO />} />
-                  <Route path="/products/solar-water-heater" element={<SolarWaterHeater />} />
-                  <Route path="/products/ventilation-hrv" element={<VentilationHRV />} />
-                  <Route path="/products/air-purifier" element={<AirPurifier />} />
-                  <Route path="/products/vrv-system" element={<VRVSystem />} />
-                  <Route path="/products/chiller-system" element={<ChillerSystem />} />
-                  <Route path="/products/heat-pump" element={<HeatPump />} />
-                  <Route path="/products/ductable-ac" element={<DuctableAC />} />
-                  <Route path="/products/cold-room" element={<ColdRoom />} />
-                  <Route path="/products/ahu-system" element={<AHUSystem />} />
-                  <Route path="/products/deep-freezers" element={<DeepFreezers />} />
-                  <Route path="/products/modular-ot" element={<ModularOT />} />
-                  <Route path="/products/stabilizers" element={<Stabilizers />} />
+                    {/* Individual product category routes */}
+                    <Route path="/products/inverter-split-ac" element={<InverterSplitAC />} />
+                    <Route path="/products/non-inverter-split-ac" element={<NonInverterSplitAC />} />
+                    <Route path="/products/cassette-ac" element={<CassetteAC />} />
+                    <Route path="/products/floor-standing-ac" element={<FloorStandingAC />} />
+                    <Route path="/products/window-ac" element={<WindowAC />} />
+                    <Route path="/products/portable-ac" element={<PortableAC />} />
+                    <Route path="/products/water-cooler" element={<WaterCooler />} />
+                    <Route path="/products/alkaline-ro" element={<AlkalineRO />} />
+                    <Route path="/products/solar-water-heater" element={<SolarWaterHeater />} />
+                    <Route path="/products/ventilation-hrv" element={<VentilationHRV />} />
+                    <Route path="/products/air-purifier" element={<AirPurifier />} />
+                    <Route path="/products/vrv-system" element={<VRVSystem />} />
+                    <Route path="/products/chiller-system" element={<ChillerSystem />} />
+                    <Route path="/products/heat-pump" element={<HeatPump />} />
+                    <Route path="/products/ductable-ac" element={<DuctableAC />} />
+                    <Route path="/products/cold-room" element={<ColdRoom />} />
+                    <Route path="/products/ahu-system" element={<AHUSystem />} />
+                    <Route path="/products/deep-freezers" element={<DeepFreezers />} />
+                    <Route path="/products/modular-ot" element={<ModularOT />} />
+                    <Route path="/products/stabilizers" element={<Stabilizers />} />
 
-                  {/* Brand pages routes */}
-                  <Route path="/brands/voltas" element={<Voltas />} />
-                  <Route path="/brands/carrier" element={<Carrier />} />
-                  <Route path="/brands/daikin" element={<Daikin />} />
-                  <Route path="/brands/midea" element={<Midea />} />
-                  <Route path="/brands/amstrad" element={<Amstrad />} />
-                  <Route path="/brands/godrej" element={<Godrej />} />
-                  <Route path="/brands/cruise" element={<Cruise />} />
-                  <Route path="/brands/mitsubishi-heavy" element={<MitsubishiHeavy />} />
+                    {/* Brand pages routes */}
+                    <Route path="/brands/voltas" element={<Voltas />} />
+                    <Route path="/brands/carrier" element={<Carrier />} />
+                    <Route path="/brands/daikin" element={<Daikin />} />
+                    <Route path="/brands/midea" element={<Midea />} />
+                    <Route path="/brands/amstrad" element={<Amstrad />} />
+                    <Route path="/brands/godrej" element={<Godrej />} />
+                    <Route path="/brands/cruise" element={<Cruise />} />
+                    <Route path="/brands/mitsubishi-heavy" element={<MitsubishiHeavy />} />
 
-                  {/* Blog routes */}
-                  <Route path="/blogs" element={<Blogs />} />
-                  <Route path="/blogs/:slug" element={<BlogDetail />} />
+                    {/* Blog routes */}
+                    <Route path="/blogs" element={<Blogs />} />
+                    <Route path="/blogs/:slug" element={<BlogDetail />} />
 
-                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                  <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-                  <Route path="/refund-policy" element={<RefundPolicy />} />
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+                    <Route path="/refund-policy" element={<RefundPolicy />} />
 
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </Suspense>
               </PageTransition>
             </BrowserRouter>
           </HelmetProvider>

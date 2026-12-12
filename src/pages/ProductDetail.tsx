@@ -8,12 +8,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import {
-  Star, Phone, ShoppingCart, MessageCircle, Wind, Zap,
+  Star, Phone, ShoppingCart, Wind, Zap,
   Shield, Volume2, Leaf, Wifi, Settings
 } from 'lucide-react';
 import { useProduct, useRecommendedProducts } from '@/hooks/useProducts';
 import { useToast } from '@/hooks/use-toast';
 import YouTubeVideos from '@/components/YouTubeVideos';
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import { buildShopProductJsonLd, formatUpdated } from '@/seo/shop-product';
+import { jsonLdString } from '@/lib/product-jsonld';
 
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -123,42 +126,7 @@ export default function ProductDetail() {
         <meta name="twitter:description" content={product.seo_description || product.description || `Buy ${product.name} at best price.`} />
         <meta name="twitter:image" content={product.image_urls[0]} />
 
-        {/* Structured Data - Product Only */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org/",
-            "@type": "Product",
-            "name": product.name,
-            "model": product.model,
-            "brand": {
-              "@type": "Brand",
-              "name": product.brand
-            },
-            "description": product.description,
-            "image": product.image_urls,
-            "sku": product.slug,
-            "mpn": product.model,
-            "offers": {
-              "@type": "Offer",
-              "url": `${window.location.origin}/product/${product.slug}`,
-              "priceCurrency": "INR",
-              "price": product.price,
-              "priceValidUntil": new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-              "itemCondition": "https://schema.org/NewCondition",
-              "availability": product.in_stock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-              "seller": {
-                "@type": "Organization",
-                "name": "Khandelwal Distributors",
-                "url": "https://www.khandelwaldistributors.com"
-              }
-            },
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": product.star_rating,
-              "reviewCount": product.review_count
-            }
-          })}
-        </script>
+        <script type="application/ld+json">{jsonLdString(buildShopProductJsonLd(product))}</script>
       </Helmet>
 
       <div className="min-h-screen bg-background">
@@ -237,6 +205,7 @@ export default function ProductDetail() {
               </div>
 
               {/* Rating */}
+              {product.review_count > 0 && (
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-1">
                   {renderStars(product.star_rating)}
@@ -244,6 +213,7 @@ export default function ProductDetail() {
                 <span className="text-lg font-semibold">{product.star_rating}</span>
                 <span className="text-muted-foreground">({product.review_count} reviews)</span>
               </div>
+              )}
 
               {/* Key Specs */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-muted/50 rounded-lg">
@@ -291,13 +261,18 @@ export default function ProductDetail() {
                 <p className="text-sm text-muted-foreground">
                   *Inclusive of all taxes | EMI options available
                 </p>
+                {product.updated_at && (
+                  <p className="text-xs text-muted-foreground">
+                    Last updated: <time dateTime={product.updated_at}>{formatUpdated(product.updated_at)}</time>
+                  </p>
+                )}
               </div>
 
               {/* Action Buttons */}
               <div className="space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <Button size="lg" variant="secondary" onClick={handleWhatsApp} className="text-lg py-6 bg-green-600 hover:bg-green-700 text-white">
-                    <MessageCircle className="mr-2 h-5 w-5" />
+                    <WhatsAppIcon className="mr-2 h-5 w-5" />
                     WhatsApp
                   </Button>
                   <Button size="lg" variant="outline" onClick={handleCallNow} className="text-lg py-6">

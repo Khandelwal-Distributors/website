@@ -10,6 +10,7 @@ import { Calendar, Clock, ArrowLeft, Share2, Facebook, Twitter, Linkedin } from 
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { useToast } from '@/hooks/use-toast';
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 export default function BlogDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -426,7 +427,8 @@ export default function BlogDetail() {
                   </Button>
                 </a>
                 <a href="https://wa.me/919084417884" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" variant="outline">
+                  <Button size="lg" variant="outline" className="gap-2">
+                    <WhatsAppIcon className="h-5 w-5" />
                     WhatsApp Us
                   </Button>
                 </a>

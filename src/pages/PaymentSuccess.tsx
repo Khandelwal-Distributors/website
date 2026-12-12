@@ -5,9 +5,10 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Clock, Phone, MessageCircle, Home, ShoppingBag } from 'lucide-react';
+import { CheckCircle, Clock, Phone, Home, ShoppingBag } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 export default function PaymentSuccess() {
   const location = useLocation();
@@ -260,7 +261,7 @@ export default function PaymentSuccess() {
                   onClick={handleWhatsAppClick}
                   className="flex items-center gap-2 bg-green-600 hover:bg-green-700"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   WhatsApp Support
                 </Button>
               </div>

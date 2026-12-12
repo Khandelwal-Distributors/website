@@ -2,59 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-/* HVAC Business Design System - Khandelwal Distributors */
+/* Khandelwal Distributors design system: based on the 2026 HVAC Projects Portfolio brochure */
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 210 15% 15%;
+    /* Brochure palette */
+    --kd-navy: 220 54% 15%;
+    --kd-navy-2: 219 52% 20%;
+    --kd-ink: 220 41% 12%;
+    --kd-body: 220 18% 29%;
+    --kd-soft: 216 28% 97%;
+    --kd-chip: 216 26% 95%;
+    --kd-blue: 218 64% 51%;
+    --kd-orange: 26 78% 57%;
+    --kd-sky: 202 68% 57%;
+    --kd-green: 104 39% 47%;
+    --kd-red: 5 67% 50%;
+    --kd-on-navy: 218 40% 85%;
+    --kd-on-navy-muted: 218 28% 71%;
+    --kd-eyebrow-dark: 202 78% 71%;
+
+    --background: 0 0% 100%;
+    --foreground: 220 41% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 210 15% 15%;
+    --card-foreground: 220 41% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 210 15% 15%;
+    --popover-foreground: 220 41% 12%;
 
-    /* Professional cooling blue theme */
-    --primary: 210 85% 25%;
-    --primary-light: 210 75% 35%;
+    --primary: 220 54% 15%;
+    --primary-light: 219 52% 24%;
     --primary-foreground: 0 0% 100%;
 
-    /* Warm accent for CTAs */
-    --accent-warm: 25 95% 55%;
+    /* Warm accent for CTAs (brochure orange) */
+    --accent-warm: 26 78% 57%;
     --accent-warm-foreground: 0 0% 100%;
 
-    /* Shop Online CTA Color */
-    --shop-online: 193 100% 50%;
+    /* Shop Online CTA Color (brochure sky) */
+    --shop-online: 202 68% 57%;
     --shop-online-foreground: 0 0% 100%;
 
-    --secondary: 210 25% 90%;
-    --secondary-foreground: 210 15% 25%;
+    --secondary: 216 26% 95%;
+    --secondary-foreground: 220 41% 12%;
 
-    --muted: 210 15% 95%;
-    --muted-foreground: 210 10% 45%;
+    --muted: 216 28% 96%;
+    --muted-foreground: 220 10% 44%;
 
-    --accent: 210 30% 92%;
-    --accent-foreground: 210 15% 25%;
+    --accent: 216 26% 95%;
+    --accent-foreground: 220 41% 12%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 5 67% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 20% 88%;
-    --input: 210 20% 90%;
-    --ring: 210 85% 25%;
+    --border: 216 20% 90%;
+    --input: 216 20% 88%;
+    --ring: 218 64% 51%;
 
     --radius: 0.75rem;
 
-    /* Professional gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-light)) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(var(--kd-navy)) 0%, hsl(var(--kd-navy-2)) 100%);
     --gradient-card: linear-gradient(180deg, hsl(var(--card)) 0%, hsl(var(--muted)) 100%);
 
-    /* Professional shadows */
-    --shadow-card: 0 4px 24px -4px hsl(var(--primary) / 0.1);
-    --shadow-cta: 0 4px 16px -2px hsl(var(--accent-warm) / 0.25);
+    --shadow-card: 0 1px 2px hsl(var(--kd-navy) / 0.04), 0 14px 30px -22px hsl(var(--kd-navy) / 0.35);
+    --shadow-cta: 0 4px 16px -4px hsl(var(--accent-warm) / 0.35);
 
-    /* Smooth transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
@@ -121,7 +133,35 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* Navy panel with the brochure's faint blueprint grid */
+  .kd-grid-bg {
+    background-color: hsl(var(--kd-navy));
+    background-image:
+      linear-gradient(hsl(212 60% 70% / 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(212 60% 70% / 0.09) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Small uppercase monospaced label */
+  .kd-mono {
+    @apply font-mono text-xs font-semibold uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  .kd-display {
+    @apply font-display font-extrabold text-kd-ink;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
   }
 }
 
