@@ -19,8 +19,11 @@ import {
 import { SITE } from "@/lib/site";
 import { BUSINESS_ID, SITE_URL, abs, breadcrumbNode, graph } from "@/lib/product-jsonld";
 
-/** The same logo the business entity in index.html uses, so Google shows our icon on job results. */
-export const LOGO_URL = "https://jjfwpspbwbytxbfljmcz.supabase.co/storage/v1/object/public/assets/KD%20Logo.png";
+/**
+ * Square KD icon (512×512 PNG on white, public/kd-icon.png) for Google job results, which show
+ * the hiring organization's logo as a small square. Served from our own domain so it is crawlable.
+ */
+export const LOGO_URL = `${SITE_URL}/kd-icon.png`;
 
 const OFFICE: Record<JobCity, { street: string; locality: string; postal: string; phone: string }> = {
   Bareilly: { street: "G-35, MCI Plaza, Mission Market, Civil Lines", locality: "Bareilly", postal: "243001", phone: SITE.offices[0].phone.tel },
