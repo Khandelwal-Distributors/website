@@ -10,6 +10,7 @@ import { CASSETTE_META, buildCassetteJsonLd, renderCassetteHtml } from "./casset
 import { CHILLER_META, buildChillerJsonLd, renderChillerHtml } from "./chillers";
 import { FLOOR_STANDING_META, buildFloorStandingJsonLd, renderFloorStandingHtml } from "./floor-standing";
 import { VENTILATION_META, buildVentilationJsonLd, renderVentilationHtml } from "./ventilation";
+import { STABILIZERS_META, buildStabilizersJsonLd, renderStabilizersHtml } from "./stabilizers";
 import { JOBS_META, buildJobJsonLd, buildJobsIndexJsonLd, jobMeta, renderJobHtml, renderJobsHtml } from "./jobs";
 import { JOBS } from "@/data/jobs";
 import { jsonLdString } from "@/lib/product-jsonld";
@@ -34,6 +35,7 @@ export const PRERENDERED_PAGES: PrerenderedPage[] = [
   { ...CASSETTE_META, jsonLd: () => jsonLdString(buildCassetteJsonLd()), html: renderCassetteHtml },
   { ...CHILLER_META, jsonLd: () => jsonLdString(buildChillerJsonLd()), html: renderChillerHtml },
   { ...FLOOR_STANDING_META, jsonLd: () => jsonLdString(buildFloorStandingJsonLd()), html: renderFloorStandingHtml },
+  { ...STABILIZERS_META, jsonLd: () => jsonLdString(buildStabilizersJsonLd()), html: renderStabilizersHtml },
   { ...JOBS_META, jsonLd: () => jsonLdString(buildJobsIndexJsonLd()), html: renderJobsHtml },
   ...JOBS.map((j) => ({ ...jobMeta(j), jsonLd: () => jsonLdString(buildJobJsonLd(j)), html: () => renderJobHtml(j) })),
 ];
