@@ -7,8 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { Calendar, Clock, ArrowLeft, Share2, Facebook, Twitter, Linkedin } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import BlogMarkdown from '@/components/blog/BlogMarkdown';
+import { abs, jsonLdString } from '@/lib/product-jsonld';
+import { blogPath, buildBlogJsonLd } from '@/seo/blogs';
 import { useToast } from '@/hooks/use-toast';
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
@@ -20,10 +21,12 @@ export default function BlogDetail() {
   
   const blog = slug ? getBlogBySlug(slug) : undefined;
   
-  // Get related blogs (other blogs in same category)
-  const relatedBlogs = allBlogs
-    .filter(b => b.category === blog?.category && b.id !== blog?.id)
-    .slice(0, 3);
+  // Get related blogs (same category first, then the newest others)
+  const others = allBlogs.filter(b => b.id !== blog?.id);
+  const relatedBlogs = [
+    ...others.filter(b => b.category === blog?.category),
+    ...others.filter(b => b.category !== blog?.category),
+  ].slice(0, 3);
 
   if (!blog) {
     return (
@@ -48,7 +51,7 @@ export default function BlogDetail() {
     day: 'numeric'
   });
 
-  const shareUrl = window.location.href;
+  const shareUrl = abs(blogPath(blog));
   const shareTitle = blog.title;
 
   // FAQ data for featured blogs
@@ -164,7 +167,7 @@ export default function BlogDetail() {
   return (
     <>
       <Helmet>
-        <title>{blog.title} | Khandelwal Distributors</title>
+        <title>{blog.person ? blog.title : `${blog.title} | Khandelwal Distributors`}</title>
         <meta name="description" content={blog.excerpt} />
         <meta name="keywords" content={blog.tags.join(', ')} />
         <meta name="author" content={blog.author} />
@@ -175,7 +178,7 @@ export default function BlogDetail() {
         <meta property="og:description" content={blog.excerpt} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={shareUrl} />
-        <meta property="og:image" content={blog.image} />
+        <meta property="og:image" content={abs(blog.image)} />
         <meta property="article:published_time" content={blog.date} />
         <meta property="article:author" content={blog.author} />
         <meta property="article:section" content={blog.category} />
@@ -187,67 +190,9 @@ export default function BlogDetail() {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={blog.title} />
         <meta name="twitter:description" content={blog.excerpt} />
-        <meta name="twitter:image" content={blog.image} />
+        <meta name="twitter:image" content={abs(blog.image)} />
 
-        {/* Structured Data for Blog Post */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": blog.title,
-            "description": blog.excerpt,
-            "image": blog.image,
-            "datePublished": blog.date,
-            "dateModified": blog.date,
-            "author": {
-              "@type": "Organization",
-              "name": blog.author,
-              "url": window.location.origin
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Khandelwal Distributors",
-              "logo": {
-                "@type": "ImageObject",
-                "url": `${window.location.origin}/lovable-uploads/253ff299-0035-4525-90a9-5b15b36d4e69.png`
-              }
-            },
-            "mainEntityOfPage": {
-              "@type": "WebPage",
-              "@id": shareUrl
-            },
-            "articleSection": blog.category,
-            "keywords": blog.tags.join(', ')
-          })}
-        </script>
-
-        {/* Breadcrumb */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": window.location.origin
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Blogs",
-                "item": `${window.location.origin}/blogs`
-              },
-              {
-                "@type": "ListItem",
-                "position": 3,
-                "name": blog.title,
-                "item": shareUrl
-              }
-            ]
-          })}
-        </script>
+        <script type="application/ld+json">{jsonLdString(buildBlogJsonLd(blog))}</script>
 
         {/* FAQ Schema for featured blogs */}
         {faqSchema && (
@@ -312,8 +257,8 @@ export default function BlogDetail() {
             <div className="mb-8 rounded-lg overflow-hidden shadow-lg">
               <img
                 src={blog.image}
-                alt={getImageAlt()}
-                className="w-full h-[400px] object-cover"
+                alt={blog.imageAlt ?? getImageAlt()}
+                className={blog.person ? "aspect-[1200/630] h-auto w-full object-cover" : "w-full h-[400px] object-cover"}
               />
             </div>
 
@@ -359,50 +304,41 @@ export default function BlogDetail() {
 
             {/* Blog Content */}
             <div className="prose prose-lg max-w-none mb-12">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                components={{
-                  h1: ({node, ...props}) => <h1 className="text-3xl font-bold mt-8 mb-4" {...props} />,
-                  h2: ({node, ...props}) => <h2 className="text-2xl font-bold mt-8 mb-4" {...props} />,
-                  h3: ({node, ...props}) => <h3 className="text-xl font-bold mt-6 mb-3" {...props} />,
-                  h4: ({node, ...props}) => <h4 className="text-lg font-bold mt-6 mb-3" {...props} />,
-                  p: ({node, ...props}) => <p className="mb-4 text-foreground leading-relaxed" {...props} />,
-                  ul: ({node, ...props}) => <ul className="list-disc pl-6 mb-4 space-y-2" {...props} />,
-                  ol: ({node, ...props}) => <ol className="list-decimal pl-6 mb-4 space-y-2" {...props} />,
-                  li: ({node, ...props}) => <li className="text-foreground" {...props} />,
-                  strong: ({node, ...props}) => <strong className="font-bold text-primary" {...props} />,
-                  a: ({node, ...props}) => <a className="text-primary hover:underline" {...props} />,
-                  blockquote: ({node, ...props}) => (
-                    <blockquote className="border-l-4 border-primary pl-4 italic my-4 text-muted-foreground" {...props} />
-                  ),
-                  code: ({node, ...props}) => (
-                    <code className="bg-muted px-1.5 py-0.5 rounded text-sm" {...props} />
-                  ),
-                  table: ({node, ...props}) => (
-                    <div className="overflow-x-auto my-6">
-                      <table className="min-w-full border-collapse border border-border" {...props} />
-                    </div>
-                  ),
-                  thead: ({node, ...props}) => (
-                    <thead className="bg-muted" {...props} />
-                  ),
-                  tbody: ({node, ...props}) => (
-                    <tbody className="divide-y divide-border" {...props} />
-                  ),
-                  tr: ({node, ...props}) => (
-                    <tr className="border-b border-border" {...props} />
-                  ),
-                  th: ({node, ...props}) => (
-                    <th className="px-4 py-3 text-left text-sm font-semibold text-foreground border border-border" {...props} />
-                  ),
-                  td: ({node, ...props}) => (
-                    <td className="px-4 py-3 text-sm text-foreground border border-border" {...props} />
-                  ),
-                }}
-              >
-                {blog.content}
-              </ReactMarkdown>
+              <BlogMarkdown>{blog.content}</BlogMarkdown>
             </div>
+
+            {/* Questions */}
+            {blog.faqs && (
+              <section className="mb-12">
+                <h2 className="mb-4 text-2xl font-bold">Common questions</h2>
+                <dl className="border-t-2 border-kd-ink">
+                  {blog.faqs.map((f) => (
+                    <div key={f.q} className="border-b border-border py-5">
+                      <dt className="font-display text-lg font-bold text-kd-ink">{f.q}</dt>
+                      <dd className="m-0 mt-2 leading-relaxed text-kd-body">{f.a}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
+
+            {/* Author */}
+            {blog.person && (
+              <div className="mb-8 rounded-[14px] bg-kd-soft p-5">
+                <p className="text-sm text-kd-body">Written by</p>
+                <p className="font-display text-xl font-bold text-kd-ink">{blog.person.name}</p>
+                <p className="text-kd-body">Khandelwal Distributors, Bareilly</p>
+                <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                  {blog.person.profiles.map((p) => (
+                    <li key={p.label}>
+                      <a href={p.url} target="_blank" rel="author noopener noreferrer" className="inline-block py-1 text-sm font-semibold text-kd-blue hover:underline">
+                        {p.label}: {p.handle}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Tags */}
             <div className="flex flex-wrap gap-2 mb-8 pb-8 border-b">
@@ -464,7 +400,7 @@ export default function BlogDetail() {
                           <div className="relative h-48 overflow-hidden rounded-t-lg">
                             <img
                               src={relatedBlog.image}
-                              alt={getCategoryAlt(relatedBlog.category)}
+                              alt={relatedBlog.imageAlt ?? getCategoryAlt(relatedBlog.category)}
                               className="w-full h-full object-cover transition-transform group-hover:scale-110"
                             />
                           </div>

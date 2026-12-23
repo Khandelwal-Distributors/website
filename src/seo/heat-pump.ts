@@ -2,11 +2,15 @@
 // Kept free of React so scripts/generate-meta-html.mjs can bundle it at build time.
 import { projectsUsing } from "@/data/projects";
 import {
+  COMMERCIAL_SERIES,
   HEAT_PUMP_FAQS,
   HP_IMG,
+  INTER_SOLAR_DOMESTIC,
   RACOLD_COMMERCIAL,
   RACOLD_DOMESTIC,
   RACOLD_DOMESTIC_SPECS,
+  STELLAR_DOMESTIC,
+  STELLAR_POOL,
   UHA_MAX_UNITS,
   UHA_MODELS,
   UHA_RANGE,
@@ -17,9 +21,9 @@ export const HEAT_PUMP_PATH = "/products/heat-pump";
 
 export const HEAT_PUMP_META = {
   path: HEAT_PUMP_PATH,
-  title: "Heat Pump Water Heaters in Bareilly: Daikin UHA & Racold",
+  title: "Heat Pumps in Bareilly: Residential & Commercial Hot Water",
   description:
-    "Daikin UHA & Racold heat pump water heaters for homes, hotels and hospitals. COP up to 4.96, 161–1,720 L/h per unit, installed across Bareilly & West UP.",
+    "Residential heat pump water heaters (200–500 L) and commercial heat pumps up to 110 kW per unit: Daikin, Racold, Sun Stellar, Inter Solar. Bareilly & West UP.",
   image: `${HP_IMG}/daikin-uha.webp`,
   ogImage: "/og/heat-pump.jpg",
 };
@@ -84,7 +88,7 @@ export const buildHeatPumpJsonLd = () => {
     productGroupID: "R-HPWH",
     variesBy: "https://schema.org/size",
     image: abs(`${HP_IMG}/racold-37kw.webp`),
-    url: `${url}#commercial`,
+    url: `${url}#ranges`,
     hasVariant: RACOLD_COMMERCIAL.map((m) => ({
       "@type": "Product",
       "@id": `${url}#${slug(m.model)}`,
@@ -122,7 +126,7 @@ export const buildHeatPumpJsonLd = () => {
     productGroupID: "RACOLD-HP-DOMESTIC",
     variesBy: "https://schema.org/size",
     image: abs(`${HP_IMG}/racold-domestic.webp`),
-    url: `${url}#homes`,
+    url: `${url}#residential`,
     hasVariant: RACOLD_DOMESTIC.map((t) => ({
       "@type": "Product",
       "@id": `${url}#racold-${t.litres}l`,
@@ -132,9 +136,9 @@ export const buildHeatPumpJsonLd = () => {
       size: `${t.litres} L`,
       inProductGroupWithID: "RACOLD-HP-DOMESTIC",
       image: abs(`${HP_IMG}/racold-domestic.webp`),
-      url: `${url}#homes`,
+      url: `${url}#residential`,
       ...(t.tank ? { height: mm(t.tank[0]), width: mm(t.tank[1]) } : {}),
-      ...(t.price ? { offers: offerNode(t.price, `${url}#homes`) } : {}),
+      ...(t.price ? { offers: offerNode(t.price, `${url}#residential`) } : {}),
       additionalProperty: [
         prop("Tank capacity", t.litres, "LTR", "L"),
         ...(t.outdoor ? [prop("Outdoor unit (L × H × D)", `${t.outdoor.join(" × ")} mm`)] : []),
@@ -144,6 +148,67 @@ export const buildHeatPumpJsonLd = () => {
       ],
     })),
   };
+
+  const stellarDomestic = {
+    "@type": "ProductGroup",
+    "@id": `${url}#sun-stellar-domestic`,
+    name: "Sun Stellar domestic heat pump water heaters",
+    description: "Domestic heat pump water heaters with 200, 300 and 500 L glass-enamel tanks. The X models heat and chill water.",
+    brand: { "@type": "Brand", name: "Sun Stellar" },
+    productGroupID: "ST-HP-DOMESTIC",
+    variesBy: "https://schema.org/size",
+    image: abs(`${HP_IMG}/stellar-hot-cold.webp`),
+    url: `${url}#stellar-home`,
+    hasVariant: STELLAR_DOMESTIC.map((m) => ({
+      "@type": "Product",
+      "@id": `${url}#${slug(m.model)}`,
+      name: `Sun Stellar ${m.model} heat pump water heater, ${m.litres} L`,
+      description: `${m.kw} kW Sun Stellar heat pump with a ${m.litres} L tank: ${m.lph} L/h of hot water${m.chills ? ", with chilled water in summer" : ""}.`,
+      brand: { "@type": "Brand", name: "Sun Stellar" },
+      mpn: m.model,
+      sku: m.model,
+      size: `${m.litres} L`,
+      inProductGroupWithID: "ST-HP-DOMESTIC",
+      image: abs(`${HP_IMG}/${m.chills ? "stellar-hot-cold" : "stellar-300g"}.webp`),
+      url: `${url}#stellar-home`,
+      additionalProperty: [
+        prop("Tank capacity", m.litres, "LTR", "L"),
+        prop("Heating capacity", m.kw, "KWT", "kW"),
+        prop("Power input", m.inputKw, "KWT", "kW"),
+        prop("COP", m.cop),
+        prop("Hot water output", `${m.lph} L/h`),
+      ],
+    })),
+  };
+
+  const ranges = COMMERCIAL_SERIES.map((r) => ({
+    "@type": "ProductGroup",
+    "@id": `${url}#range-${r.id}`,
+    name: `${r.brand} commercial heat pumps: ${r.tab}`,
+    description: r.lead,
+    brand: { "@type": "Brand", name: r.brand },
+    productGroupID: `RANGE-${r.id.toUpperCase()}`,
+    variesBy: "https://schema.org/size",
+    image: abs(`${HP_IMG}/${r.image}.webp`),
+    url: `${url}#ranges`,
+    hasVariant: r.models.map((m) => ({
+      "@type": "Product",
+      "@id": `${url}#${r.id}-${slug(m.model)}`,
+      name: `${r.brand} ${m.model === `${m.kw} kW` ? "high-temperature" : m.model} heat pump, ${m.kw} kW`,
+      description: `${m.kw} kW ${r.brand} commercial heat pump: ${m.lphText ?? m.lph} L/h at COP ${m.cop}.`,
+      brand: { "@type": "Brand", name: r.brand },
+      ...(m.model === `${m.kw} kW` ? {} : { mpn: m.model }),
+      size: `${m.kw} kW`,
+      inProductGroupWithID: `RANGE-${r.id.toUpperCase()}`,
+      image: abs(`${HP_IMG}/${r.image}.webp`),
+      url: `${url}#ranges`,
+      additionalProperty: [
+        prop("Heating capacity", m.kw, "KWT", "kW"),
+        prop("Hot water output", `${m.lphText ?? m.lph} L/h`),
+        prop("COP", m.cop),
+      ],
+    })),
+  }));
 
   return graph([
     webPageNode({ path: HEAT_PUMP_PATH, name: HEAT_PUMP_META.title, description: HEAT_PUMP_META.description, image: HEAT_PUMP_META.image, mainEntity: uhaId }),
@@ -162,6 +227,8 @@ export const buildHeatPumpJsonLd = () => {
     uha,
     racoldCommercial,
     racoldDomestic,
+    stellarDomestic,
+    ...ranges,
     faqNode(HEAT_PUMP_PATH, HEAT_PUMP_FAQS),
     projectsNode(HEAT_PUMP_PATH, "Heat pump projects by Khandelwal Distributors", HEAT_PUMP_PROJECTS),
   ]);
@@ -181,18 +248,31 @@ export const renderHeatPumpHtml = () => {
       `<tr><td>${esc(m.model)}</td><td>${m.kw}</td><td>${m.litresPerHour}</td><td>${m.cop}</td><td>${m.maxOutletC}</td><td>${m.range[0]} to ${m.range[1]}</td><td>${m.refrigerant}</td></tr>`,
   ).join("");
   const domestic = RACOLD_DOMESTIC.map((t) => `<li>${t.litres} L: ${t.family}${t.tank ? `, tank ${t.tank[0]} × ${t.tank[1]} mm` : ""}${t.price ? `, ₹${t.price.toLocaleString("en-IN")}` : ""}</li>`).join("");
+  const stellar = STELLAR_DOMESTIC.map((m) => `<li>${esc(m.model)}: ${m.litres} L tank, ${m.kw} kW, ${m.lph} L/h, COP ${m.cop}${m.chills ? ", heats and chills" : ""}</li>`).join("");
+  const inter = INTER_SOLAR_DOMESTIC.map((m) => `<li>${esc(m.model)}: ${m.kw} kW, ${m.lph} L/h, COP ${m.cop}</li>`).join("");
+  const ranges = COMMERCIAL_SERIES.map(
+    (r) =>
+      `<h3>${esc(r.brand)}: ${esc(r.title)}</h3><p>${esc(r.lead)}</p><ul>${r.models.map((m) => `<li>${esc(m.model)}: ${m.kw} kW, ${m.lphText ?? m.lph} L/h, COP ${m.cop}</li>`).join("")}</ul><p>${esc(r.note)}</p>`,
+  ).join("");
+  const pool = STELLAR_POOL.map((m) => `<li>Sun Stellar ${esc(m.model)}: pools up to ${m.poolM3} m³, ${m.kw} kW at COP ${m.cop}</li>`).join("");
   const projects = HEAT_PUMP_PROJECTS.map((p) => `<li>${esc(p.name)}, ${esc(p.city)}: ${p.hp} ${p.unit ?? "HP"} (${esc(p.tags.join(", "))})</li>`).join("");
   const faqs = HEAT_PUMP_FAQS.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("");
   return `<main data-prerender>
 <h1>Heat Pump Water Heaters</h1>
 <p>${esc(HEAT_PUMP_META.description)}</p>
-<h2>Daikin UHA central hot water plant</h2>
+<h2>Residential water heating</h2>
+<h3>Racold</h3><p>COP up to ${RACOLD_DOMESTIC_SPECS.cop}.</p><ul>${domestic}</ul>
+<h3>Sun Stellar</h3><ul>${stellar}</ul>
+<h3>Inter Solar</h3><ul>${inter}</ul>
+<p><a href="/products/solar-water-heater">Solar water heaters</a> for homes, 100 to 500 L.</p>
+<h2>Commercial heat pumps</h2>
+<h3>Daikin UHA central hot water plant</h3>
 <p>Up to ${UHA_MAX_UNITS} modules on one controller, ${UHA_RANGE.minC} to ${UHA_RANGE.maxC} °C operating range.</p>
 <table><thead><tr><th>Model</th><th>kW</th><th>L/h</th><th>Input kW</th><th>COP</th><th>dB(A)</th><th>L × W × H mm</th><th>kg</th></tr></thead><tbody>${uha}</tbody></table>
-<h2>Racold commercial heat pumps</h2>
+<h3>Racold commercial heat pumps</h3>
 <table><thead><tr><th>Model</th><th>kW</th><th>L/h</th><th>COP</th><th>Max °C</th><th>Range °C</th><th>Refrigerant</th></tr></thead><tbody>${racold}</tbody></table>
-<h2>Heat pumps for homes</h2><p>Racold domestic heat pump, COP up to ${RACOLD_DOMESTIC_SPECS.cop}. Also Sun Stellar and Inter Solar stainless-steel models.</p><ul>${domestic}</ul>
-<h2>Swimming pool heat pumps</h2><p>Racold pool heat pumps with COP up to about 5 for villas, hotels, resorts and sports facilities.</p>
+${ranges}
+<h3>Swimming pool heat pumps</h3><ul>${pool}</ul>
 <h2>Heat pump projects</h2><ul>${projects}</ul>
 <h2>Frequently asked questions</h2>${faqs}
 </main>`;

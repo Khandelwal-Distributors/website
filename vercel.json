@@ -7,6 +7,16 @@
     ],
     "redirects": [
         {
+            "source": "/products/inverter-split-ac",
+            "destination": "/products/split-ac",
+            "permanent": true
+        },
+        {
+            "source": "/products/non-inverter-split-ac",
+            "destination": "/products/split-ac",
+            "permanent": true
+        },
+        {
             "source": "/category/:path*",
             "destination": "/products",
             "permanent": true

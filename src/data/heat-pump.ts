@@ -1,6 +1,8 @@
 // Heat pump water heaters.
 // Daikin UHA: "Modular Air Source Heat Pump Water Heater, Engineering Data ED-UHA-B5-V01".
 // Racold: A4 product catalogue, pp. 38 (domestic), 42 (commercial), 43 (pool).
+// Sun Stellar: "SUN-STELLAR-Master-Brochure.pdf" pp. 24-35 (~/Downloads).
+// Inter Solar: "inter solar.pdf", Superia/Imperia leaflet (~/Desktop).
 
 export const HP_IMG = "/img/heat-pump";
 
@@ -153,6 +155,149 @@ export const RACOLD_DOMESTIC_SPECS = {
   warranty: { product: 2, compressor: 5, tank: 5 },
 };
 
+/* ── Sun Stellar & Inter Solar: homes ─────────────────────────────────────── */
+
+export interface SplitHeatPump {
+  model: string;
+  litres: number;
+  kw: number;
+  inputKw: number;
+  /** Rated kW ÷ input kW. */
+  cop: number;
+  lph: string;
+  /** Diameter × height, mm. */
+  tank: [number, number];
+  /** Outdoor unit, mm. */
+  outdoor: [number, number, number];
+  chills: boolean;
+}
+
+// The 5G/300 is printed with "COP 5.3", but its own rated figures (5 kW from 1.2 kW) give 4.2: we show 4.2.
+export const STELLAR_DOMESTIC: SplitHeatPump[] = [
+  { model: "ST-HP-5G/300", litres: 300, kw: 5, inputKw: 1.2, cop: 4.2, lph: "110", tank: [630, 1560], outdoor: [780, 300, 550], chills: false },
+  { model: "ST-HP-5X/200", litres: 200, kw: 5, inputKw: 1.23, cop: 4.1, lph: "115–120", tank: [520, 1550], outdoor: [960, 350, 550], chills: true },
+  { model: "ST-HP-5X/300", litres: 300, kw: 5, inputKw: 1.23, cop: 4.1, lph: "115–120", tank: [630, 1550], outdoor: [960, 350, 550], chills: true },
+  { model: "ST-HP-7X/300", litres: 300, kw: 7, inputKw: 1.74, cop: 4.05, lph: "150–160", tank: [630, 1550], outdoor: [1010, 350, 600], chills: true },
+  { model: "ST-HP-7X/500", litres: 500, kw: 7, inputKw: 1.74, cop: 4.05, lph: "150–160", tank: [730, 1800], outdoor: [1010, 350, 600], chills: true },
+  { model: "ST-HP-11X/500", litres: 500, kw: 11, inputKw: 2.66, cop: 4.1, lph: "225–240", tank: [730, 1800], outdoor: [1100, 420, 660], chills: true },
+];
+
+export const INTER_SOLAR_TANKS = [
+  { name: "Superia+", inner: "Stainless steel", outer: "Stainless steel" },
+  { name: "Superia", inner: "Stainless steel", outer: "Pre-painted steel" },
+  { name: "Imperia", inner: "Mild steel", outer: "Pre-painted steel" },
+];
+
+export const INTER_SOLAR_DOMESTIC = [
+  { model: "ISS-140 D", kw: 6.5, coolKw: 4.2, lph: 140, inputKw: 1.62, cop: 4, soundDb: 55, supply: "1-phase", weightKg: 55 },
+  { model: "ISS-03 C", kw: 11, coolKw: 8, lph: 230, inputKw: 2.7, cop: 4, soundDb: 65, supply: "3-phase", weightKg: 100 },
+];
+
+/* ── Commercial ranges beyond Daikin UHA ──────────────────────────────────── */
+
+export interface CommercialModel {
+  model: string;
+  kw: number;
+  /** L/h used for bars and sizing (the lower figure of a printed range). */
+  lph?: number;
+  lphText?: string;
+  cop: string;
+  chips: string[];
+}
+
+export interface CommercialSeries {
+  id: string;
+  brand: string;
+  tab: string;
+  title: string;
+  lead: string;
+  image: string;
+  note: string;
+  models: CommercialModel[];
+}
+
+export const COMMERCIAL_SERIES: CommercialSeries[] = [
+  {
+    id: "stellar",
+    brand: "Sun Stellar",
+    tab: "Sun Stellar",
+    title: "12 to 102 kW, heats and chills",
+    lead: "Top-discharge units on Emerson Copeland scroll compressors and R410A. They heat to 60 °C and can chill water down to 10 °C, with Wi-Fi and RS-485.",
+    image: "stellar-commercial",
+    note: "Works from −7 to 45 °C outdoors. Rated outlet 55 °C, maximum 60 °C. Hot water output as printed by Sun Stellar.",
+    models: [
+      { model: "ST-HP-12", kw: 12, lph: 250, lphText: "250–270", cop: "4.13", chips: ["2.9 kW input", "1-phase", "55 dB(A)", "91 kg"] },
+      { model: "ST-HP-20", kw: 20, lph: 470, lphText: "470–490", cop: "4.25", chips: ["4.7 kW input", "3-phase", "58 dB(A)", "125 kg"] },
+      { model: "ST-HP-25", kw: 25, lph: 520, lphText: "520–550", cop: "4.23", chips: ["5.9 kW input", "3-phase", "58 dB(A)", "135 kg"] },
+      { model: "ST-HP-40", kw: 40, lph: 900, cop: "4.30", chips: ["9.3 kW input", "3-phase", "59 dB(A)", "200 kg"] },
+      { model: "ST-HP-55", kw: 55, lph: 1200, cop: "4.30", chips: ["12.7 kW input", "3-phase", "62 dB(A)", "260 kg"] },
+      { model: "ST-HP-80", kw: 80, lph: 1750, cop: "4.27", chips: ["18.7 kW input", "3-phase", "65 dB(A)", "390 kg"] },
+      { model: "ST-HP-100", kw: 102, lph: 2150, cop: "4.35", chips: ["23.4 kW input", "3-phase", "69 dB(A)", "490 kg"] },
+    ],
+  },
+  {
+    id: "inter",
+    brand: "Inter Solar",
+    tab: "Inter Solar",
+    title: "19 to 70 kW on Copeland compressors",
+    lead: "Top-discharge commercial units with auto defrost and a copper-in-steel heat exchanger. Chilled water is an option on every model.",
+    image: "inter-commercial",
+    note: "Rated at 20 °C dry bulb / 15 °C wet bulb with a 40 °C water temperature rise. Works from −5 to 43 °C, 60 °C maximum outlet, R417A, 3-phase.",
+    models: [
+      { model: "ISS-05 C", kw: 19, lph: 410, cop: "4.40", chips: ["4.31 kW input", "14 kW cooling", "65 dB(A)", "147 kg"] },
+      { model: "ISS-10 C", kw: 39, lph: 840, cop: "4.61", chips: ["8.47 kW input", "29 kW cooling", "65 dB(A)", "300 kg"] },
+      { model: "ISS-15 C", kw: 56, lph: 1200, cop: "4.40", chips: ["12.73 kW input", "45 kW cooling", "68 dB(A)", "460 kg"] },
+      { model: "ISS-20 C", kw: 70, lph: 1500, cop: "4.20", chips: ["16.6 kW input", "56 kW cooling", "68 dB(A)", "560 kg"] },
+    ],
+  },
+  {
+    id: "evi",
+    brand: "Sun Stellar",
+    tab: "EVI, cold weather",
+    title: "EVI heat pumps for hill stations",
+    lead: "Enhanced vapour injection keeps the output up when the air is freezing. For hotels, schools and hospitals in the hills around Nainital, Almora and beyond.",
+    image: "stellar-evi",
+    note: "Works from −30 to 45 °C outdoors. Bars show output at 20 °C; the winter chip is Sun Stellar's own figure for 0–7 °C. Inter Solar's EVI series (7.85–33 kW at 7 °C, works to −25 °C) is also available.",
+    models: [
+      { model: "ST-HP-EVI-11", kw: 11, lph: 225, lphText: "225–240", cop: "3.91", chips: ["165–175 L/h at 0–7 °C", "8.9 kW in winter"] },
+      { model: "ST-HP-EVI-19", kw: 19, lph: 390, lphText: "390–410", cop: "3.94", chips: ["270–290 L/h at 0–7 °C", "14.4 kW in winter"] },
+      { model: "ST-HP-EVI-38", kw: 38, lph: 780, lphText: "780–800", cop: "4.10", chips: ["580–600 L/h at 0–7 °C", "30.2 kW in winter"] },
+      { model: "ST-HP-EVI-55", kw: 55, lph: 1150, lphText: "1,150–1,200", cop: "4.30", chips: ["850–875 L/h at 0–7 °C", "45 kW in winter"] },
+      { model: "ST-HP-EVI-110", kw: 110, lph: 2350, lphText: "2,350–2,400", cop: "4.40", chips: ["1,700–1,750 L/h at 0–7 °C", "88.5 kW in winter"] },
+    ],
+  },
+  {
+    id: "high-temp",
+    brand: "Sun Stellar",
+    tab: "75 °C process",
+    title: "High-temperature units for industry",
+    lead: "R134a heat pumps that deliver 75 °C water, 80 °C at most. For food, pharma, textile and laundry lines that run a diesel or LPG boiler today.",
+    image: "stellar-high-temp",
+    note: "Works from −15 to 43 °C outdoors, 380 V 3-phase. Hotter water costs efficiency: COP is 2.5 to 3.6 here against 4 and above for 55 °C units.",
+    models: [
+      { model: "10 kW", kw: 10, lph: 125, lphText: "125–130", cop: "2.52–3.30", chips: ["75 °C rated", "≤ 55 dB(A)", "105 kg"] },
+      { model: "15 kW", kw: 15, lph: 225, lphText: "225–230", cop: "2.56–3.40", chips: ["75 °C rated", "≤ 58 dB(A)", "150 kg"] },
+      { model: "30 kW", kw: 30, lph: 440, lphText: "440–450", cop: "2.56–3.45", chips: ["75 °C rated", "≤ 66 dB(A)", "310 kg"] },
+      { model: "45 kW", kw: 45, lph: 640, lphText: "640–650", cop: "2.57–3.47", chips: ["75 °C rated", "≤ 68 dB(A)", "372 kg"] },
+      { model: "60 kW", kw: 60, lph: 880, lphText: "880–900", cop: "2.56–3.55", chips: ["75 °C rated", "≤ 68 dB(A)", "482 kg"] },
+      { model: "90 kW", kw: 90, lph: 1300, lphText: "1,300–1,350", cop: "2.56–3.60", chips: ["75 °C rated", "≤ 75 dB(A)", "612 kg"] },
+    ],
+  },
+];
+
+/* ── Pools ────────────────────────────────────────────────────────────────── */
+
+// Sun Stellar: air 15 °C, water 26 °C (the winter-like condition of the three it prints) and advised pool volume.
+export const STELLAR_POOL = [
+  { model: "ST-HP-14", poolM3: 15, kw: 11, cop: 5, coolKw: 7.2 },
+  { model: "ST-HP-SP-27", poolM3: 25, kw: 19.3, cop: 4.7, coolKw: 16.5 },
+  { model: "ST-HP-SP-55", poolM3: 45, kw: 39.8, cop: 4.7, coolKw: 33.4 },
+  { model: "ST-HP-SP-80", poolM3: 60, kw: 53.5, cop: 4.7, coolKw: 48.5 },
+  { model: "ST-HP-SP-100", poolM3: 80, kw: 77.5, cop: 4.6, coolKw: 65.1 },
+  { model: "ST-HP-SP-125", poolM3: 100, kw: 90.3, cop: 4.7, coolKw: 78.5 },
+  { model: "ST-HP-SP-150", poolM3: 120, kw: 105.8, cop: 4.6, coolKw: 94.6 },
+];
+
 /* ── FAQ ──────────────────────────────────────────────────────────────────── */
 
 export const HEAT_PUMP_FAQS = [
@@ -166,7 +311,15 @@ export const HEAT_PUMP_FAQS = [
   },
   {
     q: "What size do I need for my home?",
-    a: "As a rule of thumb, a 200 L Racold heat pump suits a family of 3–4, 300 L suits 5–6, and 500 L suits villas and joint families with several bathrooms. Racold units also have a heating element mode for quick top-ups on peak mornings.",
+    a: "As a rule of thumb, a 200 L tank suits a family of 3–4, 300 L suits 5–6, and 500 L suits villas and joint families with several bathrooms. Racold and Sun Stellar both make all three sizes. If mornings are busy, look at litres per hour too: Sun Stellar's 5 kW units make about 110–120 L an hour, the 11 kW one 225–240 L.",
+  },
+  {
+    q: "Can one heat pump give hot water in winter and chilled water in summer?",
+    a: "Yes. Sun Stellar's hot and cold models heat to 60 °C in winter and chill water to about 10 °C in summer, which helps where the rooftop tank gets too hot to bathe with in May. Inter Solar offers cooling as an option on its domestic and commercial heat pumps.",
+  },
+  {
+    q: "Can a heat pump replace a boiler for process hot water?",
+    a: "Up to about 75–80 °C, yes. Sun Stellar's R134a high-temperature series is rated at 75 °C outlet with a COP of roughly 2.5 to 3.6. For steam or hotter water you still need a boiler, but the heat pump can preheat its feed water.",
   },
   {
     q: "How do you size a plant for a hotel or hospital?",

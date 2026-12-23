@@ -52,7 +52,7 @@ export function buildShopProductJsonLd(p: ShopProductLd) {
   const productId = `${url}#product`;
   const description = p.description || p.seo_description || p.name;
   const images = (p.image_urls ?? []).filter(Boolean).map(abs);
-  const rated = (p.review_count ?? 0) > 0 && (p.star_rating ?? 0) > 0;
+  // No aggregateRating: the products table's star_rating/review_count are seeded, not customer reviews.
 
   const product = {
     "@type": "Product",
@@ -82,9 +82,6 @@ export function buildShopProductJsonLd(p: ShopProductLd) {
       seller: { "@id": BUSINESS_ID },
       ...merchantPolicies(),
     },
-    ...(rated
-      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: p.star_rating, reviewCount: p.review_count, bestRating: 5 } }
-      : {}),
   };
 
   const page = {

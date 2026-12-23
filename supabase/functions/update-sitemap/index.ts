@@ -339,6 +339,41 @@ serve(async (req) => {
   </url>
   
   <url>
+    <loc>https://www.khandelwaldistributors.com/blogs/central-cold-water-ro-plant-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.khandelwaldistributors.com/blogs/heat-pump-water-heater-home-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.khandelwaldistributors.com/blogs/commercial-heat-pump-sizing-hotel-hospital</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.khandelwaldistributors.com/blogs/solar-water-heater-hard-water-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.khandelwaldistributors.com/blogs/how-to-choose-water-pump-leo</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://www.khandelwaldistributors.com/blogs/vrv-systems-india-energy-efficiency</loc>
     <lastmod>2025-11-08</lastmod>
     <changefreq>monthly</changefreq>

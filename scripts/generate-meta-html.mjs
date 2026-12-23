@@ -60,8 +60,6 @@ const staticRoutes = [
   },
 
   // Product category pages
-  { path: '/products/inverter-split-ac', title: 'Best Inverter Split AC Dealers in Bareilly | Energy Efficient Air Conditioners', description: 'Shop premium inverter split ACs in Bareilly. Top brands, expert installation, best prices. Save up to 60% on electricity bills.', image: `${BASE_URL}/og/inverter-split-ac.jpg` },
-  { path: '/products/non-inverter-split-ac', title: 'Best Non-Inverter AC Dealers in Bareilly | Budget Air Conditioners', description: 'Affordable non-inverter split ACs in Bareilly. Lower upfront cost, reliable cooling, perfect for budget-conscious buyers.', image: `${BASE_URL}/og/split-ac.jpg` },
   { path: '/products/cassette-ac', title: 'Best Cassette AC Dealers in Bareilly | Commercial Air Conditioning', description: 'Premium cassette ACs for commercial spaces in Bareilly. 360° airflow, invisible design, expert installation for offices and restaurants.', image: `${BASE_URL}/og/cassette-ac.jpg` },
   { path: '/products/floor-standing-ac', title: 'Best Floor Standing AC Dealers in Bareilly | Large Space Cooling', description: 'Premium floor standing ACs for large spaces in Bareilly. High capacity, powerful airflow, perfect for halls and commercial applications.', image: `${BASE_URL}/og/floor-standing-ac.jpg` },
   { path: '/products/window-ac', title: 'Best Window AC Dealers in Bareilly | Affordable Air Conditioners', description: 'Shop quality window ACs in Bareilly. Best prices, expert installation, reliable service. Perfect for small rooms and budget-conscious buyers.', image: `${BASE_URL}/og/window-ac.jpg` },
@@ -69,14 +67,15 @@ const staticRoutes = [
   { path: '/products/ductable-ac', title: 'Best Ductable AC Dealers in Bareilly | Central Air Conditioning Systems', description: 'Premium ductable ACs for large spaces in Bareilly. Concealed installation, uniform cooling, centralized control for offices and homes.', image: `${BASE_URL}/og/ductable-ac.jpg` },
   { path: '/products/vrv-system', title: 'VRV System Projects in Bareilly, Pilibhit, Shahjahanpur | Authorized Daikin Dealers', description: 'Complete VRV installation for commercial buildings across Bareilly, Pilibhit, Shahjahanpur, Badaun, Rampur & Moradabad. Energy efficient, expert installation.', image: `${BASE_URL}/og/vrv-system.jpg` },
   { path: '/products/chiller-system', title: 'Best Industrial Chiller Dealers in Bareilly | Commercial Cooling Solutions', description: 'Premium industrial chiller systems in Bareilly. Air-cooled, water-cooled, and absorption chillers for manufacturing and commercial applications.', image: `${BASE_URL}/og/chiller-system.jpg` },
-  { path: '/products/heat-pump', title: 'Heat Pump Water Heaters in Bareilly | Sun Stellar, Inter Solar Dealer', description: 'Special offer on Sun Stellar 300L Heat Pump at ₹1,30,000 + GST. Residential & Commercial heat pump solutions. Swimming pool heaters available.', image: `${BASE_URL}/og/heat-pump.jpg` },
+  { path: '/products/heat-pump', title: 'Heat Pumps in Bareilly: Residential & Commercial Hot Water', description: 'Residential heat pump water heaters and commercial heat pumps from Daikin, Racold, Sun Stellar and Inter Solar in Bareilly & West UP.', image: `${BASE_URL}/og/heat-pump.jpg` },
   { path: '/products/cold-room', title: 'Best Cold Room Dealers in Bareilly | Commercial Refrigeration Systems', description: 'Premium cold rooms and walk-in freezers in Bareilly. Temperature-controlled storage for food, pharma, and commercial applications.', image: `${BASE_URL}/og/cold-room.jpg` },
   { path: '/products/ahu-system', title: 'Best AHU System Dealers in Bareilly | Air Handling Unit Solutions', description: 'Premium air handling units for commercial and industrial applications in Bareilly. Custom AHU systems with advanced filtration and energy recovery.', image: `${BASE_URL}/og/ahu-system.jpg` },
   { path: '/products/deep-freezers', title: 'Kitchen & Restaurant Equipment Dealers in Bareilly | Commercial Refrigeration Solutions', description: 'Premium kitchen & restaurant equipment — visi coolers, freezers, coffee machines, dishwashers from Elanpro, Trufrost, Rockwell in Bareilly.', image: `${BASE_URL}/og/deep-freezer.jpg` },
-  { path: '/products/modular-ot', title: 'Modular Operating Theatre (OT) - Complete Turnkey Solution | Bareilly, UP', description: 'ISO compliant modular OT with laminar air flow, HEPA filtration, and all critical components. Expert installation in Bareilly, Uttar Pradesh.', image: `${BASE_URL}/og/ot-wall-panels.jpg` },
+  { path: '/products/modular-ot', title: 'Modular Operation Theatre (OT) to NABH 2018 | Bareilly, UP', description: 'Modular OTs for hospitals in Bareilly & West UP: sealed panels and doors, HEPA laminar airflow, dedicated AHU. Type A ISO 5 or Type B ISO 6, +2.5 Pa, 20 ACH.', image: `${BASE_URL}/og/modular-ot.jpg` },
   { path: '/products/water-cooler', title: 'Best Water Cooler Dealers in Bareilly | Premium Cooling Solutions', description: 'Premium water cooling and dispensing solutions for offices, schools, and commercial spaces in Bareilly. Pure, cool water 24/7.', image: `${BASE_URL}/og/water-cooler.jpg` },
   { path: '/products/alkaline-ro', title: 'Best Alkaline RO Dealers in Bareilly | Healthy Water Solutions', description: 'Premium alkaline RO water purifiers in Bareilly. 8-stage purification, health benefits, mineral-rich water with professional installation.', image: `${BASE_URL}/og/alkaline-ro.jpg` },
-  { path: '/products/solar-water-heater', title: 'Best Solar Water Heater Dealers in Bareilly | Eco-Friendly Solutions', description: 'Premium solar water heating systems in Bareilly. Save 80% on electricity bills with eco-friendly solar geysers. Professional installation and service.', image: `${BASE_URL}/og/solar-water-heater.jpg` },
+  { path: '/products/solar-water-heater', title: 'Solar Water Heaters in Bareilly: 100 to 500 L for Hard Water', description: 'Sun Stellar solar water heaters in Bareilly, 100 to 500 L for homes and larger for hotels, with tanks matched to your water.', image: `${BASE_URL}/og/solar.jpg` },
+  { path: '/products/central-cold-water-ro', title: 'RO Plants & Central Cold Water Systems in Bareilly', description: 'RO plants from 250 to 50,000 L/h and water chillers from 1 to 100 TR for schools, hospitals, hotels and factories.', image: `${BASE_URL}/og/water-plant.jpg` },
   { path: '/products/ventilation-hrv', title: 'Best Ventilation & HRV System Dealers in Bareilly | Fresh Air Solutions', description: 'Premium ventilation and heat recovery systems in Bareilly. Fresh air solutions with energy recovery for homes and commercial buildings.', image: `${BASE_URL}/og/ventilation-hrv.jpg` },
   { path: '/products/air-purifier', title: 'Best Air Purifier & Water Softener Dealers in Bareilly | Health Solutions', description: 'Premium air purification and water softening systems in Bareilly. HEPA air purifiers, water softeners for complete health protection and wellness.', image: `${BASE_URL}/og/air-purifier.jpg` },
   { path: '/products/stabilizers', title: 'AC Stabilizer & Mainline Stabilizer Dealers in Bareilly | V-Guard, Microtek, Bluebird, Lifebird', description: 'Best AC stabilizers in Bareilly. V-Guard, Seiko, Microtek (aluminium), Bluebird (copper) — 4–5 KVA for ACs. Lifebird mainline up to 10 KVA for whole-home protection.', image: `${BASE_URL}/og/inverter-split-ac.jpg` },
@@ -92,7 +91,7 @@ const staticRoutes = [
   { path: '/brands/mitsubishi-heavy', title: 'Mitsubishi Heavy AC Dealer Bareilly | Premium Inverter AC | Khandelwal Distributors', description: 'Authorized Mitsubishi Heavy Industries AC dealer in Bareilly. Premium Japanese technology — cassette ACs, VRF systems, expert installation.', image: `${BASE_URL}/og/cassette-ac.jpg` },
 ];
 
-// ── Hardcoded blog data (matches src/hooks/useBlogs.ts) ────────────────────────
+// ── Older blog posts (newer ones are prerendered from src/data/blog-posts.ts via src/seo/blog-html.ts) ────────────────────────
 const blogs = [
   {
     slug: 'vrv-systems-india-energy-efficiency',
@@ -204,7 +203,7 @@ function writeRoute(baseHtml, routePath, meta) {
 function renderShopProductBody(p, formatUpdated) {
   const e = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const price = Math.round(p.price).toLocaleString('en-IN');
-  const features = (p.features ?? []).map((f) => `<li>${e(f)}</li>`).join('');
+  const features = (p.features ?? []).filter((f) => f && !/^https?:/i.test(f)).map((f) => `<li>${e(f)}</li>`).join('');
   const specs = Object.entries(p.specifications ?? {})
     .filter(([k, v]) => !k.startsWith('__') && (typeof v === 'string' || typeof v === 'number'))
     .map(([k, v]) => `<tr><th>${e(k.replace(/_/g, ' '))}</th><td>${e(v)}</td></tr>`)
@@ -212,7 +211,7 @@ function renderShopProductBody(p, formatUpdated) {
   return `<main data-prerender><nav><a href="/">Home</a> / <a href="/shop">Shop</a></nav>
 <h1>${e(p.name)}</h1>
 <p>Model ${e(p.model)} · ${e(p.brand)}${p.tonnage ? ` · ${e(p.tonnage)} ton` : ''}</p>
-<p><strong>₹${price}</strong> inclusive of all taxes. Free shipping across UP. Returns within 5 days of delivery (<a href="/refund-policy">refund policy</a>).</p>
+<p><strong>₹${price}</strong> inclusive of all taxes. Free shipping across UP. Returns within 5 days of delivery (<a href="/refund-policy">refund policy</a>).${p.ac_type === 'split' ? ' Standard installation ₹1,500.' : ''}</p>
 ${p.updated_at ? `<p>Last updated: <time datetime="${e(p.updated_at)}">${e(formatUpdated(p.updated_at))}</time></p>` : ''}
 ${p.description ? `<p>${e(p.description)}</p>` : ''}
 ${features ? `<h2>Key features</h2><ul>${features}</ul>` : ''}
@@ -353,6 +352,38 @@ try {
   console.warn(`  ⚠ Could not bake project list into /projects HTML: ${err.message}`);
 }
 
+// 0b. /products/split-ac: built from the shop's split AC rows, so it needs the product fetch.
+const products = await fetchProducts();
+try {
+  const split = await bundleTs(`export { SPLIT_META, buildSplitAcJsonLd, renderSplitAcHtml } from './src/seo/split-ac.ts';
+                                export { toSplitAcs } from './src/data/split-ac.ts';
+                                export { jsonLdString } from './src/lib/product-jsonld.ts';`);
+  const acs = split.toSplitAcs(products.filter((p) => p.ac_type === 'split'));
+  const shop = await bundleTs(`export { SHOP_META, buildShopJsonLd, renderShopHtml } from './src/seo/shop.ts';`);
+  if (products.length) {
+    pageExtras.set(shop.SHOP_META.path, {
+      title: shop.SHOP_META.title,
+      description: shop.SHOP_META.description,
+      image: `${BASE_URL}${shop.SHOP_META.ogImage}`,
+      headHtml: `<script type="application/ld+json" data-prerender>${split.jsonLdString(shop.buildShopJsonLd(products))}</script>`,
+      bodyHtml: shop.renderShopHtml(products),
+    });
+    console.log(`Shop page: baked ${products.length} products into HTML.`);
+  }
+  if (acs.length) {
+    pageExtras.set(split.SPLIT_META.path, {
+      title: split.SPLIT_META.title,
+      description: split.SPLIT_META.description,
+      image: `${BASE_URL}${split.SPLIT_META.ogImage}`,
+      headHtml: `<script type="application/ld+json" data-prerender>${split.jsonLdString(split.buildSplitAcJsonLd(acs))}</script>`,
+      bodyHtml: split.renderSplitAcHtml(acs),
+    });
+    console.log(`\nSplit AC page: baked ${acs.length} shop models into HTML.`);
+  }
+} catch (err) {
+  console.warn(`  ⚠ Could not bake the split AC page: ${err.message}`);
+}
+
 // 1. Static routes
 console.log('\nGenerating static routes…');
 for (const route of staticRoutes) {
@@ -381,8 +412,6 @@ for (const blog of blogs) {
 }
 
 // 3. Shop product detail pages (fetched from Supabase at build time)
-console.log('\nFetching products from Supabase…');
-const products = await fetchProducts();
 let shopLd = null;
 try {
   shopLd = await bundleTs(`export { buildShopProductJsonLd, formatUpdated } from './src/seo/shop-product.ts';
@@ -396,7 +425,7 @@ if (products.length > 0) {
     const title = p.seo_title || `${p.name} - ${p.model} | Khandelwal Distributors`;
     const description = p.seo_description
       || p.description
-      || `Buy ${p.name} ${p.model} at best price. ${p.tonnage} ton AC with ${p.energy_rating} energy rating. Free installation & warranty.`;
+      || `${p.name}, model ${p.model}, at ₹${Math.round(p.price).toLocaleString('en-IN')} incl. GST. Free shipping across UP.`;
     const image = Array.isArray(p.image_urls) && p.image_urls[0]
       ? p.image_urls[0]
       : GENERIC_IMAGE;

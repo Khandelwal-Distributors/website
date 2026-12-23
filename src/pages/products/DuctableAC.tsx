@@ -1102,7 +1102,7 @@ const CHOICES = [
   {
     name: "Splits",
     rows: ["Every room its own", "On the wall", "One per room", "Good with inverter", "A few separate rooms"],
-    href: "/products/inverter-split-ac",
+    href: "/products/split-ac",
   },
 ];
 const CHOICE_ROWS = ["Temperature control", "What you see", "Outdoor units", "Part-load efficiency", "Best for"];

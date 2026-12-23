@@ -25,7 +25,7 @@ export interface Product {
   slug: string;
   seo_title: string | null;
   seo_description: string | null;
-  ac_type: 'split' | 'window' | 'cassette' | 'ductable' | 'tower';
+  ac_type: 'split' | 'window' | 'cassette' | 'ductable' | 'tower' | 'portable';
   created_at: string;
   updated_at: string;
 }
@@ -170,5 +170,17 @@ export function useBrands() {
       if (error) throw error;
       return data as Brand[];
     },
+  });
+}
+/** Every available product, once: the shop filters and sorts in the browser. */
+export function useShopProducts() {
+  return useQuery({
+    queryKey: ['shop-products'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('products').select('*').eq('is_available', true).order('price');
+      if (error) throw error;
+      return data as Product[];
+    },
+    staleTime: 5 * 60 * 1000,
   });
 }

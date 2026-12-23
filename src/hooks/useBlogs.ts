@@ -1,3 +1,4 @@
+import { NEW_POSTS, type Blog } from '@/data/blog-posts';
 import vrvSystemImg from '@/assets/vrv-system.jpg';
 import heatPumpImg from '@/assets/heat-pump.jpg';
 import coldRoomImg from '@/assets/cold-room.jpg';
@@ -5,22 +6,11 @@ import otHeroBgImg from '@/assets/ot-hero-bg.jpg';
 import alkalineRoImg from '@/assets/alkaline-ro.jpg';
 import ahuSystemImg from '@/assets/ahu-system.jpg';
 
-export interface Blog {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  content: string;
-  author: string;
-  date: string;
-  readTime: string;
-  category: string;
-  image: string;
-  tags: string[];
-  featured: boolean;
-}
+export type { Blog };
 
 export const blogs: Blog[] = [
+  // Newest first. New posts live in src/data/blog-posts.ts and are prerendered from there.
+  ...NEW_POSTS,
   {
     id: "1",
     slug: "vrv-systems-india-energy-efficiency",

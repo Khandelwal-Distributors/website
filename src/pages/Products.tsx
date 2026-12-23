@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Phone, ArrowLeft, Star, Thermometer, Wind, Zap } from "lucide-react";
+import { Phone, ArrowLeft, Star, Thermometer, Waves, Wind, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import OptimizedImage from "@/components/OptimizedImage";
@@ -35,29 +35,15 @@ import productsHeroBg from "@/assets/products-hero-bg.jpg";
 const Products = () => {
   const productCategories = [
     {
-      id: "inverter-split-ac",
-      title: "Inverter Split Air Conditioners",
-      description: "Energy-efficient inverter technology split ACs with variable speed",
+      id: "split-ac",
+      title: "Split Air Conditioners",
+      description: "Inverter and non-inverter split ACs at our shop prices, with a room sizer and running cost calculator",
       image: inverterSplitAc,
       icon: <Thermometer className="h-6 w-6" />,
-      brands: ["Daikin", "Mitsubishi Heavy", "Carrier", "Amstrad", "Midea", "Godrej"],
+      brands: ["Daikin", "Godrej", "Mitsubishi Heavy", "Carrier", "Midea"],
       products: [
-        { name: "Daikin FTXS35K Inverter", capacity: "1.5 Ton", rating: "5 Star", price: "₹38,000" },
-        { name: "Carrier Inverter Neo", capacity: "1 Ton", rating: "5 Star", price: "₹32,000" },
-        { name: "Mitsubishi Heavy Inverter", capacity: "1 Ton", rating: "5 Star", price: "₹35,000" }
-      ]
-    },
-    {
-      id: "non-inverter-split-ac",
-      title: "Non-Inverter Split Air Conditioners",
-      description: "Fixed speed split ACs for consistent cooling performance",
-      image: splitAc,
-      icon: <Thermometer className="h-6 w-6" />,
-      brands: ["Daikin", "Mitsubishi Heavy", "Carrier", "Amstrad", "Midea", "Godrej"],
-      products: [
-        { name: "Carrier Estrella", capacity: "1.5 Ton", rating: "3 Star", price: "₹25,000" },
-        { name: "Godrej Fixed Speed", capacity: "1 Ton", rating: "3 Star", price: "₹22,000" },
-        { name: "Amstrad Non-Inverter", capacity: "1.5 Ton", rating: "2 Star", price: "₹20,000" }
+        { name: "Daikin inverter splits", capacity: "1–2.6 Ton", rating: "3–5 Star", price: "Shop price" },
+        { name: "Godrej inverter splits", capacity: "1–2.5 Ton", rating: "3–5 Star", price: "Shop price" }
       ]
     },
     {
@@ -141,14 +127,13 @@ const Products = () => {
     {
       id: "solar-water-heater",
       title: "Solar Water Heaters",
-      description: "Eco-friendly solar water heating systems",
+      description: "Tube and flat plate solar water heaters, with a tank matched to your water",
       image: solarWaterHeater,
       icon: <Zap className="h-6 w-6" />,
       brands: ["Inter Solar", "Sun Stellar"],
       products: [
-        { name: "Inter Solar 100L", capacity: "100 Liters", rating: "Residential", price: "₹25,000" },
-        { name: "Inter Solar 200L", capacity: "200 Liters", rating: "Family", price: "₹35,000" },
-        { name: "Inter Solar 300L", capacity: "300 Liters", rating: "Commercial", price: "₹45,000" }
+        { name: "Tube (ETC) systems", capacity: "100–500 L", rating: "Soft or hard water", price: "On request" },
+        { name: "Flat plate (FPC) systems", capacity: "100–500 L", rating: "Up to 6 bar", price: "On request" }
       ]
     },
     {
@@ -188,6 +173,30 @@ const Products = () => {
         { name: "Elanpro Glass Door Freezer", capacity: "400L", rating: "Commercial", price: "₹45,000" },
         { name: "Elanpro Chest Freezer", capacity: "300L", rating: "Heavy Duty", price: "₹38,000" },
         { name: "Elanpro Display Freezer", capacity: "500L", rating: "Display", price: "₹55,000" }
+      ]
+    },
+    {
+      id: "central-cold-water-ro",
+      title: "Central Cold Water & RO Plants",
+      description: "RO plants, water chillers, insulated tanks and LEO pumps for a whole building, with a plant sizer",
+      image: "/img/water-plant/ro-twin.webp",
+      icon: <Waves className="h-6 w-6" />,
+      brands: ["CP System", "LEO", "Sun Stellar"],
+      products: [
+        { name: "RO plants", capacity: "250–50,000 L/h", rating: "FRP or steel", price: "On request" },
+        { name: "Water chillers", capacity: "1–100 TR", rating: "Drinking & process", price: "On request" }
+      ]
+    },
+    {
+      id: "pumps",
+      title: "Pumps",
+      description: "LEO booster, circulation, borehole, sewage, solar and split-case pumps, with a flow and head finder",
+      image: "/img/pumps/lpp.jpg",
+      icon: <Waves className="h-6 w-6" />,
+      brands: ["LEO"],
+      products: [
+        { name: "LRP / LP(m) circulation pumps", capacity: "up to 32 m³/h", rating: "Hot & chilled water", price: "On request" },
+        { name: "LVS / LVR vertical multistage", capacity: "up to 240 m³/h", rating: "Booster & fire", price: "On request" }
       ]
     },
     {
@@ -420,10 +429,10 @@ const Products = () => {
                 },
                 {
                   title: "Modular Operating Theatre (OT)",
-                  brand: "Complete Turnkey Solution",
-                  description: "ISO compliant modular OT with all critical components",
+                  brand: "Turnkey, to NABH 2018",
+                  description: "Sealed modular theatres with a dedicated AHU and HEPA laminar airflow",
                   image: wallPanelsImg,
-                  products: ["HEPA filtration", "Hermetically sealed doors", "Laminar air flow"],
+                  products: ["HEPA laminar airflow", "Hermetically sealed doors", "Type A ISO 5 / Type B ISO 6"],
                   link: "/products/modular-ot"
                 }
               ].map((item, index) => (

@@ -31,8 +31,7 @@ const Blogs = lazy(() => import("./pages/Blogs"));
 const BlogDetail = lazy(() => import("./pages/BlogDetail"));
 
 // Import individual product category pages
-const InverterSplitAC = lazy(() => import("./pages/products/InverterSplitAC"));
-const NonInverterSplitAC = lazy(() => import("./pages/products/NonInverterSplitAC"));
+const SplitAC = lazy(() => import("./pages/products/SplitAC"));
 const CassetteAC = lazy(() => import("./pages/products/CassetteAC"));
 const FloorStandingAC = lazy(() => import("./pages/products/FloorStandingAC"));
 const WindowAC = lazy(() => import("./pages/products/WindowAC"));
@@ -51,6 +50,8 @@ const AHUSystem = lazy(() => import("./pages/products/AHUSystem"));
 const DeepFreezers = lazy(() => import("./pages/products/DeepFreezers"));
 const ModularOT = lazy(() => import("./pages/products/ModularOT"));
 const Stabilizers = lazy(() => import("./pages/products/Stabilizers"));
+const Pumps = lazy(() => import("./pages/products/Pumps"));
+const CentralWater = lazy(() => import("./pages/products/CentralWater"));
 
 // Import brand pages
 const Voltas = lazy(() => import("./pages/brands/Voltas"));
@@ -95,8 +96,9 @@ const App = () => {
                     <Route path="/admin" element={<Admin />} />
 
                     {/* Individual product category routes */}
-                    <Route path="/products/inverter-split-ac" element={<InverterSplitAC />} />
-                    <Route path="/products/non-inverter-split-ac" element={<NonInverterSplitAC />} />
+                    <Route path="/products/split-ac" element={<SplitAC />} />
+                    <Route path="/products/inverter-split-ac" element={<Navigate to="/products/split-ac" replace />} />
+                    <Route path="/products/non-inverter-split-ac" element={<Navigate to="/products/split-ac" replace />} />
                     <Route path="/products/cassette-ac" element={<CassetteAC />} />
                     <Route path="/products/floor-standing-ac" element={<FloorStandingAC />} />
                     <Route path="/products/window-ac" element={<WindowAC />} />
@@ -115,6 +117,8 @@ const App = () => {
                     <Route path="/products/deep-freezers" element={<DeepFreezers />} />
                     <Route path="/products/modular-ot" element={<ModularOT />} />
                     <Route path="/products/stabilizers" element={<Stabilizers />} />
+                    <Route path="/products/pumps" element={<Pumps />} />
+                    <Route path="/products/central-cold-water-ro" element={<CentralWater />} />
 
                     {/* Brand pages routes */}
                     <Route path="/brands/voltas" element={<Voltas />} />

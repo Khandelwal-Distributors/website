@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowRight, Building2, Droplets, Home, Minus, Phone, Plus, ShieldCheck, Waves, Zap, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowRight, Building2, Home, Minus, Phone, Plus, ShieldCheck, Snowflake, Sun, Waves, Zap, type LucideIcon } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import YouTubeVideos from "@/components/YouTubeVideos";
@@ -9,13 +9,18 @@ import ProjectCard from "@/components/projects/ProjectCard";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { BlueprintPanel, Chip, Eyebrow, SectionHeading, kdButton } from "@/components/kd";
 import {
+  COMMERCIAL_SERIES,
   HEAT_PUMP_FAQS,
   HP_IMG,
+  INTER_SOLAR_DOMESTIC,
+  INTER_SOLAR_TANKS,
   OCCUPANCY,
   RACOLD_COMMERCIAL,
   RACOLD_DOMESTIC,
   RACOLD_DOMESTIC_SPECS,
   SIZING,
+  STELLAR_DOMESTIC,
+  STELLAR_POOL,
   UHA_AMBIENT,
   UHA_MAX_UNITS,
   UHA_MODELS,
@@ -37,12 +42,49 @@ const KWH_PER_L_K = 4.186 / 3600;
 
 /* ── Hero ─────────────────────────────────────────────────────────────────── */
 
-const SCALES: { href: string; icon: LucideIcon; label: string; range: string; note: string }[] = [
-  { href: "#homes", icon: Home, label: "Homes", range: "200–500 L", note: "Racold · Sun Stellar · Inter Solar" },
-  { href: "#commercial", icon: Building2, label: "Commercial", range: "161–1,031 L/h", note: "Racold R HPWH, 7.5–48 kW" },
-  { href: "#central-plant", icon: Droplets, label: "Central plant", range: "Up to 27,520 L/h", note: "Daikin UHA, 16 × 80 kW" },
-  { href: "#pool", icon: Waves, label: "Pools", range: "COP ≈ 5", note: "Racold pool heat pumps" },
+const CATEGORIES: { href: string; icon: LucideIcon; label: string; range: string; note: string; links: { href: string; label: string }[] }[] = [
+  {
+    href: "#residential",
+    icon: Home,
+    label: "Residential water heating",
+    range: "200 to 500 L tanks",
+    note: "For homes, villas, apartments and small hostels.",
+    links: [
+      { href: "#racold-home", label: "Racold" },
+      { href: "#stellar-home", label: "Sun Stellar hot & cold" },
+      { href: "#inter-home", label: "Inter Solar" },
+      { href: "/products/solar-water-heater", label: "Solar water heaters" },
+    ],
+  },
+  {
+    href: "#commercial",
+    icon: Building2,
+    label: "Commercial heat pumps",
+    range: "125 to 27,520 L an hour",
+    note: "For hotels, hospitals, hostels, industry and pools.",
+    links: [
+      { href: "#central-plant", label: "Daikin UHA plant" },
+      { href: "#size", label: "Plant sizer" },
+      { href: "#ranges", label: "Racold, Sun Stellar, Inter Solar" },
+      { href: "#pool", label: "Pools" },
+    ],
+  },
 ];
+
+const CategoryHeader = ({ id, number, icon: Icon, title, text }: { id: string; number: string; icon: LucideIcon; title: string; text: string }) => (
+  <div id={id} className="scroll-mt-20 bg-kd-ink py-8 text-white md:py-12">
+    <div className="container mx-auto flex items-center gap-5 px-4 md:gap-8">
+      <span className="grid h-14 w-14 flex-none place-items-center rounded-[14px] bg-kd-orange md:h-20 md:w-20">
+        <Icon className="h-7 w-7 md:h-9 md:w-9" aria-hidden="true" />
+      </span>
+      <div>
+        <p className="kd-mono text-[11px] text-kd-on-navy-muted">Category {number} of 2</p>
+        <h2 className="kd-display mt-1 text-[clamp(1.625rem,4vw,3rem)] text-white">{title}</h2>
+        <p className="mt-1.5 max-w-2xl text-[15px] text-kd-on-navy-muted md:text-base">{text}</p>
+      </div>
+    </div>
+  </div>
+);
 
 const Hero = () => {
   const ref = UHA_MODELS[1];
@@ -104,19 +146,29 @@ const Hero = () => {
         </figure>
       </div>
 
-      <nav aria-label="Heat pump ranges" className="container mx-auto px-4 pb-10 md:pb-14">
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {SCALES.map((s) => (
-            <li key={s.href}>
-              <a
-                href={s.href}
-                className="group flex h-full flex-col rounded-[14px] border border-kd-ink/10 bg-white p-4 transition-colors hover:border-kd-orange md:p-5"
-              >
-                <s.icon className="h-5 w-5 text-kd-orange" aria-hidden="true" />
-                <span className="mt-3 font-display text-lg font-extrabold text-kd-ink">{s.label}</span>
-                <span className="font-display text-[15px] font-bold text-kd-orange">{s.range}</span>
-                <span className="mt-1 text-[13px] text-kd-ink/60">{s.note}</span>
+      <nav aria-label="Heat pump categories" className="container mx-auto px-4 pb-10 md:pb-14">
+        <ul className="grid gap-3 md:grid-cols-2 md:gap-5">
+          {CATEGORIES.map((c) => (
+            <li key={c.href} className="rounded-[18px] border border-kd-ink/10 bg-white p-5 md:p-7">
+              <a href={c.href} className="group flex items-start gap-4">
+                <c.icon className="mt-1 h-7 w-7 flex-none text-kd-orange" aria-hidden="true" />
+                <span className="flex-1">
+                  <span className="block font-display text-xl font-extrabold text-kd-ink group-hover:text-kd-orange md:text-2xl">{c.label}</span>
+                  <span className="block font-display text-[15px] font-bold text-kd-orange">{c.range}</span>
+                  <span className="mt-1 block text-[14px] text-kd-ink/60">{c.note}</span>
+                </span>
+                <ArrowDown className="mt-1.5 h-5 w-5 flex-none text-kd-ink/40 group-hover:text-kd-orange" aria-hidden="true" />
               </a>
+              <div className="mt-4 flex flex-wrap gap-2 border-t border-kd-ink/10 pt-4">
+                {c.links.map((l) => {
+                  const cls = "rounded-full border border-kd-ink/15 px-3 py-1.5 text-[13px] font-semibold text-kd-ink hover:border-kd-orange";
+                  return l.href.startsWith("/") ? (
+                    <Link key={l.href} to={l.href} className={cls}>{l.label}</Link>
+                  ) : (
+                    <a key={l.href} href={l.href} className={cls}>{l.label}</a>
+                  );
+                })}
+              </div>
             </li>
           ))}
         </ul>
@@ -483,10 +535,18 @@ const sizePlant = (dailyLitres: number) => {
     RACOLD_COMMERCIAL.map((m) => {
       const lph = m.litresPerHour * 0.81;
       const qty = Math.ceil(dailyLitres / (lph * runHours));
-      return { brand: "Racold", model: m.model, qty, kw: qty * m.kw, lph: qty * lph, href: "#commercial" };
+      return { brand: "Racold", model: m.model, qty, kw: qty * m.kw, lph: qty * lph, href: "#ranges" };
     }).filter((o) => o.qty <= 6),
   );
-  return [daikin, racold].filter(Boolean) as Option[];
+  // Inter Solar rates at the same 20/15 °C point, so it takes the same winter factor.
+  const inter = pick(
+    COMMERCIAL_SERIES.find((x) => x.id === "inter")!.models.map((m) => {
+      const lph = m.lph! * 0.81;
+      const qty = Math.ceil(dailyLitres / (lph * runHours));
+      return { brand: "Inter Solar", model: m.model, qty, kw: qty * m.kw, lph: qty * lph, href: "#ranges" };
+    }).filter((o) => o.qty <= 6),
+  );
+  return [daikin, racold, inter].filter(Boolean) as Option[];
 };
 
 const Sizer = () => {
@@ -585,7 +645,7 @@ const Sizer = () => {
               About {fmt(kwhDay)} kWh of electricity a day on a heat pump (COP {fmt(uhaAt("UHA100B5", "cop", 25), 1)} at Bareilly's 25 °C average).
             </p>
 
-            <div className="mt-6 grid flex-1 gap-3 sm:grid-cols-2">
+            <div className="mt-6 grid flex-1 content-start gap-3 sm:grid-cols-2">
               {options.length ? (
                 options.map((o) => (
                   <a key={o.brand} href={o.href} className="rounded-[14px] border border-white/15 p-4 transition-colors hover:border-kd-orange">
@@ -599,7 +659,7 @@ const Sizer = () => {
                   </a>
                 ))
               ) : (
-                <a href="#homes" className="rounded-[14px] border border-white/15 p-4 transition-colors hover:border-kd-orange sm:col-span-2">
+                <a href="#residential" className="rounded-[14px] border border-white/15 p-4 transition-colors hover:border-kd-orange sm:col-span-2">
                   <p className="kd-mono text-[11px] text-kd-eyebrow-dark">Domestic</p>
                   <p className="mt-1.5 font-display text-2xl font-extrabold">A {daily <= 250 ? 200 : daily <= 400 ? 300 : 500} L tank heat pump</p>
                   <p className="mt-1 text-[13px] text-kd-on-navy-muted">Under 600 L a day, a domestic heat pump with storage does the job.</p>
@@ -620,49 +680,99 @@ const Sizer = () => {
   );
 };
 
-/* ── Racold commercial ───────────────────────────────────────────────────── */
+/* ── Commercial ranges by brand ──────────────────────────────────────────── */
+
+const RACOLD_SERIES: (typeof COMMERCIAL_SERIES)[number] = {
+  id: "racold",
+  brand: "Racold",
+  tab: "Racold",
+  title: "7.5 to 48 kW, COP up to 4.96",
+  lead: "Packaged heat pumps for restaurants, gyms, hostels, salons and smaller hotels. Plumb straight into an insulated tank, link several for bigger loads.",
+  image: "racold-37kw",
+  note: "Racold test conditions: 20/15 °C outdoor, water heated from 15 to 55 °C. Wired digital display on every model.",
+  models: RACOLD_COMMERCIAL.map((m) => ({
+    model: m.model,
+    kw: m.kw,
+    lph: m.litresPerHour,
+    cop: m.cop.toFixed(2),
+    chips: [`Up to ${m.maxOutletC} °C`, `${m.range[0]} to ${m.range[1]} °C`, m.refrigerant, `${m.weightKg} kg`],
+  })),
+};
+const RANGES = [RACOLD_SERIES, ...COMMERCIAL_SERIES];
 
 const Commercial = () => {
-  const top = RACOLD_COMMERCIAL[RACOLD_COMMERCIAL.length - 1].litresPerHour;
+  const [id, setId] = useState(RANGES[0].id);
+  const series = RANGES.find((r) => r.id === id)!;
+  const top = Math.max(...series.models.map((m) => m.lph ?? 0));
   return (
-    <section id="commercial" className="scroll-mt-20 py-12 md:py-24">
+    <section id="ranges" className="scroll-mt-20 py-12 md:py-24">
       <div className="container mx-auto px-4">
         <SectionHeading
-          eyebrow="Racold commercial · R HPWH"
-          title="161 to 1,031 litres an hour, from one unit"
-          lead="Packaged heat pumps for restaurants, gyms, hostels, salons and smaller hotels. Plumb straight into an insulated tank, link several for bigger loads."
+          eyebrow="Packaged units"
+          title="Pick a range"
+          lead="Racold, Sun Stellar and Inter Solar units plumb into an insulated tank and link together for bigger loads. Two ranges are special: EVI for freezing hills, and 75 °C for process heat."
         />
-        <ol className="divide-y divide-kd-ink/10 border-y border-kd-ink/10">
-          {RACOLD_COMMERCIAL.map((m) => (
-            <li key={m.model} className="grid grid-cols-[64px_1fr] items-center gap-x-4 gap-y-3 py-5 md:grid-cols-[96px_1.1fr_1.6fr_auto] md:gap-x-8">
-              <div className="row-span-2 grid h-16 w-16 place-items-center rounded-[12px] bg-kd-soft p-1.5 md:row-span-1 md:h-24 md:w-24">
-                <img src={`${HP_IMG}/${m.image}.webp`} alt={`Racold ${m.model}`} loading="lazy" className="max-h-full w-auto object-contain mix-blend-multiply" />
-              </div>
-              <div>
-                <p className="font-display text-xl font-extrabold text-kd-ink md:text-2xl">{m.kw} kW</p>
-                <p className="kd-mono text-[11px] text-kd-ink/50">{m.model}</p>
-              </div>
-              <div className="col-start-2 md:col-start-auto">
-                <div className="flex items-baseline justify-between text-[14px]">
-                  <span className="font-semibold text-kd-ink">{fmt(m.litresPerHour)} L/h</span>
-                  <span className="text-kd-ink/60">COP {m.cop.toFixed(2)}</span>
-                </div>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-kd-ink/[0.07]">
-                  <div className="h-full rounded-full bg-kd-orange" style={{ width: `${(m.litresPerHour / top) * 100}%` }} />
-                </div>
-              </div>
-              <ul className="col-start-2 flex flex-wrap gap-1.5 md:col-start-auto md:w-[260px] md:justify-end">
-                <Chip>Up to {m.maxOutletC} °C</Chip>
-                <Chip>{m.range[0]} to {m.range[1]} °C</Chip>
-                <Chip>{m.refrigerant}</Chip>
-                <Chip>{m.weightKg} kg</Chip>
-              </ul>
-            </li>
+        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Commercial range">
+          {RANGES.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              onClick={() => setId(r.id)}
+              aria-pressed={r.id === id}
+              className={cn(
+                "rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors",
+                r.id === id ? "border-kd-ink bg-kd-ink text-white" : "border-kd-ink/15 text-kd-ink hover:border-kd-ink/40",
+              )}
+            >
+              {r.tab}
+            </button>
           ))}
-        </ol>
-        <p className="mt-4 text-[13px] text-kd-ink/55">
-          Racold test conditions: 20/15 °C outdoor, water heated from 15 to 55 °C. Wired digital display on every model.
-        </p>
+        </div>
+        <div className="grid gap-6 lg:grid-cols-[300px_1fr] lg:gap-12">
+          <div>
+            <div className="h-56 rounded-[16px] border border-kd-ink/10 bg-white p-5">
+              <img src={`${HP_IMG}/${series.image}.webp`} alt={`${series.brand} ${series.tab} commercial heat pump`} loading="lazy" className="h-full w-full object-contain" />
+            </div>
+            <p className="kd-mono mt-4 text-[11px] text-kd-orange">{series.brand}</p>
+            <h3 className="mt-1 font-display text-xl font-extrabold text-kd-ink md:text-2xl">{series.title}</h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-kd-ink/65">{series.lead}</p>
+            <a
+              href={whatsappLink(`Hi, I'd like a quote for a ${series.brand} commercial heat pump (${series.tab}).`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(kdButton.dark, "mt-4")}
+            >
+              <WhatsAppIcon className="h-4 w-4" aria-hidden="true" /> Get a price
+            </a>
+          </div>
+          <div>
+            <ol className="divide-y divide-kd-ink/10 border-y border-kd-ink/10">
+              {series.models.map((m) => (
+                <li key={m.model} className="grid gap-x-8 gap-y-2.5 py-4 md:grid-cols-[150px_1fr]">
+                  <div className="flex items-baseline justify-between gap-3 md:block">
+                    <p className="font-display text-xl font-extrabold text-kd-ink">{m.kw} kW</p>
+                    {m.model !== `${m.kw} kW` && <p className="kd-mono text-[11px] text-kd-ink/50">{m.model}</p>}
+                  </div>
+                  <div>
+                    <div className="flex items-baseline justify-between text-[14px]">
+                      <span className="font-semibold text-kd-ink">{m.lphText ?? fmt(m.lph!)} L/h</span>
+                      <span className="text-kd-ink/60">COP {m.cop}</span>
+                    </div>
+                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-kd-ink/[0.07]">
+                      <div className="h-full rounded-full bg-kd-orange" style={{ width: `${((m.lph ?? 0) / top) * 100}%` }} />
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {m.chips.map((c) => (
+                        <Chip key={c}>{c}</Chip>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-[13px] text-kd-ink/55">{series.note}</p>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -712,11 +822,15 @@ const RACOLD_FEATURES = [
 ];
 
 const Homes = () => (
-  <section id="homes" className="scroll-mt-20 bg-kd-soft py-12 md:py-24">
+  <section className="scroll-mt-20 bg-kd-soft py-12 md:py-24">
     <div className="container mx-auto px-4">
-      <SectionHeading eyebrow="For homes" title="A tank in the utility, a small unit outside" />
+      <SectionHeading
+        eyebrow="Heat pumps for homes"
+        title="A tank in the utility, a small unit outside"
+        lead="Three brands, one idea: a 200 to 500 L insulated tank, heated by a unit the size of an AC outdoor."
+      />
       <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12">
-        <div className="rounded-[18px] border border-kd-ink/10 bg-white p-5 md:p-8">
+        <div id="racold-home" className="scroll-mt-24 rounded-[18px] border border-kd-ink/10 bg-white p-5 md:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="kd-mono text-[11px] text-kd-red">Racold domestic heat pump</p>
@@ -766,7 +880,7 @@ const Homes = () => (
             <p className="mt-2 font-display text-3xl font-extrabold leading-tight md:text-4xl">300 L heat pump</p>
             <p className="mt-1 font-display text-2xl font-extrabold">₹1,30,000 <span className="text-base font-semibold text-white/80">+ GST</span></p>
             <ul className="mt-5 grid grid-cols-2 gap-2 text-[14px]">
-              {["140 L/h heating", "COP 4.0+", "Digital temperature control", "5-year warranty"].map((f) => (
+              {["Hot water from 110 L/h", "Wi-Fi control", "Glass-enamel tank", "5-year warranty"].map((f) => (
                 <li key={f} className="rounded-[10px] bg-white/15 px-3 py-2">{f}</li>
               ))}
             </ul>
@@ -778,28 +892,110 @@ const Homes = () => (
             >
               <WhatsAppIcon className="h-4 w-4" aria-hidden="true" /> Ask about this offer
             </a>
-            <p className="mt-4 text-[13px] text-white/80">Sun Stellar also comes in 200 L and 500 L.</p>
+            <p className="mt-4 text-[13px] text-white/80">Tell us if you want heating only or hot and cold; we confirm the model before you pay.</p>
           </div>
 
-          <div className="rounded-[18px] border border-kd-ink/10 bg-white p-6 md:p-8">
-            <p className="kd-mono text-[11px] text-kd-blue">Inter Solar</p>
-            <p className="mt-1 font-display text-2xl font-extrabold text-kd-ink">Stainless-steel tank heat pumps</p>
-            <p className="mt-2 text-[15px] text-kd-ink/65">
-              200 L and 300 L models with an all-stainless tank for hard-water areas and coastal-grade corrosion resistance. Low maintenance,
-              long life.
-            </p>
-          </div>
+          <Link
+            to="/products/solar-water-heater"
+            className="group relative flex min-h-[220px] flex-1 flex-col justify-end overflow-hidden rounded-[18px] bg-kd-ink p-6 text-white md:p-8"
+          >
+            <img src="/img/solar/etc-roof.webp" alt="Sun Stellar evacuated tube solar water heater on a roof" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-60 transition-transform duration-500 group-hover:scale-105" />
+            <span className="absolute inset-0 bg-gradient-to-t from-kd-ink via-kd-ink/50 to-transparent" aria-hidden="true" />
+            <span className="relative">
+              <Sun className="h-6 w-6 text-kd-orange" aria-hidden="true" />
+              <span className="mt-2 block font-display text-2xl font-extrabold">Solar water heaters</span>
+              <span className="mt-1 flex items-center gap-2 text-[15px] text-white/85">
+                100 to 500 L for homes, matched to your water <ArrowRight className="h-4 w-4 flex-none" aria-hidden="true" />
+              </span>
+            </span>
+          </Link>
 
           <div className="rounded-[18px] border border-dashed border-kd-ink/20 p-6 md:p-8">
             <p className="font-display text-lg font-bold text-kd-ink">Not sure which?</p>
             <p className="mt-1 text-[15px] text-kd-ink/65">
-              We'll check your bathrooms, water hardness and where the outdoor unit can go, then recommend one. Pairing it with a{" "}
-              <Link to="/products/solar-water-heater" className="font-semibold text-kd-ink underline decoration-kd-orange underline-offset-4">
-                solar water heater
-              </Link>{" "}
-              cuts the bill further.
+              We'll check your bathrooms, water hardness and where the outdoor unit can go, then recommend one.
             </p>
           </div>
+        </div>
+      </div>
+
+      <div id="stellar-home" className="mt-8 grid scroll-mt-24 gap-6 rounded-[18px] border border-kd-ink/10 bg-white p-5 md:p-8 lg:mt-12 lg:grid-cols-[260px_1fr] lg:gap-12">
+        <div>
+          <img src={`${HP_IMG}/stellar-hot-cold.webp`} alt="Sun Stellar hot and cold domestic heat pump with tank" loading="lazy" className="mx-auto h-auto w-full max-w-[230px]" />
+          <p className="kd-mono mt-5 text-[11px] text-kd-green">Sun Stellar domestic</p>
+          <h3 className="mt-1 font-display text-2xl font-extrabold text-kd-ink">Hot in winter, chilled in summer</h3>
+          <p className="mt-2 text-[15px] text-kd-ink/65">
+            The X models also cool the tank, down to about 10 °C, for the months when the roof tank runs hot. Built-in Wilo pump, Panasonic
+            compressor, touch display and phone control.
+          </p>
+        </div>
+        <div className="min-w-0">
+          <div className="relative overflow-x-auto">
+            <table className="w-full min-w-[620px] text-left text-[14px]">
+              <thead>
+                <tr className="border-b-2 border-kd-ink">
+                  {["Model", "Tank", "Heating", "Hot water", "COP", "Tank Ø × H", "Chills"].map((x) => (
+                    <th key={x} scope="col" className="kd-mono py-3 pr-4 text-[11px] font-normal text-kd-ink/50">{x}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {STELLAR_DOMESTIC.map((m) => (
+                  <tr key={m.model} className="border-b border-kd-ink/10 tabular-nums text-kd-ink">
+                    <th scope="row" className="whitespace-nowrap py-3.5 pr-4 font-display font-bold">{m.model}</th>
+                    <td className="whitespace-nowrap py-3.5 pr-4">{m.litres} L</td>
+                    <td className="whitespace-nowrap py-3.5 pr-4">{m.kw} kW</td>
+                    <td className="whitespace-nowrap py-3.5 pr-4">{m.lph} L/h</td>
+                    <td className="py-3.5 pr-4">{m.cop}</td>
+                    <td className="whitespace-nowrap py-3.5 pr-4">{m.tank.join(" × ")} mm</td>
+                    <td className="py-3.5 pr-4">
+                      {m.chills ? <><Snowflake className="h-4 w-4 text-kd-sky" aria-hidden="true" /><span className="sr-only">Yes</span></> : <span className="text-kd-ink/40">No</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-[13px] text-kd-ink/55">
+            220–240 V single phase, R410A, 55 °C rated. The hot and cold models reach 60 °C; the 5G/300 reaches 65 °C. COP is rated output divided by rated
+            input. Specifications may change without notice.
+          </p>
+        </div>
+      </div>
+
+      <div id="inter-home" className="mt-6 grid scroll-mt-24 gap-6 rounded-[18px] border border-kd-ink/10 bg-white p-5 md:p-8 lg:grid-cols-[260px_1fr] lg:gap-12">
+        <div>
+          <img src={`${HP_IMG}/inter-domestic.webp`} alt="Inter Solar domestic heat pump outdoor unit" loading="lazy" className="mx-auto h-auto w-full max-w-[230px]" />
+          <p className="kd-mono mt-5 text-[11px] text-kd-blue">Inter Solar · since 1997</p>
+          <h3 className="mt-1 font-display text-2xl font-extrabold text-kd-ink">Choose the tank to suit your water</h3>
+          <p className="mt-2 text-[15px] text-kd-ink/65">Copeland compressor, auto defrost and PUF-insulated tanks in three builds. Cooling is optional on all of them.</p>
+        </div>
+        <div className="grid content-start gap-6">
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {INTER_SOLAR_TANKS.map((t) => (
+              <li key={t.name} className="rounded-[12px] bg-kd-soft p-4">
+                <p className="font-display text-lg font-extrabold text-kd-ink">{t.name}</p>
+                <p className="mt-2 text-[13px] text-kd-ink/55">Inside</p>
+                <p className="text-[15px] font-semibold text-kd-ink">{t.inner}</p>
+                <p className="mt-1.5 text-[13px] text-kd-ink/55">Outside</p>
+                <p className="text-[15px] font-semibold text-kd-ink">{t.outer}</p>
+              </li>
+            ))}
+          </ul>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {INTER_SOLAR_DOMESTIC.map((m) => (
+              <li key={m.model} className="border-t-2 border-kd-ink pt-3">
+                <p className="flex items-baseline justify-between gap-3">
+                  <strong className="font-display text-xl text-kd-ink">{m.lph} L/h</strong>
+                  <span className="kd-mono text-[11px] text-kd-ink/50">{m.model}</span>
+                </p>
+                <p className="mt-1 text-[14px] text-kd-ink/65">
+                  {m.kw} kW heating from {m.inputKw} kW, COP {m.cop}. {m.coolKw} kW cooling option. {m.supply}, {m.soundDb} dB(A), {m.weightKg} kg.
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[13px] text-kd-ink/55">Rated at 20 °C outdoors with a 40 °C rise. Works from −5 to 43 °C, 60 °C maximum outlet.</p>
         </div>
       </div>
     </div>
@@ -816,8 +1012,8 @@ const Pool = () => (
           <Eyebrow tone="sky">Swimming pools</Eyebrow>
           <h2 className="kd-display text-[clamp(1.75rem,3.6vw,2.75rem)] text-kd-ink">Swim in December.</h2>
           <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-kd-ink/70">
-            Racold pool heat pumps keep villa, hotel and resort pools warm through the North Indian winter at a COP of up to about 5, with
-            corrosion-resistant heat exchangers built for chlorinated water. We size them on pool area, cover and the temperature you want.
+            Pool heat pumps from Racold, Sun Stellar and Inter Solar keep villa, hotel and resort pools warm through the North Indian winter. The Sun
+            Stellar and Inter Solar units use titanium heat exchangers for chlorinated water and can cool the pool in summer.
           </p>
           <a
             href={whatsappLink("Hi, I'd like to heat a swimming pool with a heat pump.")}
@@ -828,7 +1024,29 @@ const Pool = () => (
             <WhatsAppIcon className="h-4 w-4" aria-hidden="true" /> Size my pool heater
           </a>
         </div>
-        <img src={`${HP_IMG}/racold-pool.webp`} alt="Racold swimming pool heat pump" loading="lazy" className="mx-auto h-auto w-full max-w-[340px] mix-blend-multiply" />
+        <div className="rounded-[14px] bg-white p-4 md:p-6">
+          <table className="w-full text-left text-[14px] tabular-nums">
+            <caption className="kd-mono pb-3 text-left text-[11px] text-kd-ink/50">Sun Stellar at 15 °C air, 26 °C water</caption>
+            <thead>
+              <tr className="border-b-2 border-kd-ink text-[12px] text-kd-ink/55">
+                {["Pool up to", "Heating", "Cooling", "COP"].map((x) => (
+                  <th key={x} scope="col" className="py-2 pr-2 font-normal">{x}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {STELLAR_POOL.map((m) => (
+                <tr key={m.model} className="border-b border-kd-ink/10 last:border-0">
+                  <th scope="row" className="py-2 pr-2 font-display font-bold text-kd-ink">{m.poolM3} m³</th>
+                  <td className="py-2 pr-2">{m.kw} kW</td>
+                  <td className="py-2 pr-2">{m.coolKw} kW</td>
+                  <td className="py-2">{m.cop.toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 text-[12px] text-kd-ink/55">Cooling at 35 °C air. Inter Solar pool units run 18 to 105 kW at COP 5.3–5.6 (24 °C air, 26 °C water).</p>
+        </div>
       </div>
     </div>
   </section>
@@ -917,6 +1135,14 @@ const Faq = () => (
       <div>
         <Eyebrow tone="orange">FAQ</Eyebrow>
         <h2 className="kd-display text-[clamp(1.75rem,3.6vw,2.5rem)]">Heat pump questions, answered</h2>
+        <div className="flex flex-col items-start">
+        <Link to="/blogs/heat-pump-water-heater-home-guide" className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-kd-orange hover:underline">
+          Read: choosing one for your home <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+        <Link to="/blogs/commercial-heat-pump-sizing-hotel-hospital" className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-kd-orange hover:underline">
+          Read: sizing for a 100-bed hotel <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+        </div>
       </div>
       <div className="border-t-2 border-kd-ink">
         {HEAT_PUMP_FAQS.map((f) => (
@@ -961,10 +1187,12 @@ const HeatPump = () => {
         <main>
           <Hero />
           <Savings />
-          <CentralPlant />
+          <CategoryHeader id="residential" number="1" icon={Home} title="Residential water heating" text="Heat pumps with a storage tank for homes, plus solar water heaters for sunny roofs." />
+          <Homes />
+          <CategoryHeader id="commercial" number="2" icon={Building2} title="Commercial heat pumps" text="Central hot water for hotels, hospitals, hostels, factories and pools." />
+          <div className="pt-12 md:pt-24"><CentralPlant /></div>
           <Sizer />
           <Commercial />
-          <Homes />
           <Pool />
           <UhaSpecs />
           <Projects />

@@ -4,6 +4,8 @@ import Footer from '@/components/Footer';
 import BlogCard from '@/components/BlogCard';
 import { useBlogs } from '@/hooks/useBlogs';
 import { Book, TrendingUp } from 'lucide-react';
+import { abs } from '@/lib/product-jsonld';
+import { blogAuthorNode } from '@/seo/blogs';
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
 export default function Blogs() {
@@ -70,12 +72,9 @@ export default function Blogs() {
               "@type": "BlogPosting",
               "headline": blog.title,
               "description": blog.excerpt,
-              "image": blog.image,
+              "image": abs(blog.image),
               "datePublished": blog.date,
-              "author": {
-                "@type": "Organization",
-                "name": blog.author
-              },
+              "author": blogAuthorNode(blog),
               "url": `${window.location.origin}/blogs/${blog.slug}`
             }))
           })}

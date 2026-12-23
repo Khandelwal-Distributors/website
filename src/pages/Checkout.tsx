@@ -271,7 +271,7 @@ export default function Checkout() {
     <>
       <Helmet>
         <title>Checkout - Complete Your AC Purchase | Khandelwal Distributors</title>
-        <meta name="description" content="Complete your air conditioner purchase. Secure checkout with free installation and warranty. Contact details required for delivery." />
+        <meta name="description" content="Complete your air conditioner purchase. Secure checkout. Prices include GST, with free shipping across UP. Contact details required for delivery." />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
@@ -605,19 +605,21 @@ export default function Checkout() {
                 <CardContent className="space-y-3">
                   <div className="flex items-center gap-3 text-sm">
                     <Truck className="h-4 w-4 text-green-600" />
-                    <span>Free delivery across India</span>
+                    <span>Free shipping across UP</span>
                   </div>
                   <div className="flex items-center gap-3 text-sm">
                     <Shield className="h-4 w-4 text-blue-600" />
-                    <span>Free professional installation</span>
+                    <span>{product.ac_type === 'split' ? 'Standard installation ₹1,500' : product.ac_type === 'portable' ? 'No installation needed' : 'Installation priced for your site'}</span>
                   </div>
-                  <div className="flex items-center gap-3 text-sm">
-                    <CheckCircle className="h-4 w-4 text-purple-600" />
-                    <span>{product.warranty_years} year comprehensive warranty</span>
-                  </div>
+                  {product.warranty_years > 0 && (
+                    <div className="flex items-center gap-3 text-sm">
+                      <CheckCircle className="h-4 w-4 text-purple-600" />
+                      <span>{product.warranty_years} year warranty</span>
+                    </div>
+                  )}
                   <div className="flex items-center gap-3 text-sm">
                     <Clock className="h-4 w-4 text-orange-600" />
-                    <span>24/7 customer support</span>
+                    <span>Returns within 5 days of delivery</span>
                   </div>
                 </CardContent>
               </Card>

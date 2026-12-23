@@ -36,7 +36,7 @@ export default function BlogCard({ blog }: BlogCardProps) {
       <div className="relative h-56 overflow-hidden">
         <img
           src={blog.image}
-          alt={getImageAlt()}
+          alt={blog.imageAlt ?? getImageAlt()}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
         <div className="absolute top-4 left-4">

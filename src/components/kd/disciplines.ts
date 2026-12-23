@@ -29,8 +29,7 @@ export const DISCIPLINES: Discipline[] = [
       { name: "Ductable AC", path: "/products/ductable-ac" },
       { name: "Cassette AC", path: "/products/cassette-ac" },
       { name: "Floor Standing AC", path: "/products/floor-standing-ac" },
-      { name: "Inverter Split AC", path: "/products/inverter-split-ac" },
-      { name: "Non-Inverter Split AC", path: "/products/non-inverter-split-ac" },
+      { name: "Split AC", path: "/products/split-ac" },
       { name: "Window AC", path: "/products/window-ac" },
       { name: "Portable AC", path: "/products/portable-ac" },
       { name: "Stabilizers", path: "/products/stabilizers" },
@@ -39,11 +38,12 @@ export const DISCIPLINES: Discipline[] = [
   {
     id: "heating",
     name: "Heating",
-    short: "Heat pumps · HWG",
+    short: "Heat pumps · Solar",
     tone: "orange",
     icon: Flame,
     categories: [
-      { name: "Heat Pumps", path: "/products/heat-pump" },
+      { name: "Residential Water Heating", path: "/products/heat-pump#residential" },
+      { name: "Commercial Heat Pumps", path: "/products/heat-pump#commercial" },
       { name: "Solar Water Heaters", path: "/products/solar-water-heater" },
     ],
   },
@@ -63,14 +63,16 @@ export const DISCIPLINES: Discipline[] = [
   {
     id: "cold-water",
     name: "Cold Chain & Water",
-    short: "Cold rooms · Coolers",
+    short: "Cold rooms · RO plants",
     tone: "blue",
     icon: Droplet,
     categories: [
       { name: "Cold Rooms", path: "/products/cold-room" },
       { name: "Deep Freezers", path: "/products/deep-freezers" },
+      { name: "Central Cold Water & RO", path: "/products/central-cold-water-ro" },
       { name: "Water Coolers", path: "/products/water-cooler" },
       { name: "Alkaline RO", path: "/products/alkaline-ro" },
+      { name: "Pumps", path: "/products/pumps" },
     ],
   },
 ];

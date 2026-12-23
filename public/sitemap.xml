@@ -88,15 +88,8 @@
   
   <!-- Product Category Pages -->
   <url>
-    <loc>https://www.khandelwaldistributors.com/products/inverter-split-ac</loc>
-    <lastmod>2026-07-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.khandelwaldistributors.com/products/non-inverter-split-ac</loc>
-    <lastmod>2026-07-12</lastmod>
+    <loc>https://www.khandelwaldistributors.com/products/split-ac</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -145,7 +138,7 @@
   
   <url>
     <loc>https://www.khandelwaldistributors.com/products/solar-water-heater</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -180,7 +173,7 @@
   
   <url>
     <loc>https://www.khandelwaldistributors.com/products/heat-pump</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -215,14 +208,28 @@
 
   <url>
     <loc>https://www.khandelwaldistributors.com/products/modular-ot</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
     <loc>https://www.khandelwaldistributors.com/products/stabilizers</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.khandelwaldistributors.com/products/pumps</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://www.khandelwaldistributors.com/products/central-cold-water-ro</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1399,11 +1406,46 @@
   <!-- Blogs Section -->
   <url>
     <loc>https://www.khandelwaldistributors.com/blogs</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   
+  <url>
+    <loc>https://www.khandelwaldistributors.com/blogs/central-cold-water-ro-plant-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.khandelwaldistributors.com/blogs/heat-pump-water-heater-home-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.khandelwaldistributors.com/blogs/commercial-heat-pump-sizing-hotel-hospital</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.khandelwaldistributors.com/blogs/solar-water-heater-hard-water-guide</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://www.khandelwaldistributors.com/blogs/how-to-choose-water-pump-leo</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <url>
     <loc>https://www.khandelwaldistributors.com/blogs/vrv-systems-india-energy-efficiency</loc>
     <lastmod>2025-11-08</lastmod>
