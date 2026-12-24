@@ -15,6 +15,8 @@ import { PUMPS_META, buildPumpsJsonLd, renderPumpsHtml } from "./pumps";
 import { SOLAR_META, buildSolarJsonLd, renderSolarHtml } from "./solar-water-heater";
 import { WATER_META, buildWaterJsonLd, renderWaterHtml } from "./water-plant";
 import { MODULAR_OT_META, buildModularOtJsonLd, renderModularOtHtml } from "./modular-ot";
+import { MHI_META, buildMhiJsonLd, renderMhiHtml } from "./mitsubishi";
+import { DAIKIN_META, buildDaikinJsonLd, renderDaikinHtml } from "./daikin";
 import { JOBS_META, buildJobJsonLd, buildJobsIndexJsonLd, jobMeta, renderJobHtml, renderJobsHtml } from "./jobs";
 import { BLOG_PAGES } from "./blog-html";
 import { JOBS } from "@/data/jobs";
@@ -45,6 +47,8 @@ export const PRERENDERED_PAGES: PrerenderedPage[] = [
   { ...SOLAR_META, jsonLd: () => jsonLdString(buildSolarJsonLd()), html: renderSolarHtml },
   { ...WATER_META, jsonLd: () => jsonLdString(buildWaterJsonLd()), html: renderWaterHtml },
   { ...MODULAR_OT_META, jsonLd: () => jsonLdString(buildModularOtJsonLd()), html: renderModularOtHtml },
+  { ...MHI_META, jsonLd: () => jsonLdString(buildMhiJsonLd()), html: renderMhiHtml },
+  { ...DAIKIN_META, jsonLd: () => jsonLdString(buildDaikinJsonLd()), html: renderDaikinHtml },
   { ...JOBS_META, jsonLd: () => jsonLdString(buildJobsIndexJsonLd()), html: renderJobsHtml },
   ...JOBS.map((j) => ({ ...jobMeta(j), jsonLd: () => jsonLdString(buildJobJsonLd(j)), html: () => renderJobHtml(j) })),
   ...BLOG_PAGES,

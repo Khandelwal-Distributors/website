@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, Phone, Plus, X } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MitsubishiLink from "@/components/products/MitsubishiLink";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { BlueprintPanel, Eyebrow, SectionHeading, kdButton } from "@/components/kd";
 import { supabase } from "@/integrations/supabase/client";
@@ -963,6 +964,7 @@ const SplitAC = () => {
           />
           <Compare acs={acs} compare={compare} toggleCompare={toggleCompare} />
           {acs.length > 0 && <RunningCost acs={acs} ton={costTon} setTon={setCostTon} />}
+          <MitsubishiLink text="See the full wall split price list, 12% below MRP." />
           <InverterVsFixed />
           {acs.length > 0 && <Order acs={acs} slug={orderSlug} setSlug={setOrderSlug} />}
           <Brands

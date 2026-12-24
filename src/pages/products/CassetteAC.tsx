@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, Minus, Phone, Plus } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MitsubishiLink from "@/components/products/MitsubishiLink";
 import YouTubeVideos from "@/components/YouTubeVideos";
 import ProjectCard from "@/components/projects/ProjectCard";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
@@ -1089,6 +1090,7 @@ const CassetteAC = () => {
           <Planner />
           <Shapes />
           <PriceList />
+          <MitsubishiLink text="1-way and 4-way cassettes, 1.5 to 4 ton, 12% below MRP." />
           <UnderPanel />
           <Install />
           <Projects />

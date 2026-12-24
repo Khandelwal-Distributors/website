@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MitsubishiLink from "@/components/products/MitsubishiLink";
 import YouTubeVideos from "@/components/YouTubeVideos";
 import ProjectCard from "@/components/projects/ProjectCard";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
@@ -891,6 +892,7 @@ const VRVSystem = () => {
           <IndoorUnits />
           <Controls />
           <SpecTable />
+          <MitsubishiLink text="See the KXZ VRF range, from 4 to 60 HP." hash="vrf" />
           <Delivery />
           <Projects />
           <Faq />
