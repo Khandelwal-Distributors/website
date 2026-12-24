@@ -17,6 +17,7 @@ import { WATER_META, buildWaterJsonLd, renderWaterHtml } from "./water-plant";
 import { MODULAR_OT_META, buildModularOtJsonLd, renderModularOtHtml } from "./modular-ot";
 import { MHI_META, buildMhiJsonLd, renderMhiHtml } from "./mitsubishi";
 import { DAIKIN_META, buildDaikinJsonLd, renderDaikinHtml } from "./daikin";
+import { GODREJ_META, buildGodrejJsonLd, renderGodrejHtml } from "./godrej";
 import { JOBS_META, buildJobJsonLd, buildJobsIndexJsonLd, jobMeta, renderJobHtml, renderJobsHtml } from "./jobs";
 import { BLOG_PAGES } from "./blog-html";
 import { JOBS } from "@/data/jobs";
@@ -49,6 +50,7 @@ export const PRERENDERED_PAGES: PrerenderedPage[] = [
   { ...MODULAR_OT_META, jsonLd: () => jsonLdString(buildModularOtJsonLd()), html: renderModularOtHtml },
   { ...MHI_META, jsonLd: () => jsonLdString(buildMhiJsonLd()), html: renderMhiHtml },
   { ...DAIKIN_META, jsonLd: () => jsonLdString(buildDaikinJsonLd()), html: renderDaikinHtml },
+  { ...GODREJ_META, jsonLd: () => jsonLdString(buildGodrejJsonLd()), html: renderGodrejHtml },
   { ...JOBS_META, jsonLd: () => jsonLdString(buildJobsIndexJsonLd()), html: renderJobsHtml },
   ...JOBS.map((j) => ({ ...jobMeta(j), jsonLd: () => jsonLdString(buildJobJsonLd(j)), html: () => renderJobHtml(j) })),
   ...BLOG_PAGES,
