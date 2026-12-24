@@ -187,7 +187,7 @@ const RoPlants = () => {
         <div>
           <h2 className="kd-display text-[clamp(1.75rem,3.8vw,3rem)] text-kd-ink">RO plants, 250 to 50,000 litres an hour</h2>
           <p className="mt-4 text-[16px] leading-relaxed text-kd-body">
-            CP System skids with the filters, control panel, cartridge housings and high-pressure pump on one frame. Vessels come in FRP or stainless steel, and
+            We are a CP System dealer. Its skids carry the filters, control panel, cartridge housings and high-pressure pump on one frame. Vessels come in FRP or stainless steel, and
             the membranes are listed for feed water up to 30,000 TDS.
           </p>
           <div className="mt-6 grid grid-cols-2 gap-3">

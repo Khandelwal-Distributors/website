@@ -434,7 +434,7 @@ ${table(
   }),
 )}
 
-The people, litres and hours are our planning assumptions. The chiller cools water from 32 to 12 °C, with 15% added for heat picked up in the pipes and tank. Models are from CP System's range.
+The people, litres and hours are our planning assumptions. The chiller cools water from 32 to 12 °C, with 15% added for heat picked up in the pipes and tank. Models are from CP System's range, and we are a CP System dealer.
 
 Put your own numbers into the [calculator on our cold water and RO page](/products/central-cold-water-ro#size).
 

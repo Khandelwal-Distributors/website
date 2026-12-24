@@ -14,7 +14,7 @@ import {
   NABH_OT,
   OT_FAQS,
   OT_IMG,
-  OT_PARTS,
+  OT_PARTNERS, OT_PARTS,
   OT_STEPS,
   OT_TYPES,
   PART_GROUPS,
@@ -56,8 +56,8 @@ const Hero = () => {
             <span className="text-kd-sky">clean air on the table.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-kd-body md:text-lg">
-            A modular OT is a sealed shell of factory-made panels and gasketed doors, with a dedicated AHU and a HEPA laminar plenum over the table. We build the shell and the air
-            together, so the theatre holds its pressure and passes validation.
+            A modular OT is a sealed shell of factory-made panels and gasketed doors, with a dedicated AHU and a HEPA laminar plenum over the table. We build the shell with
+            our OT partners {OT_PARTNERS.join(" and ")} and the air side ourselves, so the theatre holds its pressure and passes validation.
           </p>
           <dl className="mt-7 grid grid-cols-3 border-y border-kd-ink/10">
             {[

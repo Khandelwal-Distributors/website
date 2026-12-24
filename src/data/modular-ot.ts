@@ -265,7 +265,14 @@ export const OT_STEPS: { title: string; text: string; tags: string[] }[] = [
 
 /* ── FAQ ──────────────────────────────────────────────────────────────────── */
 
+/** Companies that supply our OT shells and fittings (names confirmed by the user, 2026-12-24). */
+export const OT_PARTNERS = ["Altos Engineers", "SI Surgical"];
+
 export const OT_FAQS = [
+  {
+    q: "Who makes the panels and doors?",
+    a: `We work with ${OT_PARTNERS.join(" and ")} for the modular OT itself. Khandelwal Distributors designs and installs the air side: the dedicated AHU, ducting, HEPA plenum and pressure control.`,
+  },
   {
     q: "What is a modular operation theatre?",
     a: "An OT built from factory-made wall and ceiling panels, sealed doors and flush fittings instead of brick and plaster, with a dedicated AHU and a HEPA laminar airflow plenum over the table. The aim is a sealed, easy-to-clean room that holds positive pressure and clean air.",

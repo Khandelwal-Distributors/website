@@ -74,6 +74,10 @@ export const sizeWater = (p: { people: number; litres: number; hours: number; in
 
 export const WATER_FAQS = [
   {
+    q: "Which brands do you supply?",
+    a: "We are a CP System dealer for RO plants, water chillers, sewage treatment plants and milk coolers, and an authorised LEO dealer for the pumps.",
+  },
+  {
     q: "What is a centrally cooled water system?",
     a: "One chiller cools treated water in an insulated tank, and a pump circulates it to taps on every floor. You maintain one plant instead of a cooler, a filter and a compressor on each floor.",
   },
