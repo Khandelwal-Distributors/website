@@ -4,7 +4,7 @@
 //   - SRK new series and DXK series hi-wall: w.e.f. 9 October 2026
 //   - Thailand series hi-wall: w.e.f. 7 October 2026
 //   - Commercial (cassette, ductable, ceiling suspended): w.e.f. 18 September 2026
-// Our price is 12% below MRP (user, 2026-12-24).
+// `mrp` is the list price; mhiPrice() gives our selling price.
 //
 // Specs: SRK Hybrid/Hyper master catalogue 2026, Hyper Inverter folder (Feb 2025), One Way
 // Cassette catalogue 2025. Models on a price list but in no catalogue carry no specs. Star
@@ -185,7 +185,7 @@ export const MHI_KINDS: { id: MhiKind; label: string }[] = [
 ];
 
 export const mhiGroup = (x: MhiModel) => MHI_GROUPS.find((g) => g.id === x.group)!;
-/** Our price: MRP less 12%, GST included. */
+/** Our price, GST included. */
 export const mhiPrice = (x: Pick<MhiModel, "mrp">) => Math.round(x.mrp * (1 - MHI_DISCOUNT));
 export const mhiName = (x: MhiModel) => {
   const g = mhiGroup(x);
@@ -235,7 +235,7 @@ const rs = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 export const MHI_FAQS = [
   {
     q: "Do these prices include GST?",
-    a: "Yes. Mitsubishi Heavy's MRP already includes 18% GST, and our price is 12% below that MRP. There is no tax to add.",
+    a: "Yes. Mitsubishi Heavy's MRP already includes 18% GST, and so does our price. There is no tax to add.",
   },
   {
     q: "Is Mitsubishi Heavy the same as Mitsubishi Electric?",

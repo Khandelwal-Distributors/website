@@ -1,6 +1,6 @@
 // SEO for /brands/mitsubishi-heavy: meta, JSON-LD and a plain-HTML summary.
 // Kept free of React so scripts/generate-meta-html.mjs can bundle it at build time.
-// Offers carry our price (MRP less 12%, GST included). "Coming soon" models get no Offer. No ratings.
+// Offers carry our price, GST included. "Coming soon" models get no Offer. No ratings.
 import {
   KXZ, MHI_FAQS, MHI_GROUPS, MHI_KINDS, MHI_LOWEST, MHI_MODELS, MHI_ON_SALE, MHI_WARRANTY, mhiGroup, mhiName, mhiPrice, type MhiModel,
 } from "@/data/mitsubishi";
@@ -12,7 +12,7 @@ const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 export const MHI_META = {
   path: MHI_PATH,
   title: "Mitsubishi Heavy AC Dealer in Bareilly | 2026 Price List",
-  description: `Authorised Mitsubishi Heavy partner in Bareilly. ${MHI_ON_SALE.length} split, cassette and ductable ACs at 12% below MRP, from ${inr(MHI_LOWEST)} with GST, plus KXZ VRF systems.`,
+  description: `Authorised Mitsubishi Heavy partner in Bareilly. ${MHI_ON_SALE.length} split, cassette and ductable ACs from ${inr(MHI_LOWEST)} with GST, plus KXZ VRF systems.`,
   ogImage: "/og/mitsubishi-heavy.jpg",
 };
 
@@ -79,7 +79,7 @@ export const renderMhiHtml = () => {
   ).join("");
   const warranty = MHI_WARRANTY.map((w) => `<li>${esc(w.type)}: ${w.unit} year on the unit, ${w.compressor} more on the compressor${w.pcb ? `, ${w.pcb} more on the PCB` : ""}</li>`).join("");
   return `<main data-prerender>
-<h1>Mitsubishi Heavy ACs in Bareilly, 12% below MRP</h1>
+<h1>Mitsubishi Heavy ACs in Bareilly</h1>
 <p>${esc(MHI_META.description)}</p>
 <h2>Price list</h2><p>MRP and our price both include 18% GST. Installation is extra.</p>${tables}
 <h2>KXZ VRF systems</h2><ul>${KXZ.map((k) => `<li><strong>${k.name}</strong>, ${k.hp} (${k.kw}): ${esc(k.text)}</li>`).join("")}</ul>

@@ -8,7 +8,7 @@ import ProjectCard from "@/components/projects/ProjectCard";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { BlueprintPanel, SectionHeading, kdButton } from "@/components/kd";
 import daikinWordmark from "@/assets/brands/daikin-wordmark.png";
-import { useProducts } from "@/hooks/useProducts";
+import { DaikinCostToOwn, DaikinSplitRange } from "@/components/brands/DaikinSplits";
 import {
   DAIKIN_BEYOND, DAIKIN_FAQS, DAIKIN_INDOOR, DAIKIN_PLACES, DAIKIN_PROJECTS, DAIKIN_SYSTEMS, DAIKIN_VRV_HP, PRICE_LIST_DATE, coversTr,
 } from "@/data/daikin";
@@ -64,9 +64,7 @@ const trLabel = (n: number) => (n < 10 ? n.toFixed(1).replace(/\.0$/, "") : Math
 
 const Systems = () => {
   const [step, setStep] = useState(Math.round(pos(DAIKIN_PLACES[1].tr) * 10));
-  const { data: shop = [] } = useProducts({ brand: "Daikin", acType: ["split"] });
   const load = Math.exp(LO + (step / 1000) * (HI - LO));
-  const splitFrom = shop.length ? Math.min(...shop.map((p) => Number(p.price))) : null;
   const marker = step / 10;
 
   return (
@@ -127,7 +125,7 @@ const Systems = () => {
                   <span className="col-span-2 flex items-baseline justify-between gap-3 md:col-span-1 md:block md:text-right">
                     <span className="block font-semibold tabular-nums text-kd-ink">{trLabel(s.tr[0])}–{trLabel(s.tr[1])} TR</span>
                     <span className="block text-[13.5px] tabular-nums text-kd-body">
-                      {s.from ? `from ${inr(s.from)} + GST` : s.id === "split" ? (splitFrom ? `from ${inr(splitFrom)} with GST` : "Prices in the shop") : "Quoted per project"}
+                      {s.from ? `from ${inr(s.from)} + GST` : s.ourFrom ? `from ${inr(s.ourFrom)} with GST` : "Quoted per project"}
                     </span>
                   </span>
                 </Link>
@@ -270,6 +268,8 @@ const Daikin = () => {
         <main>
           <Hero />
           <Systems />
+          <DaikinSplitRange />
+          <DaikinCostToOwn />
           <Vrv />
           <Beyond />
           <Projects />

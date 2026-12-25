@@ -1,12 +1,13 @@
 // The Daikin range for /brands/daikin. Every capacity and price is derived from the data behind
 // the product pages (Daikin price list w.e.f. 1 October 2026 and Daikin catalogues), so this page
-// cannot drift from them. Wall split prices come live from the shop; their 0.8–2.6 TR range is the shop's on 2026-12-24. List prices are MRP before GST.
+// cannot drift from them. Wall splits come from daikin-split.ts at our price, GST included. The other list prices are MRP before GST.
 import { CAS_IMG, CAS_LOWEST_SET_MRP, CAS_MAX_TR, CAS_MIN_TR } from "./cassette";
 import { CHILLER_IMG, CHILLER_SERIES, seriesRange } from "./chillers";
 import { DUCT_FAMILIES, DUCT_IMG, DUCT_MODELS, KW_PER_TR, PRICE_LIST_DATE, familyOf, lowestMrp } from "./ductable";
 import { FS_IMG, TOWERS, towerSetMrp } from "./floor-standing";
 import { INDOOR_MODEL_COUNT, VRV_IMG, VRV_SYSTEMS } from "./vrv";
 import { UHA_MODELS } from "./heat-pump";
+import { DAIKIN_SPLIT_KW, DAIKIN_SPLIT_LOWEST, DK_IMG } from "./daikin-split";
 import { projectsUsing } from "./projects";
 
 export { PRICE_LIST_DATE };
@@ -21,6 +22,8 @@ export interface DaikinSystem {
   href: string;
   /** Lowest set MRP before GST. */
   from?: number;
+  /** Our lowest price, GST included. */
+  ourFrom?: number;
 }
 
 const ducts = DUCT_MODELS.filter((m) => familyOf(m).brand === "Daikin");
@@ -33,7 +36,7 @@ const vrvKw = VRV_SYSTEMS.map((s) => s.coolingKw);
 export const DAIKIN_VRV_HP: [number, number] = [VRV_SYSTEMS[0].hp, VRV_SYSTEMS[VRV_SYSTEMS.length - 1].hp];
 
 export const DAIKIN_SYSTEMS: DaikinSystem[] = [
-  { id: "split", name: "Wall split", use: "One room at home or a small office", tr: [0.8, 2.6], image: `${VRV_IMG}/iu-wall.webp`, href: "/products/split-ac" },
+  { id: "split", name: "Wall split", use: "One room at home or a small office", tr: [round1(Math.min(...DAIKIN_SPLIT_KW) / KW_PER_TR), round1(Math.max(...DAIKIN_SPLIT_KW) / KW_PER_TR)], image: `${DK_IMG}/jtkj.webp`, href: "/brands/daikin#splits", ourFrom: DAIKIN_SPLIT_LOWEST },
   { id: "cassette", name: "Cassette", use: "Offices, clinics and shops with a false ceiling", tr: [CAS_MIN_TR, CAS_MAX_TR], image: `${CAS_IMG}/round-flow.webp`, href: "/products/cassette-ac", from: CAS_LOWEST_SET_MRP },
   { id: "ductable", name: "Ductable", use: "Halls, showrooms and villas with hidden ducts", tr: [min(ducts.map((m) => m.tr)), Math.max(...ducts.map((m) => m.tr))], image: `${DUCT_IMG}/fdmf.webp`, href: "/products/ductable-ac", from: min(ducts.map(lowestMrp)) },
   { id: "tower", name: "Floor standing", use: "Lobbies and banquets with no ceiling space", tr: [min(towers.map((t) => t.tr)), Math.max(...towers.map((t) => t.tr))], image: `${FS_IMG}/daikin-fvfs.webp`, href: "/products/floor-standing-ac", from: min(towers.map(towerSetMrp)) },
@@ -71,7 +74,15 @@ export const DAIKIN_FAQS = [
   },
   {
     q: "Do the prices include GST?",
-    a: `Prices in the shop include GST. The cassette, ductable and floor standing prices on this page are Daikin's MRP for a set from the list of ${PRICE_LIST_DATE}, and 18% GST is added to them.`,
+    a: `Wall split prices and shop prices include GST. The cassette, ductable and floor standing prices on this page are Daikin's MRP for a set from the list of ${PRICE_LIST_DATE}, and 18% GST is added to them.`,
+  },
+  {
+    q: "What warranty do Daikin wall splits carry?",
+    a: "For 2026 inverter splits, Daikin's store lists 1 year on the product, 5 years on the PCB and 10 years on the compressor. Fixed-speed FTQ splits have 1 year on the product and 5 years on the compressor.",
+  },
+  {
+    q: "Do Daikin splits need a stabilizer?",
+    a: "Daikin rates its 2026 inverter splits for 130 to 285 V and the fixed-speed FTQ for 160 to 264 V. If your supply goes outside that range, add a stabilizer. We can check the voltage during the site visit.",
   },
   {
     q: "VRV or several split ACs: which is better?",

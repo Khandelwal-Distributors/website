@@ -1,5 +1,5 @@
 // Mitsubishi Heavy shop update (user, 2026-12-24): prices follow the current IAPL price lists,
-// GST included, at 12% below MRP. Data: src/data/mitsubishi.ts.
+// GST included. Data: src/data/mitsubishi.ts.
 //   1. Updates price, MRP and discount on the existing Mitsubishi Heavy rows.
 //      SRK71ZR is "coming soon" on the list, so it is also marked out of stock.
 //   2. Adds the other models on the lists: wall split, cassette and ductable. The shop has no
@@ -56,7 +56,7 @@ function newRow(x) {
       ...(x.wifi ? ['Wi-Fi app control'] : []),
       'Wireless remote included',
     ],
-    description: `${d.mhiName(x)}. ${g.note} ${x.watts ? `Rated cooling ${x.watts} W, ISEER ${x.iseer}. ` : ''}Priced 12% below the Mitsubishi Heavy MRP of ${inr(x.mrp)}, GST included. Supplied and installed by Khandelwal Distributors, authorised channel partner in Bareilly.`,
+    description: `${d.mhiName(x)}. ${g.note} ${x.watts ? `Rated cooling ${x.watts} W, ISEER ${x.iseer}. ` : ''}Price includes GST. Supplied and installed by Khandelwal Distributors, authorised channel partner in Bareilly.`,
     specifications: {
       Technology: tech, Operation: mode, Refrigerant: x.refrigerant, 'Power Supply': phase, 'Indoor Model': x.model,
       ...(x.odu ? { 'Outdoor Model': x.odu } : {}),
@@ -76,7 +76,7 @@ function newRow(x) {
     warranty_years: 1,
     slug: `mitsubishi-heavy-${String(x.ton).replace('.', '-')}-ton-${TYPE[g.kind]}-${x.id}`,
     seo_title: `Mitsubishi Heavy ${x.model} ${x.ton} Ton ${tech} ${NOUN[g.kind]} Price`,
-    seo_description: `Mitsubishi Heavy ${x.model}, ${x.ton} ton ${tech.toLowerCase()} ${NOUN[g.kind]}, at ${inr(price)} with GST (12% below MRP). Supply and installation in Bareilly.`,
+    seo_description: `Mitsubishi Heavy ${x.model}, ${x.ton} ton ${tech.toLowerCase()} ${NOUN[g.kind]}, at ${inr(price)} with GST. Supply and installation in Bareilly.`,
     ac_type: TYPE[g.kind],
   };
 }

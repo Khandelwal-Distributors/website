@@ -1090,7 +1090,7 @@ const CassetteAC = () => {
           <Planner />
           <Shapes />
           <PriceList />
-          <MitsubishiLink text="1-way and 4-way cassettes, 1.5 to 4 ton, 12% below MRP." />
+          <MitsubishiLink text="1-way and 4-way cassettes, 1.5 to 4 ton, with prices." />
           <UnderPanel />
           <Install />
           <Projects />

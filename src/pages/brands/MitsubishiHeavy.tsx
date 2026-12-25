@@ -38,7 +38,7 @@ const Hero = () => (
       </nav>
       <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-14">
         <h1 className="kd-display text-[clamp(2.4rem,6.4vw,5rem)] text-kd-ink">
-          Mitsubishi Heavy ACs, <span className="text-kd-red">12% below MRP.</span>
+          Mitsubishi Heavy ACs <span className="text-kd-red">in Bareilly.</span>
         </h1>
         <div>
           <img src={mitsubishiLogo} alt="Mitsubishi Heavy Industries" className="mb-4 h-12 w-auto rounded-md bg-white mix-blend-multiply" />
@@ -162,7 +162,7 @@ const Prices = () => {
       <div className="container mx-auto px-4">
         <SectionHeading
           title={`${MHI_ON_SALE.length} models, priced`}
-          lead="Our price is 12% below Mitsubishi Heavy's MRP. Both include 18% GST. Installation is extra."
+          lead="The MRP and our price both include 18% GST. Installation is extra."
         />
         <div className="mb-8 grid grid-cols-2 gap-2 md:grid-cols-4" role="group" aria-label="Type of AC">
           {MHI_KINDS.map((k) => (

@@ -1273,7 +1273,7 @@ const DuctableAC = () => {
           <StaticPressure />
           <Sizer />
           <PriceList />
-          <MitsubishiLink text="Ductable units from 1.5 to 4 ton, 12% below MRP." />
+          <MitsubishiLink text="Ductable units from 1.5 to 4 ton, with prices." />
           <AirDistribution />
           <AhuOnDuctable />
           <Choose />
