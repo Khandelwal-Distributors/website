@@ -1,30 +1,33 @@
 {
-    "rewrites": [
-        {
-            "source": "/((?!api).*)",
-            "destination": "/index.html"
-        }
-    ],
+    "trailingSlash": false,
     "redirects": [
         {
-            "source": "/products/inverter-split-ac",
-            "destination": "/products/split-ac",
+            "source": "/:path*",
+            "has": [{ "type": "host", "value": "khandelwaldistributors.com" }],
+            "destination": "https://www.khandelwaldistributors.com/:path*",
             "permanent": true
         },
+        { "source": "/products/inverter-split-ac", "destination": "/products/split-ac", "permanent": true },
+        { "source": "/products/non-inverter-split-ac", "destination": "/products/split-ac", "permanent": true },
+        { "source": "/daikin/ducted-ac", "destination": "/products/ductable-ac", "permanent": true },
+        { "source": "/product/heat-reclaim-ventilation", "destination": "/products/ventilation-hrv", "permanent": true },
         {
-            "source": "/products/non-inverter-split-ac",
-            "destination": "/products/split-ac",
+            "source": "/product/daikin-1-8-ton-5-star-inverter-split-ac-copper-condenser-ftkg60tv-white",
+            "destination": "/brands/daikin",
             "permanent": true
         },
-        {
-            "source": "/category/:path*",
-            "destination": "/products",
-            "permanent": true
-        },
-        {
-            "source": "/brand/:path*",
-            "destination": "/brands/:path*",
-            "permanent": true
-        }
+        { "source": "/careers", "destination": "/jobs", "permanent": true },
+        { "source": "/category/:path*", "destination": "/products", "permanent": true },
+        { "source": "/brand/:path*", "destination": "/brands/:path*", "permanent": true }
+    ],
+    "rewrites": [
+        { "source": "/auth", "destination": "/app.html" },
+        { "source": "/auth/callback", "destination": "/app.html" },
+        { "source": "/checkout", "destination": "/app.html" },
+        { "source": "/order-success", "destination": "/app.html" },
+        { "source": "/payment-success", "destination": "/app.html" },
+        { "source": "/orders", "destination": "/app.html" },
+        { "source": "/orders/guest", "destination": "/app.html" },
+        { "source": "/admin", "destination": "/app.html" }
     ]
 }

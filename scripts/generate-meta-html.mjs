@@ -19,7 +19,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 // ── Supabase config (anon/public key — same one already in the client bundle) ─
 const SUPABASE_URL = 'https://jjfwpspbwbytxbfljmcz.supabase.co';
@@ -31,105 +31,18 @@ const distDir = join(__dirname, '..', 'dist');
 const BASE_URL = 'https://www.khandelwaldistributors.com';
 const GENERIC_IMAGE = `${BASE_URL}/og/vrv-system.jpg`;
 
-// ── Static routes ──────────────────────────────────────────────────────────────
+// ── Pages whose meta isn't in src/seo or in the page itself ───────────────────
 const staticRoutes = [
-  // Main pages
-  {
-    path: '/products',
-    title: 'Complete HVAC Product Catalog | Air Conditioners & Systems in Bareilly',
-    description: 'Explore our complete range of HVAC products in Bareilly. From residential split ACs to commercial VRV systems, find the perfect cooling solution.',
-    image: `${BASE_URL}/og/products-hero-bg.jpg`,
-  },
-  {
-    path: '/shop',
-    title: 'AC Shopping - Best Air Conditioners Online | Khandelwal Distributors',
-    description: 'Shop for the best air conditioners online. Wide range of Split, Window, Cassette, Ductable & Tower ACs from top brands with free installation & warranty.',
-    image: `${BASE_URL}/og/inverter-split-ac.jpg`,
-  },
   {
     path: '/projects',
-    title: 'HVAC Projects Portfolio: 500+ Installations in West UP | Khandelwal Distributors',
-    description: '500+ HVAC projects and 40,000+ HP installed: hospitals, hotels, universities, industry and retail across Bareilly, Shahjahanpur, Moradabad and West UP. VRV, chillers, AHU and TFA.',
+    title: 'HVAC Projects in West UP: 500+ Installations',
+    description: '500+ HVAC projects and 40,000+ HP across Bareilly, Shahjahanpur, Moradabad and West UP: VRV, chillers and AHUs for hospitals, hotels and industry.',
     image: `${BASE_URL}/og/vrv-system.jpg`,
   },
-  {
-    path: '/blogs',
-    title: 'HVAC Blog & Insights | Khandelwal Distributors',
-    description: 'Expert insights on VRV systems, heat pumps, cold rooms, and modular OTs for the Indian market. Stay updated with the latest HVAC trends.',
-    image: GENERIC_IMAGE,
-  },
-
-  // Product category pages
-  { path: '/products/cassette-ac', title: 'Best Cassette AC Dealers in Bareilly | Commercial Air Conditioning', description: 'Premium cassette ACs for commercial spaces in Bareilly. 360° airflow, invisible design, expert installation for offices and restaurants.', image: `${BASE_URL}/og/cassette-ac.jpg` },
-  { path: '/products/floor-standing-ac', title: 'Best Floor Standing AC Dealers in Bareilly | Large Space Cooling', description: 'Premium floor standing ACs for large spaces in Bareilly. High capacity, powerful airflow, perfect for halls and commercial applications.', image: `${BASE_URL}/og/floor-standing-ac.jpg` },
-  { path: '/products/window-ac', title: 'Best Window AC Dealers in Bareilly | Affordable Air Conditioners', description: 'Shop quality window ACs in Bareilly. Best prices, expert installation, reliable service. Perfect for small rooms and budget-conscious buyers.', image: `${BASE_URL}/og/window-ac.jpg` },
-  { path: '/products/portable-ac', title: 'Best Portable AC Dealers in Bareilly | Mobile Air Conditioning Solutions', description: 'Premium portable ACs for rental homes and temporary spaces in Bareilly. Easy setup, no installation required, move-anywhere cooling solutions.', image: `${BASE_URL}/og/portable-ac.jpg` },
-  { path: '/products/ductable-ac', title: 'Best Ductable AC Dealers in Bareilly | Central Air Conditioning Systems', description: 'Premium ductable ACs for large spaces in Bareilly. Concealed installation, uniform cooling, centralized control for offices and homes.', image: `${BASE_URL}/og/ductable-ac.jpg` },
-  { path: '/products/vrv-system', title: 'VRV System Projects in Bareilly, Pilibhit, Shahjahanpur | Authorized Daikin Dealers', description: 'Complete VRV installation for commercial buildings across Bareilly, Pilibhit, Shahjahanpur, Badaun, Rampur & Moradabad. Energy efficient, expert installation.', image: `${BASE_URL}/og/vrv-system.jpg` },
-  { path: '/products/chiller-system', title: 'Best Industrial Chiller Dealers in Bareilly | Commercial Cooling Solutions', description: 'Premium industrial chiller systems in Bareilly. Air-cooled, water-cooled, and absorption chillers for manufacturing and commercial applications.', image: `${BASE_URL}/og/chiller-system.jpg` },
-  { path: '/products/heat-pump', title: 'Heat Pumps in Bareilly: Residential & Commercial Hot Water', description: 'Residential heat pump water heaters and commercial heat pumps from Daikin, Racold, Sun Stellar and Inter Solar in Bareilly & West UP.', image: `${BASE_URL}/og/heat-pump.jpg` },
-  { path: '/products/cold-room', title: 'Best Cold Room Dealers in Bareilly | Commercial Refrigeration Systems', description: 'Premium cold rooms and walk-in freezers in Bareilly. Temperature-controlled storage for food, pharma, and commercial applications.', image: `${BASE_URL}/og/cold-room.jpg` },
-  { path: '/products/ahu-system', title: 'Best AHU System Dealers in Bareilly | Air Handling Unit Solutions', description: 'Premium air handling units for commercial and industrial applications in Bareilly. Custom AHU systems with advanced filtration and energy recovery.', image: `${BASE_URL}/og/ahu-system.jpg` },
-  { path: '/products/deep-freezers', title: 'Kitchen & Restaurant Equipment Dealers in Bareilly | Commercial Refrigeration Solutions', description: 'Premium kitchen & restaurant equipment — visi coolers, freezers, coffee machines, dishwashers from Elanpro, Trufrost, Rockwell in Bareilly.', image: `${BASE_URL}/og/deep-freezer.jpg` },
-  { path: '/products/modular-ot', title: 'Modular Operation Theatre (OT) to NABH 2018 | Bareilly, UP', description: 'Modular OTs for hospitals in Bareilly & West UP: sealed panels and doors, HEPA laminar airflow, dedicated AHU. Type A ISO 5 or Type B ISO 6, +2.5 Pa, 20 ACH.', image: `${BASE_URL}/og/modular-ot.jpg` },
-  { path: '/products/water-cooler', title: 'Best Water Cooler Dealers in Bareilly | Premium Cooling Solutions', description: 'Premium water cooling and dispensing solutions for offices, schools, and commercial spaces in Bareilly. Pure, cool water 24/7.', image: `${BASE_URL}/og/water-cooler.jpg` },
-  { path: '/products/alkaline-ro', title: 'Best Alkaline RO Dealers in Bareilly | Healthy Water Solutions', description: 'Premium alkaline RO water purifiers in Bareilly. 8-stage purification, health benefits, mineral-rich water with professional installation.', image: `${BASE_URL}/og/alkaline-ro.jpg` },
-  { path: '/products/solar-water-heater', title: 'Solar Water Heaters in Bareilly: 100 to 500 L for Hard Water', description: 'Sun Stellar solar water heaters in Bareilly, 100 to 500 L for homes and larger for hotels, with tanks matched to your water.', image: `${BASE_URL}/og/solar.jpg` },
-  { path: '/products/central-cold-water-ro', title: 'RO Plants & Central Cold Water Systems in Bareilly', description: 'RO plants from 250 to 50,000 L/h and water chillers from 1 to 100 TR for schools, hospitals, hotels and factories.', image: `${BASE_URL}/og/water-plant.jpg` },
-  { path: '/products/ventilation-hrv', title: 'Best Ventilation & HRV System Dealers in Bareilly | Fresh Air Solutions', description: 'Premium ventilation and heat recovery systems in Bareilly. Fresh air solutions with energy recovery for homes and commercial buildings.', image: `${BASE_URL}/og/ventilation-hrv.jpg` },
-  { path: '/products/air-purifier', title: 'Best Air Purifier & Water Softener Dealers in Bareilly | Health Solutions', description: 'Premium air purification and water softening systems in Bareilly. HEPA air purifiers, water softeners for complete health protection and wellness.', image: `${BASE_URL}/og/air-purifier.jpg` },
-  { path: '/products/stabilizers', title: 'AC Stabilizer & Mainline Stabilizer Dealers in Bareilly | V-Guard, Microtek, Bluebird, Lifebird', description: 'Best AC stabilizers in Bareilly. V-Guard, Seiko, Microtek (aluminium), Bluebird (copper) — 4–5 KVA for ACs. Lifebird mainline up to 10 KVA for whole-home protection.', image: `${BASE_URL}/og/inverter-split-ac.jpg` },
-
-  // Brand pages
-  { path: '/brands/daikin', title: 'Daikin AC Dealer Bareilly | VRV Systems & Split AC | Khandelwal Distributors', description: 'Authorized Daikin AC dealer in Bareilly. VRV systems, split ACs, inverter technology. Expert installation and service for all Daikin products.', image: `${BASE_URL}/og/vrv-system.jpg` },
-  { path: '/brands/carrier', title: 'Carrier AC Dealer Bareilly | Split & Window AC Units | Khandelwal Distributors', description: 'Authorized Carrier AC dealer in Bareilly. Premium split and window AC units with professional installation and after-sales service.', image: `${BASE_URL}/og/inverter-split-ac.jpg` },
-  { path: '/brands/voltas', title: "Voltas AC Dealer Bareilly | India's No.1 AC Brand | Khandelwal Distributors", description: "Authorized Voltas AC dealer in Bareilly. India's No.1 AC brand with split, window, and cassette ACs. Professional installation and service.", image: `${BASE_URL}/og/inverter-split-ac.jpg` },
-  { path: '/brands/midea', title: 'Midea AC Dealer Bareilly | Energy Efficient Inverter ACs | Khandelwal Distributors', description: 'Authorized Midea AC dealer in Bareilly. Energy-efficient inverter ACs at competitive prices with expert installation and warranty support.', image: `${BASE_URL}/og/inverter-split-ac.jpg` },
-  { path: '/brands/amstrad', title: 'Amstrad AC Dealer Bareilly | Smart Inverter AC | Khandelwal Distributors', description: 'Authorized Amstrad AC dealer in Bareilly. Smart inverter ACs with WiFi connectivity at the best prices in Uttar Pradesh.', image: `${BASE_URL}/og/inverter-split-ac.jpg` },
-  { path: '/brands/godrej', title: 'Godrej AC Dealer Bareilly | Split & Cassette AC | Khandelwal Distributors', description: 'Authorized Godrej AC dealer in Bareilly. Reliable split and cassette ACs from a trusted Indian brand with professional installation and service.', image: `${BASE_URL}/og/cassette-ac.jpg` },
-  { path: '/brands/cruise', title: 'Cruise AC Dealer Bareilly | Affordable Inverter AC | Khandelwal Distributors', description: 'Authorized Cruise AC dealer in Bareilly. Affordable inverter air conditioners with great performance and warranty support.', image: `${BASE_URL}/og/inverter-split-ac.jpg` },
-  { path: '/brands/mitsubishi-heavy', title: 'Mitsubishi Heavy AC Dealer Bareilly | Premium Inverter AC | Khandelwal Distributors', description: 'Authorized Mitsubishi Heavy Industries AC dealer in Bareilly. Premium Japanese technology — cassette ACs, VRF systems, expert installation.', image: `${BASE_URL}/og/cassette-ac.jpg` },
 ];
 
-// ── Older blog posts (newer ones are prerendered from src/data/blog-posts.ts via src/seo/blog-html.ts) ────────────────────────
-const blogs = [
-  {
-    slug: 'vrv-systems-india-energy-efficiency',
-    title: 'VRV Systems in India: The Future of Energy-Efficient Commercial Cooling',
-    excerpt: 'Discover how VRV (Variable Refrigerant Volume) systems are revolutionizing commercial HVAC in India with up to 40% energy savings and smart zoning capabilities.',
-    image: `${BASE_URL}/og/vrv-system.jpg`,
-  },
-  {
-    slug: 'heat-pumps-water-heating-india',
-    title: 'Heat Pumps for Water Heating: A Game-Changer for Indian Hotels and Industries',
-    excerpt: 'Learn how heat pump water heaters can reduce your water heating costs by 70% compared to electric geysers, making them ideal for hotels, hospitals, and industries.',
-    image: `${BASE_URL}/og/heat-pump.jpg`,
-  },
-  {
-    slug: 'cold-rooms-india-food-safety-business',
-    title: 'Cold Rooms in India: Essential Guide for Food Safety and Business Growth',
-    excerpt: 'Explore how cold room installations are transforming food preservation for restaurants, hotels, and food businesses across India.',
-    image: `${BASE_URL}/og/cold-room.jpg`,
-  },
-  {
-    slug: 'modular-operation-theatre-india-hospitals',
-    title: 'Modular Operation Theatres: The Future of Surgical Excellence in Indian Hospitals',
-    excerpt: 'Discover how modular OTs are revolutionizing surgical care in India with superior infection control, faster installation, and lower long-term costs.',
-    image: `${BASE_URL}/og/ot-hero-bg.jpg`,
-  },
-  {
-    slug: 'alkaline-water-purifier-health-benefits-india',
-    title: 'Alkaline Water Purifiers in India: Health Benefits, Technology, and Buying Guide',
-    excerpt: 'Explore the science behind alkaline water, its health benefits for Indian families, and how to choose the right alkaline RO purifier.',
-    image: `${BASE_URL}/og/alkaline-ro.jpg`,
-  },
-  {
-    slug: 'ahu-tfa-hrv-differences-ventilation-guide',
-    title: 'AHU vs TFA vs HRV: Complete Guide to Ventilation Systems for Indian Buildings',
-    excerpt: 'Understand the key differences between Air Handling Units (AHU), Treated Fresh Air (TFA) units, and Heat Recovery Ventilation (HRV) systems.',
-    image: `${BASE_URL}/og/ahu-system.jpg`,
-  },
-];
+/** Every page written, for dist/sitemap.xml: path → last change (YYYY-MM-DD), when known. */
+const written = new Map();
 
 // ── HTML helpers ───────────────────────────────────────────────────────────────
 
@@ -191,8 +104,10 @@ function generateHtml(baseHtml, { path, title, description, image }) {
  */
 function writeRoute(baseHtml, routePath, meta) {
   let html = generateHtml(baseHtml, { path: routePath, ...meta });
-  if (meta.headHtml) html = html.replace('</head>', `${meta.headHtml}\n</head>`);
-  if (meta.bodyHtml) html = html.replace('<div id="root"></div>', `<div id="root">${meta.bodyHtml}</div>`);
+  if (meta.headHtml) html = html.replace('</head>', () => `${meta.headHtml}\n</head>`);
+  if (!meta.bodyHtml) throw new Error(`${routePath} has no content for crawlers`);
+  html = html.replace('<div id="root"></div>', () => `<div id="root">${meta.bodyHtml}${meta.fullPage ? '' : footerHtml}</div>`);
+  written.set(routePath, meta.lastmod ?? null);
   const dir = join(distDir, routePath);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), html, 'utf-8');
@@ -221,7 +136,7 @@ ${specs ? `<h2>Specifications</h2><table>${specs}</table>` : ''}
 
 // ── Fetch all products from Supabase REST API ──────────────────────────────────
 async function fetchProducts() {
-  const url = `${SUPABASE_URL}/rest/v1/products?select=slug,name,model,brand,series,tonnage,price,energy_rating,description,seo_title,seo_description,image_urls,in_stock,warranty_years,star_rating,review_count,specifications,ac_type,updated_at,features&is_available=eq.true`;
+  const url = `${SUPABASE_URL}/rest/v1/products?select=*&is_available=eq.true`;
   const res = await fetch(url, {
     headers: {
       apikey: SUPABASE_ANON_KEY,
@@ -229,8 +144,8 @@ async function fetchProducts() {
     },
   });
   if (!res.ok) {
-    console.warn(`  ⚠ Supabase fetch failed (${res.status}). Skipping product pages.`);
-    return [];
+    // Without this list every /product page would go live as a 404, so stop: the old site stays up.
+    throw new Error(`Could not fetch shop products (${res.status}).`);
   }
   return res.json();
 }
@@ -268,6 +183,30 @@ async function bundleTs(contents) {
   });
   const code = out.outputFiles[0].text;
   return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`);
+}
+
+/** Builds src/prerender.tsx for Node with the site's own Vite config, so image URLs match the client build. */
+async function loadPrerender() {
+  const { build } = await import('vite');
+  const root = join(__dirname, '..');
+  const outDir = join(root, 'node_modules', '.kd-prerender');
+  await build({
+    root,
+    logLevel: 'warn',
+    ssr: { noExternal: true },
+    build: { ssr: 'src/prerender.tsx', outDir, emptyOutDir: true, copyPublicDir: false, rollupOptions: { output: { entryFileNames: 'prerender.mjs' } } },
+  });
+  // The Supabase client reads localStorage when it is created.
+  const store = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+  Object.defineProperty(globalThis, 'localStorage', { value: store, configurable: true });
+  return import(pathToFileURL(join(outDir, 'prerender.mjs')).href);
+}
+
+/** Product ratings are left out of the baked markup. */
+function withoutProductRatings(node) {
+  if (Array.isArray(node)) return node.map(withoutProductRatings);
+  if (!node || typeof node !== 'object') return node;
+  return Object.fromEntries(Object.entries(node).filter(([k]) => k !== 'aggregateRating').map(([k, v]) => [k, withoutProductRatings(v)]));
 }
 
 async function fetchDbProjects() {
@@ -322,6 +261,10 @@ try {
 }
 
 let count = 0;
+
+// Pages rendered whole from their React components (src/prerender.tsx)
+const pages = await loadPrerender();
+const footerHtml = `<div data-prerender>${pages.renderFooter()}</div>`;
 
 // Full project list + JSON-LD for /projects (falls back to meta-only on failure)
 let projectsExtras = {};
@@ -400,32 +343,36 @@ for (const [path, extras] of pageExtras) {
   count++;
 }
 
-// 2. Blog detail pages (hardcoded data — no network needed)
-console.log('\nGenerating blog detail pages…');
-for (const blog of blogs) {
-  writeRoute(baseHtml, `/blogs/${blog.slug}`, {
-    title: `${blog.title} | Khandelwal Distributors`,
-    description: blog.excerpt,
-    image: blog.image,
+// 2. Pages rendered from their components: older category and brand pages, blogs, city pages, policies
+console.log('\nRendering full pages…');
+for (const { path, image } of pages.paths) {
+  if (written.has(path)) continue;
+  const page = pages.render(path, products);
+  const jsonLd = page.jsonLd
+    .map((j) => `<script type="application/ld+json" data-prerender>${JSON.stringify(withoutProductRatings(JSON.parse(j))).replace(/</g, '\\u003c')}</script>`)
+    .join('\n');
+  const html = page.html.replace(/<div itemProp="aggregateRating"[\s\S]*?<\/div>/g, '');
+  writeRoute(baseHtml, path, {
+    title: page.title,
+    description: page.description,
+    image: image.startsWith('http') ? image : `${BASE_URL}${image}`,
+    headHtml: jsonLd,
+    bodyHtml: `<div data-prerender>${html}</div>`,
+    fullPage: true,
   });
   count++;
 }
+for (const [path, date] of Object.entries(pages.BLOG_DATES)) if (written.has(path)) written.set(path, date);
 
 // 3. Shop product detail pages (fetched from Supabase at build time)
-let shopLd = null;
-try {
-  shopLd = await bundleTs(`export { buildShopProductJsonLd, formatUpdated } from './src/seo/shop-product.ts';
+const shopLd = await bundleTs(`export { buildShopProductJsonLd, formatUpdated } from './src/seo/shop-product.ts';
+                           export { shopTitle, shopDescription } from './src/lib/shop-meta.ts';
                            export { jsonLdString } from './src/lib/product-jsonld.ts';`);
-} catch (err) {
-  console.warn(`  ⚠ Could not load shop product JSON-LD builder: ${err.message}`);
-}
 if (products.length > 0) {
   console.log(`  Found ${products.length} products. Generating pages…`);
   for (const p of products) {
-    const title = p.seo_title || `${p.name} - ${p.model} | Khandelwal Distributors`;
-    const description = p.seo_description
-      || p.description
-      || `${p.name}, model ${p.model}, at ₹${Math.round(p.price).toLocaleString('en-IN')} incl. GST. Free shipping across UP.`;
+    const title = shopLd.shopTitle(p);
+    const description = shopLd.shopDescription(p);
     const image = Array.isArray(p.image_urls) && p.image_urls[0]
       ? p.image_urls[0]
       : GENERIC_IMAGE;
@@ -438,9 +385,20 @@ if (products.length > 0) {
         bodyHtml: renderShopProductBody(p, shopLd.formatUpdated),
       };
     }
-    writeRoute(baseHtml, `/product/${p.slug}`, { title, description, image, ...extras });
+    writeRoute(baseHtml, `/product/${p.slug}`, { title, description, image, lastmod: p.updated_at?.slice(0, 10), ...extras });
     count++;
   }
+}
+
+// 3b. Product feed for Google Merchant Center
+const feed = await bundleTs(`export { buildMerchantFeed, feedable } from './src/seo/merchant-feed.ts';`);
+{
+  const rows = products.filter(feed.feedable);
+  const ids = rows.map((p) => p.slug.slice(0, 50));
+  // Google drops rows that share an id, so a clash must stop the build.
+  if (new Set(ids).size !== ids.length) throw new Error('merchant-feed.xml: two products share the first 50 characters of their slug.');
+  writeFileSync(join(distDir, 'merchant-feed.xml'), feed.buildMerchantFeed(products), 'utf-8');
+  console.log(`Merchant feed: ${rows.length} of ${products.length} products.`);
 }
 
 // 4. Homepage: bake a plain-HTML summary into dist/index.html. Done last, because every other
@@ -454,5 +412,24 @@ try {
 } catch (err) {
   console.warn(`  ⚠ Could not bake homepage content: ${err.message}`);
 }
+
+// 5. Shells for addresses without their own HTML. 404.html is served with a 404 status and still
+//    runs the app, so a product added since the last build opens normally for visitors.
+const shell = (title) =>
+  replaceTitle(baseHtml, title)
+    .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/, '<meta name="robots" content="noindex" />');
+writeFileSync(join(distDir, '404.html'), shell('Page not found | Khandelwal Distributors'), 'utf-8');
+writeFileSync(join(distDir, 'app.html'), shell('Khandelwal Distributors'), 'utf-8');
+
+// 6. Sitemap: exactly the pages written above, plus the homepage
+const urls = [['/', null], ...written].map(
+  ([path, lastmod]) => `  <url><loc>${BASE_URL}${esc(path)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`
+);
+writeFileSync(
+  join(distDir, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+  'utf-8'
+);
+console.log(`\nSitemap: ${urls.length} pages.`);
 
 console.log(`\nDone. Generated ${count} route HTML files with unique meta tags.`);

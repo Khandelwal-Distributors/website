@@ -22,12 +22,12 @@ const VISUALS: Record<Discipline["id"], { image: string; alt: string; text: stri
   air: {
     image: ahu,
     alt: "Air handling and ventilation units with ducting",
-    text: "Air handling units, heat recovery ventilation, total fresh air and turnkey modular operation theatres.",
+    text: "Air handling units, heat recovery ventilation, exhaust fans, air curtains and turnkey modular operation theatres.",
   },
   "cold-water": {
     image: coldRoom,
     alt: "Walk-in cold room with steel panels",
-    text: "Walk-in cold rooms, deep freezers, water coolers, alkaline RO, purifiers and softeners.",
+    text: "Walk-in cold rooms, deep freezers, visi coolers, water coolers, dispensers, RO plants and pumps.",
   },
 };
 

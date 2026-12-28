@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Phone, Star, CheckCircle, Trophy, Heart, IndianRupee } from "lucide-react";
 import { Link } from "react-router-dom";
+import { whatsappLink } from "@/lib/site";
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
 import voltasLogo from "@/assets/brands/voltas-logo.jpg";
@@ -61,8 +62,8 @@ const Voltas = () => {
   return (
     <>
       <Helmet>
-        <title>Voltas AC Dealer Bareilly | India's No.1 AC Brand | Khandelwal Distributors</title>
-        <meta name="description" content="Authorized Voltas AC dealer in Bareilly, UP. India's No.1 AC brand with inverter split ACs, window units. Made for India. Call +91 98765 43210" />
+        <title>Voltas AC Dealer in Bareilly | Split &amp; Window ACs</title>
+        <meta name="description" content="Voltas AC dealer in Bareilly. Inverter split and window ACs with supply, installation and after-sales service. Call +91 80350 88873." />
         <meta name="keywords" content="Voltas AC Bareilly, India No.1 AC brand, inverter AC Bareilly, split AC UP, Voltas dealer Uttar Pradesh" />
         <link rel="canonical" href="https://www.khandelwaldistributors.com/brands/voltas" />
       </Helmet>
@@ -212,7 +213,7 @@ const Voltas = () => {
                   Get Best Price
                 </Button>
                 <Button asChild variant="outline" size="lg" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary">
-                  <Link to="/contact">Compare Models</Link>
+                  <a href={whatsappLink("Hi, I need a quote for a Voltas AC.")} target="_blank" rel="noopener noreferrer">Compare Models</a>
                 </Button>
               </div>
             </div>

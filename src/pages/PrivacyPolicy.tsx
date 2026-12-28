@@ -23,7 +23,7 @@ const PrivacyPolicy = () => {
   return (
     <>
       <Helmet>
-        <title>Privacy Policy | Khandelwal Distributors - HVAC & AC Solutions</title>
+        <title>Privacy Policy | Khandelwal Distributors</title>
         <meta 
           name="description" 
           content="Privacy Policy for Khandelwal Distributors. Learn how we collect, use, and protect your personal information when you use our HVAC and air conditioning services." 

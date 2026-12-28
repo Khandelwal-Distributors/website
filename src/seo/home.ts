@@ -11,8 +11,8 @@ const esc = (s: string | number) =>
 const SUMMARY: Record<string, string> = {
   cooling: "VRV / VRF, water- and air-cooled chillers, concealed ductables, cassettes, towers and splits.",
   heating: "Heat pump water heaters up to 7× more efficient than geysers, Daikin hot water generators and solar heaters.",
-  air: "Air handling units, heat recovery ventilation, total fresh air and turnkey modular operation theatres.",
-  "cold-water": "Walk-in cold rooms, deep freezers, water coolers, alkaline RO, purifiers and softeners.",
+  air: "Air handling units, heat recovery ventilation, exhaust fans, air curtains and turnkey modular operation theatres.",
+  "cold-water": "Walk-in cold rooms, deep freezers, visi coolers, water coolers, dispensers, RO plants and pumps.",
 };
 
 const STEPS = [

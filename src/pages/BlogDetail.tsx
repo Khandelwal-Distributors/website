@@ -167,7 +167,7 @@ export default function BlogDetail() {
   return (
     <>
       <Helmet>
-        <title>{blog.person ? blog.title : `${blog.title} | Khandelwal Distributors`}</title>
+        <title>{blog.seoTitle ?? blog.title}</title>
         <meta name="description" content={blog.excerpt} />
         <meta name="keywords" content={blog.tags.join(', ')} />
         <meta name="author" content={blog.author} />
@@ -304,7 +304,8 @@ export default function BlogDetail() {
 
             {/* Blog Content */}
             <div className="prose prose-lg max-w-none mb-12">
-              <BlogMarkdown>{blog.content}</BlogMarkdown>
+              {/* Older posts repeat the headline as their first line; the page already shows it. */}
+              <BlogMarkdown>{blog.content.replace(/^\s*# .+\n/, "")}</BlogMarkdown>
             </div>
 
             {/* Questions */}

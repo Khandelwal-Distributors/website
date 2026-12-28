@@ -195,10 +195,10 @@ const Projects = () => {
   return (
     <>
       <Helmet>
-        <title>HVAC Projects Portfolio: 500+ Installations in West UP | Khandelwal Distributors</title>
+        <title>HVAC Projects in West UP: 500+ Installations</title>
         <meta
           name="description"
-          content="500+ HVAC projects and 40,000+ HP installed: hospitals, hotels, universities, industry and retail across Bareilly, Shahjahanpur, Moradabad and West UP. VRV, chillers, AHU and TFA."
+          content="500+ HVAC projects and 40,000+ HP across Bareilly, Shahjahanpur, Moradabad and West UP: VRV, chillers and AHUs for hospitals, hotels and industry."
         />
         <link rel="canonical" href={`${SITE_URL}/projects`} />
         <script type="application/ld+json">{JSON.stringify(buildProjectsJsonLd(recent))}</script>

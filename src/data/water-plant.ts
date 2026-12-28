@@ -29,6 +29,13 @@ export const CPX: Chiller[] = [
   { model: "CPX-100", tr: 100, flow: [25000, 28000] },
 ];
 
+/** Birla Aircon air-cooled water chillers, from its brochure pp. 32-33. */
+export const BIRLA_CHILLERS = [
+  { id: "birla-chiller-1tr", tr: 1, lph: 100, amps: 4.5, gas: "R134", img: "birla-chiller-1" },
+  { id: "birla-chiller-2tr", tr: 2, lph: 200, amps: 9, gas: "R407", img: "birla-chiller-2" },
+  { id: "birla-chiller-5tr", tr: 5, lph: 500, amps: 21, gas: "R407", img: "birla-chiller-5" },
+];
+
 export interface RoPlant {
   model: string;
   lph: number;
@@ -75,7 +82,7 @@ export const sizeWater = (p: { people: number; litres: number; hours: number; in
 export const WATER_FAQS = [
   {
     q: "Which brands do you supply?",
-    a: "We are a CP System dealer for RO plants, water chillers, sewage treatment plants and milk coolers, and an authorised LEO dealer for the pumps.",
+    a: "We are a CP System dealer for RO plants, water chillers, sewage treatment plants and milk coolers, and an authorised LEO dealer for the pumps. For small sites we also supply Birla Aircon chillers of 1, 2 and 5 tons.",
   },
   {
     q: "What is a centrally cooled water system?",

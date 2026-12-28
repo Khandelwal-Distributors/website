@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Phone, Star, CheckCircle, Thermometer, Clock, Users } from "lucide-react";
 import { Link } from "react-router-dom";
+import { whatsappLink } from "@/lib/site";
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
 import carrierLogo from "@/assets/brands/carrier-logo.jpg";
@@ -61,8 +62,8 @@ const Carrier = () => {
   return (
     <>
       <Helmet>
-        <title>Carrier AC Dealer Bareilly | Split & Window AC Units | Khandelwal Distributors</title>
-        <meta name="description" content="Authorized Carrier AC dealer in Bareilly, UP. Reliable split ACs, window units, portable ACs. 120+ years of cooling innovation. Call +91 98765 43210" />
+        <title>Carrier AC Dealer in Bareilly | Split &amp; Window ACs</title>
+        <meta name="description" content="Carrier AC dealer in Bareilly. Split, window and portable ACs with supply, installation and after-sales service. Call +91 80350 88873." />
         <meta name="keywords" content="Carrier AC Bareilly, split AC Bareilly, window AC UP, portable AC Bareilly, Carrier dealer Uttar Pradesh" />
         <link rel="canonical" href="https://www.khandelwaldistributors.com/brands/carrier" />
       </Helmet>
@@ -215,7 +216,7 @@ const Carrier = () => {
                   Schedule Installation
                 </Button>
                 <Button asChild variant="outline" size="lg" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary">
-                  <Link to="/contact">Compare Models</Link>
+                  <a href={whatsappLink("Hi, I need a quote for a Carrier AC.")} target="_blank" rel="noopener noreferrer">Compare Models</a>
                 </Button>
               </div>
             </div>

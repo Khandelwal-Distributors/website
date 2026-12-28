@@ -67,8 +67,8 @@ const Midea = () => {
   return (
     <>
       <Helmet>
-        <title>Midea AC Dealer Bareilly | Economical Split & Cassette AC | Khandelwal Distributors</title>
-        <meta name="description" content="Authorized Midea AC dealer in Bareilly, UP. Most economical split & cassette ACs for homes and offices. Budget-friendly cooling solutions. Call +91 98765 43210" />
+        <title>Midea AC Dealer in Bareilly | Split &amp; Cassette ACs</title>
+        <meta name="description" content="Midea AC dealer in Bareilly. Split, cassette and ductable ACs for homes and offices, with supply, installation and service. Call +91 80350 88873." />
         <meta name="keywords" content="Midea AC Bareilly, economical AC Bareilly, budget AC UP, cassette AC Bareilly, affordable cooling Bareilly" />
         <link rel="canonical" href="https://www.khandelwaldistributors.com/brands/midea" />
 

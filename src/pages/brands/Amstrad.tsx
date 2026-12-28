@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Phone, Star, CheckCircle, Crown, IndianRupee, Award } from "lucide-react";
 import { Link } from "react-router-dom";
+import { whatsappLink } from "@/lib/site";
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
 import amstradLogo from "@/assets/brands/amstrad-logo.jpg";
@@ -54,8 +55,8 @@ const Amstrad = () => {
   return (
     <>
       <Helmet>
-        <title>Amstrad AC Dealer Bareilly | UK Brand Split & Window AC | Khandelwal Distributors</title>
-        <meta name="description" content="Authorized Amstrad AC dealer in Bareilly, UP. Premium UK brand split & window ACs at competitive prices. Quality + affordability. Call +91 98765 43210" />
+        <title>Amstrad AC Dealer in Bareilly | Split &amp; Window ACs</title>
+        <meta name="description" content="Amstrad AC dealer in Bareilly. Split and window ACs with supply, installation and after-sales service. Call +91 80350 88873." />
         <meta name="keywords" content="Amstrad AC Bareilly, UK brand AC Bareilly, split AC UP, window AC Bareilly, competitive AC prices Bareilly" />
         <link rel="canonical" href="https://www.khandelwaldistributors.com/brands/amstrad" />
 
@@ -223,7 +224,7 @@ const Amstrad = () => {
                   Call for Best Price
                 </Button>
                 <Button asChild variant="outline" size="lg" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary">
-                  <Link to="/contact">Request Quote</Link>
+                  <a href={whatsappLink("Hi, I need a quote for a Amstrad AC.")} target="_blank" rel="noopener noreferrer">Request Quote</a>
                 </Button>
               </div>
             </div>

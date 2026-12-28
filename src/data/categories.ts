@@ -1,0 +1,28 @@
+// Photo and one factual line for every product category, keyed by its path in DISCIPLINES.
+// Used by /products. Figures match the category pages.
+export const CATEGORY_INFO: Record<string, { img: string; text: string; brands: string }> = {
+  "/products/vrv-system": { img: "/img/vrv/odu-hero.webp", text: "One outdoor system for a whole building, with control in every room.", brands: "Daikin" },
+  "/products/chiller-system": { img: "/img/chillers/bluestar-acscrew.webp", text: "Air-cooled and water-cooled chillers for hospitals, factories and campuses.", brands: "Daikin, Kirloskar, Blue Star" },
+  "/products/ductable-ac": { img: "/img/ductable/fdmr.webp", text: "Hidden units that cool halls and showrooms through ducts and grilles.", brands: "Daikin" },
+  "/products/cassette-ac": { img: "/img/cassette/round-flow.webp", text: "Ceiling units with even airflow for shops, clinics and offices.", brands: "Daikin" },
+  "/products/floor-standing-ac": { img: "/img/floor-standing/haier-8tr.webp", text: "Tower ACs for lobbies, banquets and places with no false ceiling.", brands: "Daikin, Haier" },
+  "/products/split-ac": { img: "/img/daikin/ftkm.webp", text: "Inverter splits at our shop prices, with a room sizer.", brands: "Daikin, Mitsubishi Heavy, Godrej, Midea" },
+  "/products/window-ac": { img: "/og/window-ac.jpg", text: "One-piece ACs for a window or wall opening.", brands: "Godrej, Carrier" },
+  "/products/portable-ac": { img: "/og/portable-ac.jpg", text: "ACs on wheels for rented rooms and temporary use.", brands: "Cruise" },
+  "/products/stabilizers": { img: "/img/stabilizers/microtek-range.jpg", text: "AC, fridge and mainline stabilizers for swinging voltage.", brands: "V-Guard, Microtek, Bluebird, Servokon" },
+  "/products/heat-pump#residential": { img: "/img/heat-pump/racold-domestic.webp", text: "Hot water at home for less electricity than a geyser.", brands: "Racold, Sun Stellar, Inter Solar" },
+  "/products/heat-pump#commercial": { img: "/img/heat-pump/daikin-uha.webp", text: "Hot water for hotels, hospitals, hostels and pools.", brands: "Daikin, Racold, Sun Stellar, Inter Solar" },
+  "/products/solar-water-heater": { img: "/img/solar/fpc.webp", text: "Tube and flat plate systems from 100 to 500 litres.", brands: "Inter Solar, Sun Stellar" },
+  "/products/ahu-system": { img: "/img/ahu/daikin-ahu.webp", text: "Filtered, conditioned air for theatres, ICUs and clean areas.", brands: "Daikin, Citizen" },
+  "/products/ventilation-hrv": { img: "/img/ventilation/vam.webp", text: "Fresh air that keeps your cooling, from one room to 10,000 m³/h.", brands: "Daikin, Astberg" },
+  "/products/exhaust-fans": { img: "/img/fans/af.webp", text: "Bathroom, ceiling, duct, kitchen and industrial fans, with a size calculator.", brands: "Astberg" },
+  "/products/air-curtains": { img: "/img/air-curtains/mitzvah-rss.webp", text: "2 to 7 ft units for open doors up to 10 ft high.", brands: "Birla Aircon, Mitzvah" },
+  "/products/modular-ot": { img: "/img/modular-ot/laminar-airflow.jpg", text: "Sealed operation theatres with their own AHU and HEPA airflow.", brands: "Turnkey" },
+  "/products/air-purifier": { img: "/og/air-purifier.jpg", text: "Room air purifiers and whole-house water softeners.", brands: "Several makes" },
+  "/products/cold-room": { img: "/img/cold-room/ac-3fan.webp", text: "Walk-in chillers and freezers for food, dairy and medicine.", brands: "Daikin" },
+  "/products/deep-freezers": { img: "/img/freezers/elanpro-ecg-775.webp", text: "Display coolers, chest freezers and glycol freezers, 9 to 1,500 litres.", brands: "Elanpro, Birla Aircon" },
+  "/products/central-cold-water-ro": { img: "/img/water-plant/ro-twin.webp", text: "RO plants to 50,000 L/h and water chillers from 1 to 100 tons.", brands: "CP System, Birla Aircon, LEO" },
+  "/products/water-cooler": { img: "/img/water-coolers/birla-double.webp", text: "15 to 200 L/h coolers and hot, normal and cold dispensers.", brands: "Birla Aircon, Usha, Elanpro, Atlantis" },
+  "/products/alkaline-ro": { img: "/og/alkaline-ro.jpg", text: "RO purifiers with a mineral and alkaline stage for the home.", brands: "ZeroB" },
+  "/products/pumps": { img: "/img/pumps/lpp.jpg", text: "Booster, circulation, borehole, sewage and solar pumps.", brands: "LEO" },
+};

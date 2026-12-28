@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Phone, Star, CheckCircle, Truck, Zap, Shield, Settings } from "lucide-react";
 import { Link } from "react-router-dom";
+import { whatsappLink } from "@/lib/site";
 import { useProducts } from "@/hooks/useProducts";
 import ProductCard from "@/components/ProductCard";
 import cruiseLogo from "@/assets/brands/cruise-logo.jpg";
@@ -61,8 +62,8 @@ const Cruise = () => {
   return (
     <>
       <Helmet>
-        <title>Cruise AC Dealer Bareilly | Portable & Heavy Duty ACs | Khandelwal Distributors</title>
-        <meta name="description" content="Authorized Cruise AC dealer in Bareilly, UP. Portable ACs, heavy duty split & floor standing units. Flexible cooling solutions. Call +91 98765 43210" />
+        <title>Cruise AC Dealer in Bareilly | Portable &amp; Split ACs</title>
+        <meta name="description" content="Cruise AC dealer in Bareilly. Portable, split and floor standing ACs with supply, installation and after-sales service. Call +91 80350 88873." />
         <meta name="keywords" content="Cruise AC Bareilly, portable AC Bareilly, heavy duty AC UP, floor standing AC Bareilly, mobile cooling Bareilly" />
         <link rel="canonical" href="https://www.khandelwaldistributors.com/brands/cruise" />
 
@@ -227,7 +228,7 @@ const Cruise = () => {
                   Discuss Your Needs
                 </Button>
                 <Button asChild variant="outline" size="lg" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary" onClick={() => window.open('tel:+917017497935', '_self')}>
-                  <Link to="/contact">Get Custom Solution</Link>
+                  <a href={whatsappLink("Hi, I need a quote for a Cruise AC.")} target="_blank" rel="noopener noreferrer">Get Custom Solution</a>
                 </Button>
               </div>
             </div>

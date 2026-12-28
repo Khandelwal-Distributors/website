@@ -83,8 +83,8 @@ const AirPurifier = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Air Purifier & Water Softener Price in Bareilly | HEPA Air Purifiers | Water Softening Systems</title>
-        <meta name="description" content="Buy Air Purifiers & Water Softeners in Bareilly, UP. Best prices on Daikin, Carrier, Blue Star air purifiers & Ion Exchange softeners. HEPA, UV-C technology. Health protection for homes & offices." />
+        <title>Air Purifiers &amp; Water Softeners in Bareilly</title>
+        <meta name="description" content="Air purifiers and water softeners in Bareilly for homes, clinics and offices. HEPA filtration, softening for hard water, supply and installation." />
         <meta name="keywords" content="air purifier price Bareilly, water softener Bareilly, HEPA air cleaner UP, water softening system Bareilly, PM 2.5 removal, healthy air solutions, hard water treatment" />
         <meta property="og:title" content="Best Air Purifier & Water Softener Dealers in Bareilly | Health Solutions" />
         <meta property="og:description" content="Premium air purification and water softening systems in Bareilly. HEPA air purifiers, water softeners for complete health protection and wellness." />

@@ -57,8 +57,8 @@ const AlkalineRO = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Alkaline RO Water Purifier Price in Bareilly | Zero B RO Systems | Health Benefits</title>
-        <meta name="description" content="Buy Alkaline RO Water Purifiers in Bareilly, UP. Best prices on Zero B alkaline RO systems. 8-stage purification, health benefits. Free installation & service." />
+        <title>Alkaline RO Water Purifiers in Bareilly | Zero B</title>
+        <meta name="description" content="Zero B alkaline RO water purifiers in Bareilly. See how the filter stages work, which model suits your water, and get supply, installation and service." />
         <meta name="keywords" content="alkaline RO price Bareilly, Zero B RO Bareilly, alkaline water purifier UP, health water system, RO UV alkaline, mineral water purifier Bareilly" />
         <meta property="og:title" content="Best Alkaline RO Dealers in Bareilly | Healthy Water Solutions" />
         <meta property="og:description" content="Premium alkaline RO water purifiers in Bareilly. 8-stage purification, health benefits, mineral rich water with professional installation." />

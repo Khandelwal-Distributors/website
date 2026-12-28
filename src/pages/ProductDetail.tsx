@@ -11,6 +11,7 @@ import { ShopCard, ShopImage } from "@/components/shop/ShopCard";
 import { useProduct, useShopProducts, type Product } from "@/hooks/useProducts";
 import { buildShopProductJsonLd, formatUpdated } from "@/seo/shop-product";
 import { abs, jsonLdString } from "@/lib/product-jsonld";
+import { shopDescription, shopTitle } from "@/lib/shop-meta";
 import { cleanFeatures, derive, inr, installPrice, installText, specEntries, techText, tonText, typeInfo } from "@/lib/shop";
 import { yearlyUnits } from "@/data/split-ac";
 import { OUR_PRICES } from "@/data/stabilizers";
@@ -130,9 +131,8 @@ export default function ProductDetail() {
   const kva = product.ac_type === "split" ? (product.tonnage <= 1.5 ? 4 : product.tonnage <= 2 ? 5 : null) : null;
   const stabs = kva ? OUR_PRICES.filter((p) => p.kva === kva) : [];
   const url = abs(`/product/${product.slug}`);
-  const title = product.seo_title || `${product.name} (${product.model})`;
-  const description =
-    product.seo_description || `${product.name}, model ${product.model}, at ${inr(product.price)} incl. GST. Free shipping across UP.`;
+  const title = shopTitle(product);
+  const description = shopDescription(product);
   const buy = () => navigate("/checkout", { state: { product } });
   const waText = `Hi, I'd like to order the ${product.brand} ${product.model} (${product.name}) at ${inr(product.price)}.`;
 

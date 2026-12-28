@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { AREAS, areaPath } from "@/data/areas";
 import { SITE } from "@/lib/site";
 import { BRANDS, DISCIPLINES, IconTile } from "@/components/kd";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
@@ -149,7 +150,20 @@ const Footer = () => {
               </ul>
             </div>
 
-            <div className="col-span-2">
+            <div>
+              <h4 className="kd-mono mb-4 text-kd-eyebrow-dark">Areas</h4>
+              <ul className="grid gap-2 text-sm">
+                {AREAS.map((a) => (
+                  <li key={a.slug}>
+                    <Link to={areaPath(a)} className={linkCls}>
+                      {a.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
               <h4 className="kd-mono mb-4 text-kd-eyebrow-dark">Find us on</h4>
               <p className="text-sm text-kd-on-navy-muted">Listed on GeM (Government e-Marketplace) · JustDial · IndiaMART</p>
             </div>

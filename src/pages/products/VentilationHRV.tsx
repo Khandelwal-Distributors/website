@@ -31,6 +31,8 @@ import {
   type VamModel,
 } from "@/data/ventilation";
 import { VENTILATION_META, VENTILATION_PATH, VENTILATION_PROJECTS, buildVentilationJsonLd } from "@/seo/ventilation";
+import { ERV_FAMILIES, FRESH_AIR, ervId } from "@/data/astberg-erv";
+import { Price, SpecTable } from "@/components/range";
 import { VRV_PATH } from "@/seo/vrv";
 import { abs, jsonLdString } from "@/lib/product-jsonld";
 import { SITE, whatsappLink } from "@/lib/site";
@@ -262,7 +264,7 @@ const Hero = () => (
           <span className="mx-2">/</span>
           <span className="text-kd-green">HRV &amp; TFA</span>
         </nav>
-        <Eyebrow tone="green">Daikin fresh air · heat recovery · TFA</Eyebrow>
+        <Eyebrow tone="green">Daikin and Astberg fresh air</Eyebrow>
         <h1 className="kd-display text-[clamp(2.375rem,5.6vw,4.25rem)]">
           Fresh air in.
           <br />
@@ -271,6 +273,9 @@ const Hero = () => (
         <p className="mt-5 max-w-xl text-base leading-relaxed text-kd-body md:text-lg">
           Sealed, air-conditioned rooms go stale: CO₂ climbs, people get drowsy, smells linger. Opening a window throws your AC's work outside. A Daikin heat
           reclaim ventilator swaps stale air for fresh through a paper element that hands most of the cooling, and the dryness, to the incoming air.
+        </p>
+        <p className="mt-3 text-[15px] text-kd-body">
+          No VRV, or a single room? See <a href="#astberg" className="font-semibold text-kd-green hover:underline">Astberg ventilators, 28 CFM to 10,000 m³/h</a>.
         </p>
         <div className="mt-7 grid grid-cols-3 gap-2">
           {[
@@ -1059,6 +1064,54 @@ const ClassDiagram = ({ fans }: { fans: [boolean, boolean] }) => {
   );
 };
 
+/** Astberg: smaller and larger than Daikin's range, and usable without VRV. */
+const Astberg = () => (
+  <section id="astberg" className="scroll-mt-20 border-t border-kd-ink/10 py-12 md:py-24">
+    <div className="container mx-auto px-4">
+      <SectionHeading
+        title="Astberg: one room to 10,000 m³/h"
+        lead="Astberg's energy recovery ventilators work with any AC, or none. The range starts smaller than Daikin's and goes five times larger. All bring fresh air in and recover the coolness going out."
+      />
+      <div className="grid gap-12">
+        {ERV_FAMILIES.map((f) => (
+          <div key={f.id} id={f.id} className="grid scroll-mt-24 gap-5 border-t border-kd-ink/15 pt-8 lg:grid-cols-[0.7fr_1.6fr] lg:gap-12">
+            <div>
+              <h3 className="font-display text-2xl font-extrabold text-kd-ink">{f.name}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-kd-body">{f.text}</p>
+              <img src={`${VENT_IMG}/${f.img}.webp`} alt={`Astberg energy recovery ventilator for ${f.name.toLowerCase()}`} loading="lazy" className="mt-4 h-40 w-full object-contain object-left" />
+            </div>
+            <SpecTable
+              className="min-w-0"
+              caption={`Astberg ERVs: ${f.name.toLowerCase()}`}
+              columns={["Model", "Airflow, m³/h", "Heat recovery", "Pressure", "Power", "Sound"]}
+              rows={f.units.map((u) => ({ id: ervId(u.model), name: `Astberg ${u.model} ERV`, head: u.model, cells: [fmt(u.flow), u.recovery, `${u.pa} Pa`, `${u.watts.toLocaleString("en-IN")} W`, `${u.db} dB`] }))}
+            />
+          </div>
+        ))}
+      </div>
+      <div id="fresh-air" className="mt-16 scroll-mt-24">
+        <h3 className="kd-display text-[clamp(1.5rem,3vw,2.25rem)] text-kd-ink">Fresh air without a ducted system</h3>
+        <ul className="mt-6 grid gap-x-10 md:grid-cols-2">
+          {FRESH_AIR.map((u) => (
+            <li key={u.id} className="grid grid-cols-[104px_1fr] gap-4 border-t border-kd-ink/15 py-6 sm:grid-cols-[150px_1fr] sm:gap-6">
+              <img src={`${VENT_IMG}/${u.img}.webp`} alt={`Astberg ${u.name}`} loading="lazy" className="h-28 w-full object-contain sm:h-36" />
+              <div>
+                <h4 className="font-display text-lg font-extrabold text-kd-ink">{u.name}</h4>
+                <p className="text-[14px] font-semibold tabular-nums text-kd-ink">{u.flow}</p>
+                <p className="mt-1.5 text-[14px] leading-relaxed text-kd-body">{u.text}</p>
+                <Price id={ervId(u.id)} name={`Astberg ${u.name}`} className="mt-2 inline-block" />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-[16px] text-kd-body">
+          Only need to push stale air out? See <Link to="/products/exhaust-fans" className="font-semibold text-kd-blue hover:underline">exhaust and inline fans</Link>. For an open shop door, see <Link to="/products/air-curtains" className="font-semibold text-kd-blue hover:underline">air curtains</Link>.
+        </p>
+      </div>
+    </div>
+  </section>
+);
+
 const Controls = () => (
   <section className="bg-kd-soft py-12 md:py-24">
     <div className="container mx-auto px-4">
@@ -1171,6 +1224,7 @@ const VentilationHRV = () => {
           <VamRange />
           <Vkm />
           <Tfa />
+          <Astberg />
           <Controls />
           {VENTILATION_PROJECTS.length > 0 && <Projects />}
           <Faq />

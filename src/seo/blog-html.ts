@@ -27,7 +27,7 @@ ${b.faqs ? `<h2>Common questions</h2>${b.faqs.map((f) => `<h3>${esc(f.q)}</h3><p
 
 export const BLOG_PAGES = NEW_POSTS.map((b) => ({
   path: blogPath(b),
-  title: b.title,
+  title: b.seoTitle ?? b.title,
   description: b.excerpt,
   ogImage: b.image,
   jsonLd: () => jsonLdString(buildBlogJsonLd(b)),

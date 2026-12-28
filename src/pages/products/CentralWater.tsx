@@ -8,7 +8,8 @@ import ProjectCard from "@/components/projects/ProjectCard";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { BlueprintPanel, SectionHeading, kdButton } from "@/components/kd";
 import { PUMP_IMG } from "@/data/pumps";
-import { CHILL_MARGIN, CPX, MILK_COOLERS, PLANT_PUMPS, RO_PLANTS, STP, WATER_FAQS, WATER_IMG, sizeWater } from "@/data/water-plant";
+import { BIRLA_CHILLERS, CHILL_MARGIN, CPX, MILK_COOLERS, PLANT_PUMPS, RO_PLANTS, STP, WATER_FAQS, WATER_IMG, sizeWater } from "@/data/water-plant";
+import { Price } from "@/components/range";
 import { WATER_META, WATER_PATH, WATER_PROJECTS, buildWaterJsonLd } from "@/seo/water-plant";
 import { abs, jsonLdString } from "@/lib/product-jsonld";
 import { SITE, whatsappLink } from "@/lib/site";
@@ -270,6 +271,34 @@ const Chillers = () => (
   </section>
 );
 
+/* ── Birla small chillers ────────────────────────────────────────────────── */
+
+const SmallChillers = () => (
+  <section id="small-chillers" className="scroll-mt-20 border-t border-kd-ink/10 py-12 md:py-24">
+    <div className="container mx-auto px-4">
+      <SectionHeading
+        title="Small chillers from Birla Aircon"
+        lead="Too big for a water cooler, too small for a plant room. These chill 100 to 500 litres an hour, roll into place on castors and need no cooling tower."
+      />
+      <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
+        {BIRLA_CHILLERS.map((c) => (
+          <li key={c.id}>
+            <img src={`${WATER_IMG}/${c.img}.webp`} alt={`Birla Aircon ${c.tr} ton water chiller, front and back`} loading="lazy" className="h-52 w-full object-contain md:h-64" />
+            <div className="mt-4 flex items-baseline justify-between gap-3 border-t-2 border-kd-ink pt-3">
+              <h3 className="font-display text-2xl font-extrabold text-kd-ink">{c.lph} L/h</h3>
+              <Price id={c.id} name={`Birla Aircon ${c.tr} ton water chiller`} />
+            </div>
+            <p className="mt-1 text-[15px] text-kd-body">{c.tr} ton, {c.amps} A, {c.gas} refrigerant</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-8 max-w-3xl text-[15px] leading-relaxed text-kd-body">
+        Each has a digital temperature controller, refrigerant pressure gauges and a high-airflow fan. Used for school and office drinking water, moulding machines and small process lines. Under 200 litres an hour, a <Link to="/products/water-cooler" className="font-semibold text-kd-blue hover:underline">storage water cooler</Link> may cost less.
+      </p>
+    </div>
+  </section>
+);
+
 /* ── Pumps and tank ──────────────────────────────────────────────────────── */
 
 const Pumps = () => (
@@ -418,6 +447,7 @@ const CentralWater = () => {
           <Sizer />
           <RoPlants />
           <Chillers />
+          <SmallChillers />
           <Pumps />
           <AlsoFrom />
           <Projects />

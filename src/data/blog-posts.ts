@@ -29,6 +29,8 @@ export interface Blog {
   id: string;
   slug: string;
   title: string;
+  /** Shorter title for search results, when the headline is over 60 characters. */
+  seoTitle?: string;
   excerpt: string;
   content: string;
   author: string;
@@ -622,6 +624,7 @@ export const NEW_POSTS: Blog[] = [
     id: "7",
     slug: "central-cold-water-ro-plant-guide",
     title: "Central Cold Water and RO Plant: Sizing Guide for Schools and Hospitals",
+    seoTitle: "Central Cold Water and RO Plant Sizing Guide",
     excerpt: "How to size an RO plant and water chiller for a school, hospital, hostel or factory, with a table by building type and advice on when separate coolers are better.",
     category: "Water Purification",
     image: "/og/water-plant.jpg",
@@ -674,6 +677,7 @@ export const NEW_POSTS: Blog[] = [
     id: "9",
     slug: "commercial-heat-pump-sizing-hotel-hospital",
     title: "Commercial Heat Pump Sizing: Worked Example for a 100-Bed Hotel",
+    seoTitle: "Commercial Heat Pump Sizing for a 100-Bed Hotel",
     excerpt: "Size a commercial heat pump for a hotel, hospital or hostel in four steps: daily litres, winter output, running hours and tank. With Daikin winter data and EVI figures.",
     category: "Energy Solutions",
     image: "/og/blog-commercial-heat-pump.jpg",
@@ -726,6 +730,7 @@ export const NEW_POSTS: Blog[] = [
     id: "11",
     slug: "how-to-choose-water-pump-leo",
     title: "How to Choose a Water Pump: Flow, Head and the Right LEO Model",
+    seoTitle: "How to Choose a Water Pump: Flow, Head and LEO Models",
     excerpt: "Work out flow and head for a building or a chilled water loop, avoid the common oversizing mistake, and match the job to a LEO pump. With worked examples.",
     category: "Pumps & Water Supply",
     image: "/og/blog-pumps.jpg",

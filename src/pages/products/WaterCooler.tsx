@@ -1,386 +1,330 @@
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import YouTubeVideos from "@/components/YouTubeVideos";
-import { Phone, ArrowLeft, Star, Droplets, Thermometer, Filter, Shield, Building, Hotel, School, Hospital, Factory, Home, ChevronDown, ChevronUp } from "lucide-react";
-import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
-import { useState } from "react";
-import waterCooler from "@/assets/water-cooler.jpg";
-import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import { BlueprintPanel, DashList, SectionHeading, kdButton } from "@/components/kd";
+import { Crumbs, EnquirePanel, FaqSection, PageHead, Pill, Price, Slider, SpecTable } from "@/components/range";
+import { ATLANTIS, ATLANTIS_HOT, BIRLA_COLD, BIRLA_FILTERS, BIRLA_HOT, CLASSES, ELANPRO_ESS, USHA_COOLERS, USHA_DISPENSERS, WC_FAQS, WC_IMG, mm, pickCooler, type Form } from "@/data/water-coolers";
+import { WC_META, buildWaterCoolersJsonLd } from "@/seo/water-coolers";
+import { whatsappLink } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+const fmt = (n: number) => n.toLocaleString("en-IN");
+
+/* ── Hero: how many glasses in the busiest hour ──────────────────────────── */
+
+const PLACES = [
+  { name: "School", people: 300, glasses: 1 },
+  { name: "Factory", people: 150, glasses: 2 },
+  { name: "Office", people: 60, glasses: 1 },
+  { name: "Hospital", people: 200, glasses: 1 },
+  { name: "Shop", people: 40, glasses: 1 },
+];
+
+const Hero = () => {
+  const [people, setPeople] = useState(300);
+  const [each, setEach] = useState(1);
+  const [hot, setHot] = useState(false);
+  const glasses = people * each;
+  const { unit, count } = pickCooler(glasses, hot);
+  const cold = "store" in unit ? unit : null;
+  const name = `Birla Aircon ${unit.label}${hot ? " hot and cold" : ""}`;
+  return (
+    <section className="border-b border-kd-ink/10 bg-gradient-to-b from-kd-sky/15 to-white">
+      <div className="container mx-auto grid gap-10 px-4 pb-12 pt-8 md:pb-16 md:pt-14 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+        <div className="self-center">
+          <Crumbs name="Water Coolers & Dispensers" />
+          <h1 className="kd-display text-[clamp(2.3rem,5.4vw,4.25rem)] text-kd-ink">
+            Water coolers and dispensers, <span className="text-kd-blue">sized by the glass.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-kd-body md:text-lg">
+            Storage coolers that fill 75 to 1,000 glasses an hour, and bottle dispensers for homes and offices, from Birla Aircon, Usha, Elanpro and Atlantis. Supplied and installed in Bareilly, Rohilkhand and West UP.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#storage" className={kdButton.dark}>Storage coolers</a>
+            <a href="#dispensers" className={kdButton.outline}>Water dispensers</a>
+          </div>
+        </div>
+
+        <BlueprintPanel className="p-5 md:p-7">
+          <h2 className="font-display text-xl font-extrabold text-white">Which size do you need?</h2>
+          <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Kind of place">
+            {PLACES.map((p) => (
+              <Pill key={p.name} onDark on={people === p.people && each === p.glasses} onClick={() => { setPeople(p.people); setEach(p.glasses); }}>{p.name}</Pill>
+            ))}
+          </div>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            <Slider label="People drinking in the busiest hour" value={people} display={fmt(people)} min={10} max={1500} step={10} onChange={setPeople} />
+            <Slider label="Glasses each (200 ml)" value={each} display={`${each}`} min={1} max={3} onChange={setEach} />
+          </div>
+          <label className="mt-4 flex cursor-pointer items-center gap-3 text-[15px]">
+            <input type="checkbox" checked={hot} onChange={(e) => setHot(e.target.checked)} className="h-5 w-5 accent-[hsl(var(--kd-sky))]" />
+            We need hot water too
+          </label>
+          <div className="mt-6 grid grid-cols-[110px_1fr] items-center gap-5 rounded-[14px] bg-white p-4 text-kd-ink sm:grid-cols-[150px_1fr] sm:p-5" aria-live="polite">
+            <img src={cold ? cold.img : `${WC_IMG}/birla-hotcold.webp`} alt="" width={150} height={220} className="h-44 w-full object-contain sm:h-52" />
+            <div>
+              <p className="text-[14px] text-kd-body">{fmt(glasses)} glasses an hour, {fmt(glasses * 0.2)} litres</p>
+              <p className="mt-1 font-display text-2xl font-extrabold leading-tight sm:text-3xl">{count > 1 ? `${count} × ` : ""}{name}</p>
+              <p className="mt-2 text-[15px] text-kd-body">
+                {cold
+                  ? `Cools ${cold.cool} L/h and stores ${cold.store} L, with ${cold.taps} tap${cold.taps > 1 ? "s" : ""}.`
+                  : `Cools ${unit.cool} L/h and heats ${"heat" in unit ? unit.heat : 0} L/h, with separate tanks.`}
+              </p>
+              <Price id={unit.id} name={`${name} water cooler`} className="mt-3 inline-block text-[15px]" />
+            </div>
+          </div>
+          <p className="mt-3 text-[13px] text-kd-on-navy-muted">
+            {hot ? "Assumes one glass in four is hot. " : ""}Based on the glasses per hour Birla Aircon prints for each model.
+          </p>
+        </BlueprintPanel>
+      </div>
+    </section>
+  );
+};
+
+/* ── The same size in three brands ───────────────────────────────────────── */
+
+const Compare = () => (
+  <section className="py-12 md:py-24">
+    <div className="container mx-auto px-4">
+      <SectionHeading title="Pick the size, then the brand" lead="Three makers build storage coolers to nearly the same sizes. The first number is litres cooled an hour, the second is litres stored." />
+      <div className="relative overflow-x-auto">
+        <table className="w-full min-w-[640px] text-left text-[15px]">
+          <caption className="sr-only">Storage water cooler sizes by brand</caption>
+          <thead>
+            <tr className="border-b-2 border-kd-ink align-bottom">
+              <th scope="col" className="py-3 pr-4 font-display font-bold text-kd-ink">Cools</th>
+              <th scope="col" className="py-3 pr-4 font-display font-bold text-kd-ink">Glasses an hour</th>
+              {["Birla Aircon", "Usha", "Elanpro"].map((b) => (
+                <th key={b} scope="col" className="py-3 pr-4 font-display font-bold text-kd-ink">{b}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {CLASSES.map((c) => (
+              <tr key={c.cool} className="border-b border-kd-ink/10">
+                <th scope="row" className="whitespace-nowrap py-3 pr-4 font-semibold tabular-nums text-kd-ink">{c.cool} L/h</th>
+                <td className="py-3 pr-4">
+                  <span className="flex items-center gap-3">
+                    <span className="w-12 tabular-nums">{fmt(c.glasses)}</span>
+                    <span className="h-2 rounded-r-full bg-kd-sky" style={{ width: `${c.glasses / 9}px` }} aria-hidden="true" />
+                  </span>
+                </td>
+                {[c.birla, c.usha, c.elanpro].map((list, i) => (
+                  <td key={i} className="py-3 pr-4 tabular-nums">{list.length ? list.join(", ") : <span className="text-kd-ink/35">none</span>}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-4 max-w-3xl text-[14px] text-kd-body">
+        One litre is five 200 ml glasses. Birla Aircon calls its largest model 225/400 and rates it at 200 L/h.
+      </p>
+    </div>
+  </section>
+);
+
+/* ── Birla storage coolers ───────────────────────────────────────────────── */
+
+const Storage = () => (
+  <section id="storage" className="scroll-mt-20 border-t border-kd-ink/10 py-12 md:py-24">
+    <div className="container mx-auto px-4">
+      <SectionHeading title="Birla Aircon storage coolers" lead="SS 304 tank, copper refrigeration, brass taps and a mesh that keeps rats off the wiring. ISI marked, in full stainless steel or with coated sheet sides." />
+      <div className="mb-10 grid grid-cols-3 items-end gap-4 md:max-w-4xl md:gap-10">
+        {[
+          { img: "single", text: "One tap: up to 200 glasses an hour" },
+          { img: "double", text: "Two taps: up to 750 glasses an hour" },
+          { img: "four", text: "Four taps: up to 1,000 glasses an hour" },
+        ].map((x) => (
+          <figure key={x.img}>
+            <img src={`${WC_IMG}/birla-${x.img}.webp`} alt={`Birla Aircon stainless steel water cooler, ${x.text.split(":")[0].toLowerCase()}`} loading="lazy" className="mx-auto h-40 w-full object-contain md:h-72" />
+            <figcaption className="mt-3 text-[13px] text-kd-body md:text-center md:text-[15px]">{x.text}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <SpecTable
+        caption="Birla Aircon cold water coolers"
+        columns={["Model", "Cools", "Stores", "Glasses an hour", "Taps", "Power", "W × D × H, mm", "Weight"]}
+        rows={BIRLA_COLD.map((b) => ({ id: b.id, name: `Birla Aircon ${b.label} water cooler`, head: b.label, cells: [`${b.cool} L/h`, `${b.store} L`, fmt(b.glasses), b.taps, `${fmt(b.watts)} W`, mm(b.dims), `${b.kg} kg`] }))}
+      />
+      <div id="hot-cold" className="mt-16 grid scroll-mt-24 gap-8 lg:grid-cols-[0.8fr_1.6fr] lg:gap-14">
+        <div>
+          <h3 className="font-display text-2xl font-extrabold text-kd-ink md:text-3xl">Hot and cold from one cooler</h3>
+          <p className="mt-3 text-[16px] leading-relaxed text-kd-body">Separate hot and cold tanks. Choose two taps, or three with normal water as well. Useful in hospitals, hostels and staff canteens through a Bareilly winter.</p>
+          <div className="mt-6 grid max-w-sm grid-cols-2 gap-4">
+            <img src={`${WC_IMG}/birla-hotcold.webp`} alt="Birla Aircon hot and cold water cooler with two taps" loading="lazy" className="h-52 w-full object-contain" />
+            <img src={`${WC_IMG}/birla-tri.webp`} alt="Birla Aircon hot, cold and normal water cooler with three taps" loading="lazy" className="h-52 w-full object-contain" />
+          </div>
+        </div>
+        <SpecTable
+          className="self-center"
+          caption="Birla Aircon hot and cold water coolers"
+          columns={["Model", "Hot / cold tank", "Heats", "Cools", "Glasses, hot / cold", "Power", "W × D × H, mm"]}
+          rows={BIRLA_HOT.map((b) => ({ id: b.id, name: `Birla Aircon ${b.label} hot and cold water cooler`, head: b.label, cells: [`${b.hotTank} / ${b.coldTank} L`, `${b.heat} L/h`, `${b.cool} L/h`, `${b.hotGlasses} / ${b.coldGlasses}`, `${fmt(b.watts)} W`, mm(b.dims)] }))}
+        />
+      </div>
+    </div>
+  </section>
+);
+
+/* ── Usha and Elanpro ────────────────────────────────────────────────────── */
+
+const UshaElanpro = () => (
+  <section className="border-t border-kd-ink/10 py-12 md:py-24">
+    <div className="container mx-auto grid gap-14 px-4 lg:grid-cols-2 lg:gap-16">
+      <div id="usha" className="min-w-0 scroll-mt-24">
+        <h2 className="kd-display text-[clamp(1.75rem,3.4vw,2.5rem)] text-kd-ink">Usha storage coolers</h2>
+        <p className="mt-3 text-[16px] leading-relaxed text-kd-body">Read the code as cooling then storage: a 4080 cools 40 L/h and stores 80 L. SS is a stainless steel body, SP is part steel. NC adds a normal water tap.</p>
+        <SpecTable
+          className="mt-6"
+          caption="Usha storage water coolers"
+          columns={["Model", "Cools", "Stores", "Body", "Normal tap"]}
+          rows={USHA_COOLERS.map((u) => ({ id: `usha-${u.code.toLowerCase()}`, name: `Usha ${u.code} water cooler`, head: u.code, cells: [`${u.cool} L/h`, `${u.store} L`, u.bodies, u.nc ? "NC version" : "No"] }))}
+        />
+      </div>
+      <div id="elanpro-ess" className="min-w-0 scroll-mt-24">
+        <h2 className="kd-display text-[clamp(1.75rem,3.4vw,2.5rem)] text-kd-ink">Elanpro ESS coolers</h2>
+        <p className="mt-3 text-[16px] leading-relaxed text-kd-body">SS 304 inside and out, ISI marked, and slimmer than Birla's: the 40/80 is 555 mm wide against 640.</p>
+        <SpecTable
+          className="mt-6"
+          caption="Elanpro ESS storage water coolers"
+          columns={["Model", "Taps", "Power", "W × D × H, mm", "Weight"]}
+          rows={ELANPRO_ESS.map((e) => ({ id: `elanpro-ess-${e.label.replace("/", "-")}`, name: `Elanpro ESS ${e.label} water cooler`, head: e.label, cells: [e.taps, `${fmt(e.watts)} W`, mm(e.dims), `${e.kg} kg`] }))}
+        />
+        <img src={`${WC_IMG}/elanpro-ess.webp`} alt="Elanpro ESS stainless steel water coolers with one and two taps" loading="lazy" className="mt-8 h-52 w-auto object-contain" />
+      </div>
+    </div>
+  </section>
+);
+
+/* ── Dispensers ──────────────────────────────────────────────────────────── */
+
+const FORMS: Form[] = ["Floor standing", "Cooling cabinet", "Table top"];
+
+const Dispensers = () => {
+  const [form, setForm] = useState<Form | null>(null);
+  const [ro, setRo] = useState(false);
+  const list = ATLANTIS.filter((a) => (!form || a.forms.some((f) => f.form === form)) && (!ro || a.ro));
+  return (
+    <section id="dispensers" className="scroll-mt-20 bg-kd-soft py-12 md:py-24">
+      <div className="container mx-auto px-4">
+        <SectionHeading
+          title="Water dispensers for homes and offices"
+          lead={`Put a 20 litre bottle on top and pour hot, normal or cold. Every Atlantis hot model has a ${ATLANTIS_HOT.tank} L hot tank that makes ${ATLANTIS_HOT.lph} L of hot water an hour.`}
+        />
+        <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter dispensers">
+          <Pill on={!form && !ro} onClick={() => { setForm(null); setRo(false); }}>All</Pill>
+          {FORMS.map((f) => (
+            <Pill key={f} on={form === f} onClick={() => setForm(form === f ? null : f)}>{f}</Pill>
+          ))}
+          <Pill on={ro} onClick={() => setRo(!ro)}>Takes an RO inside</Pill>
+        </div>
+        {list.length === 0 && <p className="text-[16px] text-kd-body">No Atlantis model does both. Clear one filter, or ask us about Usha.</p>}
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((a) => (
+            <li key={a.id} className="grid grid-cols-[96px_1fr] gap-4 rounded-[14px] bg-white p-4 md:grid-cols-[116px_1fr] md:p-5">
+              <img src={`${WC_IMG}/atlantis-${a.img}.webp`} alt={`${a.name} water dispenser`} loading="lazy" className="h-48 w-full object-contain md:h-56" />
+              <div className="flex flex-col">
+                <h3 className="font-display text-lg font-extrabold text-kd-ink">{a.name}</h3>
+                <p className="mt-1 text-[14px] leading-relaxed text-kd-body">{a.text}</p>
+                <p className="mt-2 text-[13px] text-kd-body">{a.tank} L cold tank{a.childLock ? ", child lock on hot" : ""}</p>
+                <ul className="mt-auto pt-3">
+                  {a.forms.map((f) => (
+                    <li key={f.form} className="flex flex-wrap items-baseline justify-between gap-x-3 border-t border-kd-ink/10 py-1.5 text-[13px]">
+                      <span className="text-kd-ink">{f.form}, {f.cool} L/h</span>
+                      <Price id={`atlantis-${a.id}-${f.form.toLowerCase().replace(" ", "-")}`} name={`${a.name} dispenser (${f.form.toLowerCase()})`} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-[14px] text-kd-body">Cooling-cabinet models have an {ATLANTIS_HOT.cabinet} litre fridge below the taps. The photos of Sky, One and Prime show all three forms.</p>
+
+        <div className="mt-14 grid gap-6 border-t-2 border-kd-ink pt-8 lg:grid-cols-[0.8fr_2fr] lg:gap-12">
+          <div>
+            <h3 className="font-display text-2xl font-extrabold text-kd-ink">Usha dispensers</h3>
+            <p className="mt-2 text-[15px] text-kd-body">Three families for bottled water. Ask us for today's price and colours.</p>
+          </div>
+          <ul className="grid gap-6 sm:grid-cols-3">
+            {USHA_DISPENSERS.map((u) => (
+              <li key={u.name}>
+                <h4 className="font-display text-lg font-bold text-kd-ink">{u.name}</h4>
+                <DashList items={u.forms} className="text-[14px]" />
+                {u.note && <p className="mt-2 text-[13px] text-kd-body">{u.note[0].toUpperCase() + u.note.slice(1)}</p>}
+                <Price id={`usha-${u.name.toLowerCase().replace(" ", "-")}`} name={`Usha ${u.name} dispenser`} className="mt-3 inline-block" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+/* ── Filter, stabilizer, offer ───────────────────────────────────────────── */
+
+const AddOns = () => (
+  <section className="py-12 md:py-24">
+    <div className="container mx-auto grid gap-10 px-4 lg:grid-cols-[1fr_1fr] lg:gap-16">
+      <div>
+        <h2 className="kd-display text-[clamp(1.75rem,3.4vw,2.5rem)] text-kd-ink">Buy the filter and stabilizer with it</h2>
+        <p className="mt-4 text-[16px] leading-relaxed text-kd-body">
+          Birla Aircon gives a 2-year on-site warranty when its stainless steel 40/80 is bought as a set: cooler, ISI-marked 100 L filter, ISI-marked stabilizer and installation kit.
+        </p>
+        <a href={whatsappLink("Hi, I'd like a price for the Birla Aircon 40/80 combo with filter and stabilizer.")} target="_blank" rel="noopener noreferrer" className={cn(kdButton.dark, "mt-6")}>
+          Ask for the combo price
+        </a>
+      </div>
+      <div className="grid gap-6 sm:grid-cols-[1fr_1.1fr]">
+        <img src={`${WC_IMG}/birla-stabilizer.webp`} alt="Birla Aircon water cooler stabilizer" loading="lazy" className="h-52 w-full object-contain" />
+        <dl className="grid content-center gap-4 text-[15px]">
+          {BIRLA_FILTERS.map((f) => (
+            <div key={f.id} className="border-b border-kd-ink/10 pb-3">
+              <dt className="font-display font-bold text-kd-ink">{f.model} filter, {f.lph} L/h</dt>
+              <dd className="text-kd-body">Five stages with UF and UV, {f.kg} kg, {f.dims} mm</dd>
+            </div>
+          ))}
+          <div>
+            <dt className="font-display font-bold text-kd-ink">Stabilizers, 0.5 to 5 kVA</dt>
+            <dd className="text-kd-body">Work from 140 to 280 V</dd>
+          </div>
+        </dl>
+      </div>
+      <p className="text-[16px] text-kd-body lg:col-span-2">
+        Planning for several floors?{" "}
+        <Link to="/products/central-cold-water-ro" className="inline-flex items-center gap-1 font-semibold text-kd-blue hover:underline">
+          Compare with one central RO and chiller plant <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </p>
+    </div>
+  </section>
+);
 
 const WaterCooler = () => {
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const products = [
-    { name: "Blue Star Water Cooler 40L", capacity: "40 Litres", type: "Storage Cooler", price: "₹18,000", features: ["Stainless Steel Body", "Energy Efficient", "Auto Cut-off"] },
-    { name: "Voltas Water Dispenser Hot/Cold", capacity: "20 Litres", type: "Dispenser", price: "₹22,000", features: ["Hot & Cold Water", "Child Safety Lock", "LED Indicators"] },
-    { name: "Usha Water Cooler 80L", capacity: "80 Litres", type: "Storage Cooler", price: "₹25,000", features: ["High Capacity", "Rust Proof", "Easy Maintenance"] },
-    { name: "Kent RO Water Cooler", capacity: "25 Litres", type: "RO Cooler", price: "₹35,000", features: ["Built-in RO", "UV Purification", "TDS Controller"] },
-    { name: "Godrej Water Dispenser", capacity: "15 Litres", type: "Dispenser", price: "₹16,000", features: ["Compact Design", "Energy Star", "Easy Installation"] },
-    { name: "Bluestar Stainless Steel Cooler", capacity: "60 Litres", type: "Storage Cooler", price: "₹28,000", features: ["304 Grade Steel", "Heavy Duty", "Commercial Grade"] }
-  ];
-
-  const benefits = [
-    { icon: <Droplets className="h-6 w-6" />, title: "Pure Water", description: "Clean, cool drinking water available 24/7" },
-    { icon: <Thermometer className="h-6 w-6" />, title: "Temperature Control", description: "Consistent cooling with optimal temperature maintenance" },
-    { icon: <Filter className="h-6 w-6" />, title: "Advanced Filtration", description: "Multi-stage filtration for safe drinking water" },
-    { icon: <Shield className="h-6 w-6" />, title: "Hygienic Design", description: "Stainless steel construction prevents contamination" }
-  ];
-
-  const coolerTypes = [
-    {
-      title: "Storage Water Coolers",
-      description: "High-capacity cooling with large storage tanks",
-      features: ["20L to 100L capacity", "Stainless steel body", "Energy efficient compressor"],
-      applications: ["Offices", "Schools", "Factories"],
-      priceRange: "₹15,000 - ₹35,000"
-    },
-    {
-      title: "Water Dispensers",
-      description: "Compact units for instant hot and cold water",
-      features: ["Hot/Cold/Normal water", "Bottle loading", "Child safety features"],
-      applications: ["Homes", "Small Offices", "Clinics"],
-      priceRange: "₹12,000 - ₹25,000"
-    },
-    {
-      title: "RO Water Coolers",
-      description: "Integrated purification with cooling technology",
-      features: ["Built-in RO+UV", "TDS control", "Multi-stage purification"],
-      applications: ["Premium Offices", "Hospitals", "Hotels"],
-      priceRange: "₹25,000 - ₹50,000"
-    }
-  ];
-
-  const applications = [
-    { name: "Corporate Offices", icon: <Building className="h-6 w-6" /> },
-    { name: "Schools & Colleges", icon: <School className="h-6 w-6" /> },
-    { name: "Hospitals & Clinics", icon: <Hospital className="h-6 w-6" /> },
-    { name: "Hotels & Restaurants", icon: <Hotel className="h-6 w-6" /> },
-    { name: "Manufacturing Units", icon: <Factory className="h-6 w-6" /> },
-    { name: "Residential Societies", icon: <Home className="h-6 w-6" /> },
-    { name: "Gym & Fitness Centers", icon: <Building className="h-6 w-6" /> },
-    { name: "Shopping Complexes", icon: <Building className="h-6 w-6" /> }
-  ];
-
-  const faqs = [
-    { q: "What's the difference between a water cooler and an RO water cooler/dispenser?", a: "A basic water cooler simply chills water without purification. An RO water cooler combines RO purification with cooling in one unit, giving you both safe drinking water and chilled dispensing — ideal where the source water needs treatment before drinking." },
-    { q: "What capacity water cooler do I need for my office or school?", a: "As a guide, allow 1–2 litres of storage per person for peak usage — a 20-person office typically needs a 40-80 litre cooler, while schools and factories with larger headcounts need 150-300+ litre units. We help size the right capacity for your headcount." },
-    { q: "Storage vs instant water coolers — which is better?", a: "Storage coolers chill and hold a tank of water, suited to steady, high-volume use like offices and schools. Instant/on-demand coolers chill water as it's dispensed with minimal storage, useful for lower-traffic spots with limited space. We recommend based on your footfall and space." },
-    { q: "What brands and models do you supply?", a: "We supply a range of water coolers, dispensers and RO water coolers from established brands suited to home, office, school and industrial use — with options for stainless steel or FRP body construction depending on your budget and durability needs." },
-    { q: "Do you provide installation and AMC for water coolers?", a: "Yes, we handle delivery, installation and plumbing connection, plus AMC packages covering filter changes, compressor servicing and general upkeep for water coolers across Bareilly and nearby districts." },
-    { q: "Can water coolers be combined with RO purification?", a: "Yes — RO water coolers integrate a purification unit directly with the cooling system, so you get filtered, safe, chilled water from a single unit without needing a separate RO purifier and cooler." },
-  ];
-
+  const jsonLd = useMemo(buildWaterCoolersJsonLd, []);
   return (
-    <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>Water Cooler Price in Bareilly | Water Dispenser | RO Water Cooler | Best Brands</title>
-        <meta name="description" content="Buy Water Coolers in Bareilly, UP. Best prices on Blue Star, Voltas, Usha water coolers & dispensers. Storage coolers, RO coolers for offices, schools, hospitals. Professional installation." />
-        <meta name="keywords" content="water cooler price Bareilly, water dispenser UP, RO water cooler Bareilly, Blue Star cooler, office water cooler, school water cooler Bareilly" />
-        <meta property="og:title" content="Best Water Cooler Dealers in Bareilly | Premium Cooling Solutions" />
-        <meta property="og:description" content="Premium water cooling and dispensing solutions for offices, schools, and commercial spaces in Bareilly. Pure, cool water 24/7." />
-        <meta property="og:type" content="product" />
-        <meta property="og:image" content="/src/assets/water-cooler.jpg" />
-        <meta property="og:url" content="https://www.khandelwaldistributors.com/products/water-cooler" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Best Water Cooler Dealers in Bareilly | Premium Cooling Solutions" />
-        <meta name="twitter:description" content="Premium water cooling and dispensing solutions for offices, schools, and commercial spaces in Bareilly. Pure, cool water 24/7." />
-        <link rel="canonical" href="https://www.khandelwaldistributors.com/products/water-cooler" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            "name": "Water Coolers & Dispensers",
-            "category": "Water Cooling Solutions",
-            "description": "Water cooling and dispensing solutions for commercial and residential use in Bareilly, UP",
-            "brand": ["Blue Star", "Voltas", "Usha", "Kent"],
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "4.6",
-              "reviewCount": "1143"
-            },
-            "offers": {
-              "@type": "AggregateOffer",
-              "lowPrice": "12000",
-              "highPrice": "50000",
-              "priceCurrency": "INR",
-              "availability": "https://schema.org/InStock"
-            },
-            "provider": {
-              "@type": "LocalBusiness",
-              "name": "Khandelwal Distributors",
-              "address": "G-35, MCI Plaza, Civil Lines, Bareilly, Uttar Pradesh, India",
-              "telephone": "+917017497935"
-            }
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "itemListElement": products.map((product, index) => ({
-              "@type": "ListItem",
-              "position": index + 1,
-              "item": {
-                "@type": "Product",
-                "name": product.name,
-                "description": product.features.join(", "),
-                "offers": {
-                  "@type": "Offer",
-                  "price": product.price.replace(/[^\d]/g, ''),
-                  "priceCurrency": "INR",
-                  "availability": "https://schema.org/InStock"
-                }
-              }
-            }))
-          })}
-        </script>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": faqs.map(f => ({
-              "@type": "Question",
-              "name": f.q,
-              "acceptedAnswer": { "@type": "Answer", "text": f.a }
-            }))
-          })}
-        </script>
-      </Helmet>
-
-      <Header />
-
-      <main>
-        {/* Hero Section */}
-        <section className="relative bg-gradient-to-r from-primary/90 to-secondary/90 py-16" style={{ backgroundImage: `url(${waterCooler})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
-          <div className="absolute inset-0 bg-black/40"></div>
-          <div className="container mx-auto px-4 lg:pl-12 xl:pl-16 relative z-10">
-            <div className="flex items-center gap-4 mb-6">
-              <Link to="/products" className="text-white hover:text-accent-warm transition-colors">
-                <ArrowLeft className="h-6 w-6" />
-              </Link>
-              <h1 className="text-4xl md:text-5xl font-bold text-white">
-                Water Coolers & Dispensers in Bareilly
-              </h1>
-            </div>
-            <p className="text-xl text-white/90 max-w-3xl mb-8">
-              Premium water cooling solutions for homes and offices in Bareilly, Uttar Pradesh.
-              Storage coolers, dispensers, and RO systems with hot, cold, and normal water options.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button variant="cta" size="lg" onClick={() => window.open('tel:+919335888888', '_self')}>
-                <Phone className="h-5 w-5" />
-                Get Best Price Quote
-              </Button>
-              <Button variant="outline" size="lg" className="bg-green-600 text-white border-green-600 hover:bg-green-700" onClick={() => window.open('https://wa.me/919084417884?text=Hello, I need information about Water Coolers in Bareilly', '_blank')}>
-                <WhatsAppIcon className="h-5 w-5" />
-                WhatsApp
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* Benefits Section */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center text-primary mb-12">
-              Benefits of Water Coolers & Dispensers
-            </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {benefits.map((benefit, index) => (
-                <Card key={index} className="text-center hover:shadow-lg transition-shadow">
-                  <CardHeader>
-                    <div className="mx-auto bg-primary/10 text-primary p-3 rounded-full w-fit">
-                      {benefit.icon}
-                    </div>
-                    <CardTitle className="text-lg">{benefit.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground">{benefit.description}</p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Types Section */}
-        <section className="py-16 bg-muted/30">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-primary mb-4">
-                Types of Water Cooling Solutions
-              </h2>
-              <p className="text-xl text-muted-foreground">
-                Choose the right water cooling technology for your needs
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
-              {coolerTypes.map((type, index) => (
-                <Card key={index} className="hover:shadow-lg transition-shadow">
-                  <CardHeader>
-                    <CardTitle className="text-xl text-primary">{type.title}</CardTitle>
-                    <Badge variant="outline" className="w-fit">{type.priceRange}</Badge>
-                    <CardDescription className="text-base">{type.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <h4 className="font-semibold mb-3">Key Features:</h4>
-                    <div className="space-y-2 mb-4">
-                      {type.features.map((feature, fIndex) => (
-                        <div key={fIndex} className="flex items-center text-sm">
-                          <div className="w-2 h-2 bg-primary rounded-full mr-2"></div>
-                          {feature}
-                        </div>
-                      ))}
-                    </div>
-                    <h4 className="font-semibold mb-2">Best For:</h4>
-                    <div className="text-sm text-muted-foreground">
-                      {type.applications.join(", ")}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            {/* Applications */}
-            <div className="text-center mb-8">
-              <h3 className="text-2xl font-bold text-primary mb-6">Water Cooler Applications</h3>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {applications.map((app, index) => (
-                <div key={index} className="bg-card border rounded-lg p-4 text-center hover:shadow-md transition-shadow">
-                  <div className="text-primary mx-auto mb-2 flex justify-center">
-                    {app.icon}
-                  </div>
-                  <span className="font-medium">{app.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Product Showcase */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-primary mb-4">
-                Premium Water Cooler Models in Bareilly
-              </h2>
-              <p className="text-xl text-muted-foreground">
-                High-performance water cooling systems with advanced filtration and temperature control
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {products.map((product, index) => (
-                <Card key={index} className="hover:shadow-xl transition-shadow">
-                  <div className="relative">
-                    <img
-                      src={waterCooler}
-                      alt={`${product.name} - Water Cooler`}
-                      className="w-full h-48 object-cover rounded-t-lg"
-                    />
-                    <Badge className="absolute top-4 right-4 bg-accent-warm">
-                      {product.capacity}
-                    </Badge>
-                    <div className="absolute top-4 left-4 bg-blue-600 text-white px-2 py-1 rounded text-xs">
-                      {product.type}
-                    </div>
-                  </div>
-
-                  <CardHeader>
-                    <CardTitle className="text-lg text-primary">{product.name}</CardTitle>
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm text-muted-foreground">{product.type}</span>
-                      <span className="text-lg font-bold text-accent-warm">{product.price}</span>
-                    </div>
-                  </CardHeader>
-
-                  <CardContent>
-                    <div className="space-y-2 mb-4">
-                      {product.features.map((feature, fIndex) => (
-                        <div key={fIndex} className="flex items-center text-sm">
-                          <div className="w-2 h-2 bg-primary rounded-full mr-2"></div>
-                          {feature}
-                        </div>
-                      ))}
-                    </div>
-                    <Button className="w-full" onClick={() => window.open('tel:+919335888888', '_self')}>
-                      <Phone className="h-4 w-4" />
-                      Get Quote
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Local Service Section */}
-        <section className="py-16 bg-muted/30">
-          <div className="container mx-auto px-4">
-            <div className="bg-primary rounded-2xl p-8 text-white text-center">
-              <h2 className="text-3xl font-bold mb-4">
-                Water Cooler Installation & Service in Bareilly
-              </h2>
-              <p className="text-xl mb-8 max-w-3xl mx-auto opacity-90">
-                Complete water cooling solutions across Bareilly district. Professional installation,
-                maintenance, and repair services for all types of water coolers and dispensers.
-              </p>
-              <div className="flex flex-wrap justify-center gap-4">
-                <Button variant="secondary" size="lg" onClick={() => window.open('tel:+919335888888', '_self')}>
-                  <Phone className="h-5 w-5" />
-                  Call: +91-9335-888888
-                </Button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="py-16 bg-muted/30">
-          <div className="container mx-auto px-4 max-w-3xl">
-            <h2 className="text-3xl font-bold text-center text-primary mb-10">
-              Frequently Asked Questions — Water Coolers
-            </h2>
-            <div className="space-y-3">
-              {faqs.map((faq, i) => (
-                <div key={i} className="bg-card border rounded-xl overflow-hidden">
-                  <button
-                    className="w-full text-left px-6 py-4 flex justify-between items-center gap-4 hover:bg-muted/40 transition-colors"
-                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  >
-                    <span className="font-semibold text-foreground">{faq.q}</span>
-                    {openFaq === i ? (
-                      <ChevronUp className="h-5 w-5 text-primary flex-shrink-0" />
-                    ) : (
-                      <ChevronDown className="h-5 w-5 text-muted-foreground flex-shrink-0" />
-                    )}
-                  </button>
-                  {openFaq === i && (
-                    <div className="px-6 pb-5 text-muted-foreground leading-relaxed border-t">
-                      <p className="pt-4">{faq.a}</p>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Video Section */}
-        <YouTubeVideos
-          category="water-cooler"
-          title="Water Cooler Videos"
-          description="Watch installation and maintenance guides for water coolers and dispensers."
-        />
-      </main>
-
-      <Footer />
-    </div>
+    <>
+      <PageHead meta={WC_META} jsonLd={jsonLd} />
+      <div className="min-h-screen bg-background">
+        <Header />
+        <main>
+          <Hero />
+          <Compare />
+          <Storage />
+          <UshaElanpro />
+          <Dispensers />
+          <AddOns />
+          <FaqSection title="Water cooler questions" faqs={WC_FAQS} />
+          <EnquirePanel title="Tell us how many people drink" text="We suggest the size, check your water and power, and quote with installation. Bulk orders for schools and offices are welcome." message="Hi, I need a water cooler / dispenser. Number of people: " />
+        </main>
+        <Footer />
+      </div>
+    </>
   );
 };
 

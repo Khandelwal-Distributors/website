@@ -46,8 +46,8 @@ const PortableAC = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Portable AC Price in Bareilly | Mobile Air Conditioners | Rental Home Solutions</title>
-        <meta name="description" content="Buy Portable ACs in Bareilly, UP. Best prices on Cruise, Lloyd, Godrej portable air conditioners. Perfect for rented homes, temporary offices. No installation required." />
+        <title>Portable AC Price in Bareilly | No Fixed Installation</title>
+        <meta name="description" content="Portable ACs in Bareilly for rented homes and temporary offices. No outdoor unit to mount. See models and prices, or call us for help with sizing." />
         <meta name="keywords" content="portable AC price Bareilly, mobile AC Bareilly, rental home AC, temporary cooling solution, Cruise portable AC, no installation AC Bareilly UP" />
         <meta property="og:title" content="Best Portable AC Dealers in Bareilly | Mobile Air Conditioning Solutions" />
         <meta property="og:description" content="Premium portable ACs for rent homes and temporary spaces in Bareilly. Easy setup, no installation, move anywhere cooling solutions." />

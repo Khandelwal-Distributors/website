@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 import BlogCard from '@/components/BlogCard';
 import { useBlogs } from '@/hooks/useBlogs';
 import { Book, TrendingUp } from 'lucide-react';
-import { abs } from '@/lib/product-jsonld';
+import { abs, SITE_URL } from '@/lib/product-jsonld';
 import { blogAuthorNode } from '@/seo/blogs';
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 
@@ -37,20 +37,20 @@ export default function Blogs() {
           name="keywords" 
           content="HVAC blog, VRV systems India, heat pump water heater, cold room installation, modular operation theatre, energy efficiency, commercial HVAC, Bareilly" 
         />
-        <link rel="canonical" href={`${window.location.origin}/blogs`} />
+        <link rel="canonical" href={`${SITE_URL}/blogs`} />
 
         {/* Open Graph */}
         <meta property="og:title" content="HVAC Blog & Insights | Khandelwal Distributors" />
         <meta property="og:description" content="Expert insights on VRV systems, heat pumps, cold rooms, and modular OTs for Indian market." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${window.location.origin}/blogs`} />
-        <meta property="og:image" content={`${window.location.origin}/lovable-uploads/253ff299-0035-4525-90a9-5b15b36d4e69.png`} />
+        <meta property="og:url" content={`${SITE_URL}/blogs`} />
+        <meta property="og:image" content={`${SITE_URL}/lovable-uploads/253ff299-0035-4525-90a9-5b15b36d4e69.png`} />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="HVAC Blog & Insights | Khandelwal Distributors" />
         <meta name="twitter:description" content="Expert insights on HVAC solutions for Indian market." />
-        <meta name="twitter:image" content={`${window.location.origin}/lovable-uploads/253ff299-0035-4525-90a9-5b15b36d4e69.png`} />
+        <meta name="twitter:image" content={`${SITE_URL}/lovable-uploads/253ff299-0035-4525-90a9-5b15b36d4e69.png`} />
 
         {/* Structured Data for Blog List */}
         <script type="application/ld+json">
@@ -59,13 +59,13 @@ export default function Blogs() {
             "@type": "Blog",
             "name": "Khandelwal Distributors HVAC Blog",
             "description": "Expert insights on HVAC solutions, energy efficiency, and commercial refrigeration",
-            "url": `${window.location.origin}/blogs`,
+            "url": `${SITE_URL}/blogs`,
             "publisher": {
               "@type": "Organization",
               "name": "Khandelwal Distributors",
               "logo": {
                 "@type": "ImageObject",
-                "url": `${window.location.origin}/lovable-uploads/253ff299-0035-4525-90a9-5b15b36d4e69.png`
+                "url": `${SITE_URL}/lovable-uploads/253ff299-0035-4525-90a9-5b15b36d4e69.png`
               }
             },
             "blogPost": blogs.map(blog => ({
@@ -75,7 +75,7 @@ export default function Blogs() {
               "image": abs(blog.image),
               "datePublished": blog.date,
               "author": blogAuthorNode(blog),
-              "url": `${window.location.origin}/blogs/${blog.slug}`
+              "url": `${SITE_URL}/blogs/${blog.slug}`
             }))
           })}
         </script>
@@ -90,13 +90,13 @@ export default function Blogs() {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "Home",
-                "item": window.location.origin
+                "item": SITE_URL
               },
               {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "Blogs",
-                "item": `${window.location.origin}/blogs`
+                "item": `${SITE_URL}/blogs`
               }
             ]
           })}

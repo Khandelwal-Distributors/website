@@ -41,8 +41,8 @@ const WindowAC = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Window AC Price in Bareilly | Best Window Air Conditioners | Expert Installation</title>
-        <meta name="description" content="Buy Window ACs in Bareilly, UP. Best prices on Carrier, Godrej, Amstrad window air conditioners. Free installation & service. Affordable cooling solutions for homes." />
+        <title>Window AC Price in Bareilly | Khandelwal Distributors</title>
+        <meta name="description" content="Window ACs in Bareilly for homes, shops and small offices. Compare sizes and prices, and get help choosing the right tonnage. Supply and installation." />
         <meta name="keywords" content="window AC price Bareilly, window air conditioner Bareilly, cheap AC Bareilly, Carrier window AC, Godrej window AC, AC dealers Bareilly UP" />
         <meta property="og:title" content="Best Window AC Dealers in Bareilly | Affordable Air Conditioners" />
         <meta property="og:description" content="Shop quality window ACs in Bareilly. Best prices, expert installation, reliable service. Perfect for small rooms and budget-conscious buyers." />

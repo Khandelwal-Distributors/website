@@ -2,14 +2,16 @@
 // Kept free of React so scripts/generate-meta-html.mjs can bundle it at build time.
 import { projectsUsing } from "@/data/projects";
 import { OA_COMMON, OA_UNITS, VAM_MODELS, VENTILATION_FAQS, VENT_IMG, VKM_MODELS } from "@/data/ventilation";
+import { ERV_FAMILIES, ERV_GROUPS, FRESH_AIR } from "@/data/astberg-erv";
+import { rangeNode } from "@/lib/range";
 import { abs, breadcrumbNode, faqNode, graph, projectsNode, prop, serviceNode, webPageNode } from "@/lib/product-jsonld";
 
 export const VENTILATION_PATH = "/products/ventilation-hrv";
 
 export const VENTILATION_META = {
   path: VENTILATION_PATH,
-  title: "HRV & Fresh Air Systems in Bareilly | Daikin VAM & VKM",
-  description: "Daikin heat reclaim ventilators (VAM 250–2,000 m³/h), VKM with DX coil and outdoor-air units, sized to ASHRAE 62.1. Installed across Bareilly & West UP.",
+  title: "HRV, ERV & Fresh Air Systems in Bareilly | Daikin",
+  description: "Daikin VAM and VKM heat recovery ventilators and Astberg ERVs from one room to 10,000 m³/h, sized to ASHRAE 62.1 and installed in Bareilly and West UP.",
   image: `${VENT_IMG}/vam.webp`,
   ogImage: "/og/ventilation-hrv.jpg",
 };
@@ -156,11 +158,12 @@ export const buildVentilationJsonLd = () => {
       name: "Fresh air, heat recovery and TFA system design and installation",
       serviceType: "Ventilation system installation",
       description:
-        "Fresh-air calculation to ASHRAE 62.1, selection of Daikin VAM, VKM or outdoor-air processing units, ducting, CO₂ control, installation, commissioning and AMC.",
+        "Fresh-air calculation to ASHRAE 62.1, selection of Daikin VAM, VKM, outdoor-air processing units or Astberg ERVs, ducting, CO₂ control, installation, commissioning and AMC.",
     }),
     vam,
     vkm,
     oa,
+    ...ERV_GROUPS.map((g) => rangeNode(g, VENTILATION_PATH)),
     faqNode(VENTILATION_PATH, VENTILATION_FAQS),
     ...(VENTILATION_PROJECTS.length ? [projectsNode(VENTILATION_PATH, "Fresh air and heat recovery projects by Khandelwal Distributors", VENTILATION_PROJECTS)] : []),
   ]);
@@ -184,7 +187,7 @@ export const renderVentilationHtml = () => {
   ).join("");
   const faqs = VENTILATION_FAQS.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("");
   return `<main data-prerender>
-<h1>Daikin HRV and TFA fresh air systems</h1>
+<h1>HRV, ERV and TFA fresh air systems</h1>
 <p>${esc(VENTILATION_META.description)}</p>
 <h2>VAM heat reclaim ventilators</h2>
 <table><thead><tr><th>Model</th><th>m³/h</th><th>Temp. efficiency % (cool / heat)</th><th>Enthalpy efficiency % (cool / heat)</th><th>W</th><th>dBA</th><th>H × W × D mm</th><th>kg</th></tr></thead><tbody>${vams}</tbody></table>
@@ -192,6 +195,13 @@ export const renderVentilationHtml = () => {
 <table><thead><tr><th>Model</th><th>m³/h</th><th>DX coil kW (cool / heat)</th><th>Humidifier kg/h</th><th>Temp. efficiency %</th><th>kg</th></tr></thead><tbody>${vkms}</tbody></table>
 <h2>Outdoor-air processing units (TFA on VRV)</h2>
 <table><thead><tr><th>Model</th><th>m³/h</th><th>Cooling kW</th><th>Heating kW</th><th>dBA</th><th>Outdoor unit</th></tr></thead><tbody>${oas}</tbody></table>
+<h2>Astberg energy recovery ventilators</h2>${ERV_FAMILIES.map(
+    (f) => `<h3>${esc(f.name)}</h3><p>${esc(f.text)}</p><table><thead><tr><th>Model</th><th>m³/h</th><th>Heat recovery</th><th>Pa</th><th>W</th><th>dB</th></tr></thead><tbody>${f.units
+      .map((u) => `<tr><td>${esc(u.model)}</td><td>${u.flow}</td><td>${esc(u.recovery)}</td><td>${u.pa}</td><td>${u.watts}</td><td>${u.db}</td></tr>`)
+      .join("")}</tbody></table>`,
+  ).join("")}
+<h2>Fresh air for one room</h2><ul>${FRESH_AIR.map((u) => `<li>${esc(u.name)}, ${esc(u.flow)}: ${esc(u.text)}</li>`).join("")}</ul>
+<p><a href="/products/exhaust-fans">Exhaust and inline fans</a> · <a href="/products/air-curtains">Air curtains</a></p>
 <h2>Frequently asked questions</h2>${faqs}
 </main>`;
 };

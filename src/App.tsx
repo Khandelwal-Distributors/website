@@ -37,6 +37,8 @@ const FloorStandingAC = lazy(() => import("./pages/products/FloorStandingAC"));
 const WindowAC = lazy(() => import("./pages/products/WindowAC"));
 const PortableAC = lazy(() => import("./pages/products/PortableAC"));
 const WaterCooler = lazy(() => import("./pages/products/WaterCooler"));
+const AirCurtains = lazy(() => import("./pages/products/AirCurtains"));
+const ExhaustFans = lazy(() => import("./pages/products/ExhaustFans"));
 const AlkalineRO = lazy(() => import("./pages/products/AlkalineRO"));
 const SolarWaterHeater = lazy(() => import("./pages/products/SolarWaterHeater"));
 const VentilationHRV = lazy(() => import("./pages/products/VentilationHRV"));
@@ -57,6 +59,8 @@ const CentralWater = lazy(() => import("./pages/products/CentralWater"));
 const Voltas = lazy(() => import("./pages/brands/Voltas"));
 const Carrier = lazy(() => import("./pages/brands/Carrier"));
 const Daikin = lazy(() => import("./pages/brands/Daikin"));
+const Areas = lazy(() => import("./pages/Areas"));
+const AreaDetail = lazy(() => import("./pages/AreaDetail"));
 const Midea = lazy(() => import("./pages/brands/Midea"));
 const Amstrad = lazy(() => import("./pages/brands/Amstrad"));
 const Godrej = lazy(() => import("./pages/brands/Godrej"));
@@ -104,6 +108,8 @@ const App = () => {
                     <Route path="/products/window-ac" element={<WindowAC />} />
                     <Route path="/products/portable-ac" element={<PortableAC />} />
                     <Route path="/products/water-cooler" element={<WaterCooler />} />
+                    <Route path="/products/air-curtains" element={<AirCurtains />} />
+                    <Route path="/products/exhaust-fans" element={<ExhaustFans />} />
                     <Route path="/products/alkaline-ro" element={<AlkalineRO />} />
                     <Route path="/products/solar-water-heater" element={<SolarWaterHeater />} />
                     <Route path="/products/ventilation-hrv" element={<VentilationHRV />} />
@@ -129,6 +135,10 @@ const App = () => {
                     <Route path="/brands/godrej" element={<Godrej />} />
                     <Route path="/brands/cruise" element={<Cruise />} />
                     <Route path="/brands/mitsubishi-heavy" element={<MitsubishiHeavy />} />
+
+                    {/* Cities we serve */}
+                    <Route path="/areas" element={<Areas />} />
+                    <Route path="/areas/:slug" element={<AreaDetail />} />
 
                     {/* Blog routes */}
                     <Route path="/blogs" element={<Blogs />} />
