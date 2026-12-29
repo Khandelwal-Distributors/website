@@ -6,7 +6,7 @@ import { Phone, Plus } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { BlueprintPanel, kdButton } from "@/components/kd";
 import { AREAS, areaPath } from "@/data/areas";
-import { RATES } from "@/data/rates";
+import { BULK_ONLY, RATES } from "@/data/rates";
 import { abs, jsonLdString } from "@/lib/product-jsonld";
 import { SITE, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -51,7 +51,7 @@ export const Price = ({ id, name, className }: { id: string; name: string; class
   <a href={whatsappLink(`Hi, I'd like ${RATES[id] ? "to order" : "a price for"} the ${name}.`)} target="_blank" rel="noopener noreferrer" className={cn("whitespace-nowrap text-[13px] font-semibold text-kd-blue hover:underline", className)}>
     {RATES[id] ? (
       <>
-        ₹{RATES[id].toLocaleString("en-IN")} <span className="font-normal text-kd-body">incl. GST</span>
+        ₹{RATES[id].toLocaleString("en-IN")} <span className="font-normal text-kd-body">incl. GST{BULK_ONLY.has(id) && ", bulk orders"}</span>
       </>
     ) : (
       <>

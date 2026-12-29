@@ -1,6 +1,6 @@
 // Structured data for product ranges described in src/data: one ProductGroup per family, with every
-// size as a variant. An Offer appears only when src/data/rates.ts has a price for that model.
-import { RATES } from "@/data/rates";
+// size as a variant. An Offer appears only when src/data/rates.ts has a price for that model and it sells singly.
+import { BULK_ONLY, RATES } from "@/data/rates";
 import { abs, offerNode, prop } from "@/lib/product-jsonld";
 
 export interface RangeItem {
@@ -48,7 +48,7 @@ const itemNode = (p: RangeItem, g: RangeGroup, path: string) => {
     ...(p.dims ? { width: mm(p.dims[0]), depth: mm(p.dims[1]), height: mm(p.dims[2]) } : {}),
     ...(p.kg ? { weight: { "@type": "QuantitativeValue", value: p.kg, unitCode: "KGM" } } : {}),
     additionalProperty: p.specs.map(([k, v]) => prop(k, v)),
-    ...(RATES[p.id] ? { offers: offerNode(RATES[p.id], url) } : {}),
+    ...(RATES[p.id] && !BULK_ONLY.has(p.id) ? { offers: offerNode(RATES[p.id], url, true, false) } : {}),
   };
 };
 

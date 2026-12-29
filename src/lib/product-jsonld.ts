@@ -106,16 +106,17 @@ export const merchantPolicies = (): Node => ({
 });
 
 /** An in-stock offer. Prices are GST-inclusive unless `vatIncluded` is false (e.g. a list MRP quoted "+ GST"). */
-export const offerNode = (price: number, url: string, vatIncluded = true): Node => ({
+/** `stocked: false` leaves out stock, delivery and return terms, for goods we order in and quote delivery on. */
+export const offerNode = (price: number, url: string, vatIncluded = true, stocked = true): Node => ({
   "@type": "Offer",
   price,
   priceCurrency: "INR",
   priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "INR", valueAddedTaxIncluded: vatIncluded },
-  availability: "https://schema.org/InStock",
+  ...(stocked ? { availability: "https://schema.org/InStock" } : {}),
   itemCondition: "https://schema.org/NewCondition",
   url,
   seller: { "@id": BUSINESS_ID },
-  ...merchantPolicies(),
+  ...(stocked ? merchantPolicies() : {}),
 });
 
 export const graph = (nodes: Node[]) => ({ "@context": "https://schema.org", "@graph": nodes });

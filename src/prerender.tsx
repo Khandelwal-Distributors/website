@@ -23,6 +23,8 @@ import TermsAndConditions from "@/pages/TermsAndConditions";
 import WindowAC from "@/pages/products/WindowAC";
 import PortableAC from "@/pages/products/PortableAC";
 import WaterCooler from "@/pages/products/WaterCooler";
+import IndustrialCooling from "@/pages/products/IndustrialCooling";
+import KitchenRefrigeration from "@/pages/products/KitchenRefrigeration";
 import AirCurtains from "@/pages/products/AirCurtains";
 import ExhaustFans from "@/pages/products/ExhaustFans";
 import AlkalineRO from "@/pages/products/AlkalineRO";
@@ -41,6 +43,8 @@ const PAGES: [path: string, page: ComponentType, image: string][] = [
   ["/products/window-ac", WindowAC, "/og/window-ac.jpg"],
   ["/products/portable-ac", PortableAC, "/og/portable-ac.jpg"],
   ["/products/water-cooler", WaterCooler, "/og/water-cooler.jpg"],
+  ["/products/industrial-cooling", IndustrialCooling, "/og/industrial-cooling.jpg"],
+  ["/products/commercial-kitchen-refrigeration", KitchenRefrigeration, "/og/commercial-kitchen-refrigeration.jpg"],
   ["/products/air-curtains", AirCurtains, "/og/air-curtains.jpg"],
   ["/products/exhaust-fans", ExhaustFans, "/og/exhaust-fans.jpg"],
   ["/products/alkaline-ro", AlkalineRO, "/og/alkaline-ro.jpg"],

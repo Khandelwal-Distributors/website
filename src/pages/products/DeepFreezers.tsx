@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SectionHeading, kdButton } from "@/components/kd";
 import { Crumbs, EnquirePanel, FaqSection, PageHead, Pill, Price, Slider, SpecTable } from "@/components/range";
-import { COMBI, COUNTER, CURVED, FLAT, FZ_FAQS, FZ_IMG, GLYCOL, GOODS, HARD, KINDS, MILK, SCOOP, UNIT_COUNT, UPRIGHT, VISI, VISI_BIRLA, WHEELS, mm, type Good, type Unit } from "@/data/freezers";
+import { COMBI, COUNTER, CURVED, FLAT, FZ_FAQS, FZ_IMG, GLYCOL, GOODS, HARD, KINDS, MILK, MORE_COMBI, MORE_CURVED, MORE_HARD, MORE_VISI, SCOOP, UNIT_COUNT, UPRIGHT, VISI, VISI_BIRLA, WHEELS, mm, type Good, type More, type Unit } from "@/data/freezers";
 import { FZ_META, buildFreezersJsonLd } from "@/seo/freezers";
 import { cn } from "@/lib/utils";
 
@@ -92,6 +92,22 @@ const Hero = () => (
 
 const row = (u: Unit, kind: string, cells: React.ReactNode[]) => ({ id: u.id, name: `${u.brand} ${u.model} ${kind}`, head: u.model, cells });
 
+/** Models with a price but no published measurements. */
+const MoreSizes = ({ title, list }: { title: string; list: More[] }) => (
+  <div className="mt-6">
+    <h4 className="font-display text-lg font-bold text-kd-ink">{title}</h4>
+    <ul className="mt-2 grid gap-x-10 sm:grid-cols-2">
+      {list.map((u) => (
+        <li key={u.id} className="flex items-baseline justify-between gap-4 border-b border-kd-ink/10 py-2 text-[14px]">
+          <span><strong className="font-display text-kd-ink">{u.model}</strong> <span className="text-kd-body">{u.type.replace(" glass door", " door").split(" ").slice(0, 2).join(" ").toLowerCase()}</span></span>
+          <Price id={u.id} name={`Elanpro ${u.model}`} />
+        </li>
+      ))}
+    </ul>
+    <p className="mt-2 text-[13px] text-kd-body">Elanpro's catalogue doesn't give measurements for these yet. Ask us for the size before you order.</p>
+  </div>
+);
+
 /** The real cabinets side by side at the same scale. */
 const Lineup = () => {
   const shown = VISI.filter((u) => u.img && u.model !== "ECG 405");
@@ -116,6 +132,7 @@ const Visi = () => (
         <div className="min-w-0">
           <h3 className="mb-3 font-display text-2xl font-extrabold text-kd-ink">Elanpro ECG</h3>
           <SpecTable caption="Elanpro ECG visi coolers" columns={["Model", "Litres", "Doors", "Shelves", "Power", "W × D × H, mm"]} rows={VISI.map((u) => row(u, "visi cooler", [fmt(u.litres), u.doors, u.shelves, `${u.watts} W`, mm(u.dims)]))} />
+          <MoreSizes title="More ECG models" list={MORE_VISI} />
         </div>
         <div id="visi-birla" className="min-w-0 scroll-mt-24">
           <h3 className="mb-3 font-display text-2xl font-extrabold text-kd-ink">Birla Aircon</h3>
@@ -183,8 +200,8 @@ const Chest = () => {
 
         {[
           { h: "Flat glass top", t: "Sliding glass lids and castors, −16 to −24 °C. All five are 5 star.", f: "elanpro-ekg-505-ag", list: FLAT, k: "glass top freezer" },
-          { h: "Curved glass top", t: "The sloped glass faces the customer, so packs are seen from the aisle. −16 to −24 °C.", f: "elanpro-ekg-626-dlg", list: CURVED, k: "curved glass freezer" },
-          { h: "Hard top, freezer or cooler", t: "Switches between 2 to 8 °C and −18 to −25 °C. Rated for a 43 °C room.", f: "elanpro-ef-555-g", list: HARD, k: "hard top freezer", id: "hard-top" },
+          { h: "Curved glass top", t: "The sloped glass faces the customer, so packs are seen from the aisle. −16 to −24 °C.", f: "elanpro-ekg-626-dlg", list: CURVED, k: "curved glass freezer", more: MORE_CURVED },
+          { h: "Hard top, freezer or cooler", t: "Switches between 2 to 8 °C and −18 to −25 °C. Rated for a 43 °C room.", f: "elanpro-ef-555-g", list: HARD, k: "hard top freezer", id: "hard-top", more: MORE_HARD },
         ].map((g) => (
           <div key={g.h} id={g.id} className="mt-12 grid scroll-mt-24 gap-6 border-t border-kd-ink/15 pt-8 lg:grid-cols-[0.7fr_1.6fr] lg:gap-12">
             <div>
@@ -192,13 +209,19 @@ const Chest = () => {
               <p className="mt-2 text-[15px] leading-relaxed text-kd-body">{g.t}</p>
               <img src={img(g.f)} alt={`Elanpro ${g.h.toLowerCase()} deep freezer`} loading="lazy" className="mt-4 h-40 w-full object-contain object-left" />
             </div>
-            <SpecTable className="min-w-0" caption={`Elanpro ${g.h} freezers`} columns={cols} rows={g.list.map((u) => row(u, g.k, cells(u)))} />
+            <div className="min-w-0">
+              <SpecTable caption={`Elanpro ${g.h} freezers`} columns={cols} rows={g.list.map((u) => row(u, g.k, cells(u)))} />
+              {g.more && <MoreSizes title="More models" list={g.more} />}
+            </div>
           </div>
         ))}
         <p id="combi" className="mt-8 max-w-3xl scroll-mt-24 text-[16px] leading-relaxed text-kd-body">
           <strong className="text-kd-ink">Need both at once?</strong> Elanpro's combi chests keep a freezer side and a cooler side:{" "}
           {COMBI.map((u, i) => (
             <span key={u.id}>{i > 0 && ", and "}{u.model} with {u.note?.replace(",", " and")} (<Price id={u.id} name={`Elanpro ${u.model} combi freezer`} className="text-[15px]" />)</span>
+          ))}. Also in the range:{" "}
+          {MORE_COMBI.map((u, i) => (
+            <span key={u.id}>{i > 0 && (i === MORE_COMBI.length - 1 ? " and " : ", ")}{u.model.replace(" combi", "")} (<Price id={u.id} name={`Elanpro ${u.model} freezer`} className="text-[15px]" />)</span>
           ))}.
         </p>
       </div>
@@ -241,7 +264,7 @@ const IceCream = () => (
   <section id="ice-cream" className="scroll-mt-20 py-12 md:py-24">
     <div className="container mx-auto px-4">
       <SectionHeading title="For ice cream parlours and carts" />
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {SCOOP.map((u) => (
           <figure key={u.id}>
             <img src={u.img} alt={`Elanpro ${u.model} ice cream display`} loading="lazy" className="h-52 w-full object-contain md:h-64" />
@@ -277,7 +300,7 @@ const IceCream = () => (
         <SpecTable className="min-w-0 self-center" caption="Freezers on wheels" columns={["Model", "Brand", "Litres", "Temperature", "Lids", "W × D × H, mm"]} rows={WHEELS.map((u) => ({ id: u.id, name: `${u.brand} ${u.model}`, head: u.brand === "Birla Aircon" ? `Birla ${u.litres} L` : u.model, cells: [u.brand, u.litres, u.temp, u.doors, mm(u.dims)] }))} />
       </div>
       <p className="mt-10 max-w-3xl text-[16px] leading-relaxed text-kd-body">
-        We also quote bakery display counters, under-counter fridges, prep tables, softy machines and dishwashers. For anything larger than a 1,500 litre cabinet, see <Link to="/products/cold-room" className="font-semibold text-kd-blue hover:underline">walk-in cold rooms</Link>.
+        Fitting out a kitchen, bakery or bar? See <Link to="/products/commercial-kitchen-refrigeration" className="font-semibold text-kd-blue hover:underline">commercial kitchen refrigeration</Link> for upright chillers, prep tables, ice machines and cake displays. For anything larger than a 1,500 litre cabinet, see <Link to="/products/cold-room" className="font-semibold text-kd-blue hover:underline">walk-in cold rooms</Link>.
       </p>
     </div>
   </section>

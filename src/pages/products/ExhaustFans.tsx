@@ -165,7 +165,7 @@ const Ducts = () => (
       <div>
         <h2 className="kd-display text-[clamp(1.75rem,3.4vw,2.5rem)] text-kd-ink">Ducts and fittings</h2>
         <p className="mt-3 text-[16px] leading-relaxed text-kd-body">A good fan on a crushed duct moves little air. We supply the whole run and can install it. For galvanised ducting to larger systems, see our <Link to="/products/ductable-ac" className="font-semibold text-kd-blue hover:underline">ductable AC page</Link>.</p>
-        <p className="mt-4 text-[16px] leading-relaxed text-kd-body">Need fresh air in an air-conditioned room? An <Link to="/products/ventilation-hrv#astberg" className="font-semibold text-kd-blue hover:underline">energy recovery ventilator</Link> wastes less cooling than an exhaust fan.</p>
+        <p className="mt-4 text-[16px] leading-relaxed text-kd-body">Need fresh air in an air-conditioned room? An <Link to="/products/ventilation-hrv#astberg" className="font-semibold text-kd-blue hover:underline">energy recovery ventilator</Link> wastes less cooling than an exhaust fan. Want the hall cooler as well? See <Link to="/products/industrial-cooling" className="font-semibold text-kd-blue hover:underline">industrial cooling</Link>.</p>
       </div>
       <DashList items={ACCESSORIES} className="mt-0 content-start sm:grid-cols-2 sm:gap-x-8" />
     </div>

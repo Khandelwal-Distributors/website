@@ -37,6 +37,8 @@ const FloorStandingAC = lazy(() => import("./pages/products/FloorStandingAC"));
 const WindowAC = lazy(() => import("./pages/products/WindowAC"));
 const PortableAC = lazy(() => import("./pages/products/PortableAC"));
 const WaterCooler = lazy(() => import("./pages/products/WaterCooler"));
+const IndustrialCooling = lazy(() => import("./pages/products/IndustrialCooling"));
+const KitchenRefrigeration = lazy(() => import("./pages/products/KitchenRefrigeration"));
 const AirCurtains = lazy(() => import("./pages/products/AirCurtains"));
 const ExhaustFans = lazy(() => import("./pages/products/ExhaustFans"));
 const AlkalineRO = lazy(() => import("./pages/products/AlkalineRO"));
@@ -108,6 +110,8 @@ const App = () => {
                     <Route path="/products/window-ac" element={<WindowAC />} />
                     <Route path="/products/portable-ac" element={<PortableAC />} />
                     <Route path="/products/water-cooler" element={<WaterCooler />} />
+                    <Route path="/products/industrial-cooling" element={<IndustrialCooling />} />
+                    <Route path="/products/commercial-kitchen-refrigeration" element={<KitchenRefrigeration />} />
                     <Route path="/products/air-curtains" element={<AirCurtains />} />
                     <Route path="/products/exhaust-fans" element={<ExhaustFans />} />
                     <Route path="/products/alkaline-ro" element={<AlkalineRO />} />

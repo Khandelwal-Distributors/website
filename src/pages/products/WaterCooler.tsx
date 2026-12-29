@@ -5,7 +5,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BlueprintPanel, DashList, SectionHeading, kdButton } from "@/components/kd";
 import { Crumbs, EnquirePanel, FaqSection, PageHead, Pill, Price, Slider, SpecTable } from "@/components/range";
-import { ATLANTIS, ATLANTIS_HOT, BIRLA_COLD, BIRLA_FILTERS, BIRLA_HOT, CLASSES, ELANPRO_ESS, USHA_COOLERS, USHA_DISPENSERS, WC_FAQS, WC_IMG, mm, pickCooler, type Form } from "@/data/water-coolers";
+import { ATLANTIS, ATLANTIS_HOT, BIRLA_COLD, BIRLA_FILTERS, BIRLA_HOT, BIRLA_LINES, BIRLA_PRICED, CLASSES, ELANPRO_ESS, ELANPRO_WC, USHA_COOLERS, USHA_DISPENSERS, WC_FAQS, WC_IMG, lineId, lineModel, mm, pickCooler, type Form } from "@/data/water-coolers";
+import { RATES } from "@/data/rates";
 import { WC_META, buildWaterCoolersJsonLd } from "@/seo/water-coolers";
 import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -72,7 +73,14 @@ const Hero = () => {
                   ? `Cools ${cold.cool} L/h and stores ${cold.store} L, with ${cold.taps} tap${cold.taps > 1 ? "s" : ""}.`
                   : `Cools ${unit.cool} L/h and heats ${"heat" in unit ? unit.heat : 0} L/h, with separate tanks.`}
               </p>
-              <Price id={unit.id} name={`${name} water cooler`} className="mt-3 inline-block text-[15px]" />
+              {cold ? (
+                <>
+                  <Price id={lineId(BIRLA_LINES[0], cold)} name={`${name} water cooler (${lineModel(BIRLA_LINES[0], cold)})`} className="mt-3 inline-block text-[17px]" />
+                  <p className="mt-0.5 text-[13px] text-kd-body">{count > 1 ? "Each, in" : "In"} full SS 304. <a href="#storage" className="font-semibold text-kd-blue hover:underline">Other versions cost less</a></p>
+                </>
+              ) : (
+                <Price id={unit.id} name={`${name} water cooler`} className="mt-3 inline-block text-[15px]" />
+              )}
             </div>
           </div>
           <p className="mt-3 text-[13px] text-kd-on-navy-muted">
@@ -121,7 +129,7 @@ const Compare = () => (
         </table>
       </div>
       <p className="mt-4 max-w-3xl text-[14px] text-kd-body">
-        One litre is five 200 ml glasses. Birla Aircon calls its largest model 225/400 and rates it at 200 L/h.
+        One litre is five 200 ml glasses.
       </p>
     </div>
   </section>
@@ -132,7 +140,7 @@ const Compare = () => (
 const Storage = () => (
   <section id="storage" className="scroll-mt-20 border-t border-kd-ink/10 py-12 md:py-24">
     <div className="container mx-auto px-4">
-      <SectionHeading title="Birla Aircon storage coolers" lead="SS 304 tank, copper refrigeration, brass taps and a mesh that keeps rats off the wiring. ISI marked, in full stainless steel or with coated sheet sides." />
+      <SectionHeading title="Birla Aircon storage coolers" lead="ISI marked, with copper refrigeration, brass taps and a mesh that keeps rats off the wiring. Choose the size, then the steel." />
       <div className="mb-10 grid grid-cols-3 items-end gap-4 md:max-w-4xl md:gap-10">
         {[
           { img: "single", text: "One tap: up to 200 glasses an hour" },
@@ -145,7 +153,39 @@ const Storage = () => (
           </figure>
         ))}
       </div>
+      <div className="relative overflow-x-auto">
+        <table className="w-full min-w-[680px] text-left text-[15px] tabular-nums">
+          <caption className="sr-only">Birla Aircon and Beeco water cooler prices including GST</caption>
+          <thead>
+            <tr className="align-bottom text-kd-ink">
+              <td />
+              {[["Birla Aircon, SS 304", "2-year warranty"], ["Beeco, SS 202", "1-year warranty"]].map(([a, b]) => (
+                <th key={a} scope="colgroup" colSpan={2} className="pb-2 pr-4"><span className="block font-display text-lg font-extrabold">{a}</span><span className="block text-[13px] font-normal text-kd-body">{b}</span></th>
+              ))}
+            </tr>
+            <tr className="border-b-2 border-kd-ink text-[13px] text-kd-ink/60">
+              <th scope="col" className="sticky left-0 bg-white py-2 pr-4 font-normal">Cools / stores</th>
+              {BIRLA_LINES.map((l) => <th key={l.code} scope="col" className="py-2 pr-4 font-normal">{l.body} body</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {BIRLA_PRICED.map((b) => (
+              <tr key={b.id} className="border-b border-kd-ink/10">
+                <th scope="row" className="sticky left-0 whitespace-nowrap bg-white py-3 pr-4 font-display text-lg font-bold text-kd-ink">{b.label}</th>
+                {BIRLA_LINES.map((l) => (
+                  <td key={l.code} className="py-3 pr-4">
+                    <a href={whatsappLink(`Hi, I'd like to order the ${l.brand} ${b.label} water cooler (${lineModel(l, b)}).`)} target="_blank" rel="noopener noreferrer" className="font-semibold text-kd-blue hover:underline">₹{fmt(RATES[lineId(l, b)])}</a>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mb-12 mt-4 max-w-3xl text-[14px] text-kd-body">Prices include GST. A part steel body has coated sheet sides. Tap a price to order it on WhatsApp. For the 15/30, ask us.</p>
+      <h3 className="mb-3 font-display text-2xl font-extrabold text-kd-ink">Sizes and power</h3>
       <SpecTable
+        price={false}
         caption="Birla Aircon cold water coolers"
         columns={["Model", "Cools", "Stores", "Glasses an hour", "Taps", "Power", "W × D × H, mm", "Weight"]}
         rows={BIRLA_COLD.map((b) => ({ id: b.id, name: `Birla Aircon ${b.label} water cooler`, head: b.label, cells: [`${b.cool} L/h`, `${b.store} L`, fmt(b.glasses), b.taps, `${fmt(b.watts)} W`, mm(b.dims), `${b.kg} kg`] }))}
@@ -186,8 +226,11 @@ const UshaElanpro = () => (
         />
       </div>
       <div id="elanpro-ess" className="min-w-0 scroll-mt-24">
-        <h2 className="kd-display text-[clamp(1.75rem,3.4vw,2.5rem)] text-kd-ink">Elanpro ESS coolers</h2>
-        <p className="mt-3 text-[16px] leading-relaxed text-kd-body">SS 304 inside and out, ISI marked, and slimmer than Birla's: the 40/80 is 555 mm wide against 640.</p>
+        <h2 id="elanpro-wc" className="kd-display scroll-mt-24 text-[clamp(1.75rem,3.4vw,2.5rem)] text-kd-ink">Elanpro storage coolers</h2>
+        <p className="mt-3 text-[16px] leading-relaxed text-kd-body">The WC series is BIS marked. A WC 4080 cools 40 L/h and stores 80 L.</p>
+        <SpecTable className="mt-6" caption="Elanpro WC storage water coolers" columns={["Model", "Cools", "Stores"]} rows={ELANPRO_WC.map((e) => ({ id: e.id, name: `Elanpro ${e.model} water cooler`, head: e.model, cells: [`${e.cool} L/h`, `${e.store} L`] }))} />
+        <h3 className="mt-10 font-display text-2xl font-extrabold text-kd-ink">ESS series</h3>
+        <p className="mt-2 text-[16px] leading-relaxed text-kd-body">SS 304 inside and out, ISI marked, and slimmer than Birla's: the 40/80 is 555 mm wide against 640.</p>
         <SpecTable
           className="mt-6"
           caption="Elanpro ESS storage water coolers"

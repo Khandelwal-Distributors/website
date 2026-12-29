@@ -8,7 +8,7 @@ const path = "/products/water-cooler";
 export const WC_META = {
   path,
   title: "Water Coolers & Dispensers in Bareilly | Birla, Usha",
-  description: "Water coolers from 15 to 200 L/h and hot, normal and cold dispensers in Bareilly: Birla Aircon, Usha, Elanpro and Atlantis. Size yours by glasses per hour.",
+  description: "Water cooler prices in Bareilly with GST: Birla Aircon and Beeco from 20 to 200 L/h, plus Usha, Elanpro and Atlantis dispensers. Find your size.",
   image: `${WC_IMG}/birla-double.webp`,
   ogImage: "/og/water-cooler.jpg",
 };

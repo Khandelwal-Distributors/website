@@ -1,7 +1,9 @@
 // Deep freezers, visi coolers and retail refrigeration for /products/deep-freezers.
+// Prices are in src/data/rates.ts. The models in MORE_* are on Elanpro's October 2026 list without measurements.
 // Sources: elanpro.net retail products + "Retail-Catalogue-2025.pdf"; "Birla Aircon Brochure .pdf" pp. 22-31.
 // Figures as printed. Left out: the Birla BAVC1000 sizes, whose printed dimensions contradict the photos.
 // Elanpro publishes one photo for some neighbouring sizes; `img` points to that same photo.
+import { RATES } from "@/data/rates";
 import type { RangeGroup, RangeItem } from "@/lib/range";
 
 export const FZ_IMG = "/img/freezers";
@@ -111,6 +113,7 @@ export const UPRIGHT: Unit[] = [
 ];
 
 export const SCOOP: Unit[] = [
+  el("SD 59 H", 40, [670, 735, 360], "sd-59-h", { note: "Buffet freezer, 3 pans, −16 to −18 °C" }),
   el("SD 51 C", 50, [550, 533, 660], "sd-51-c", { watts: 197, note: "Countertop display, −18 to −20 °C" }),
   el("SD 415 S2", 400, [1350, 838, 1270], "sd-415-s2", { note: "9 pans" }),
   el("SD 575 S2", 535, [1720, 838, 1270], "sd-575-s2", { note: "12 pans" }),
@@ -151,6 +154,16 @@ export const KINDS: { name: string; href: string; range: [number, number]; goods
   { name: "Glycol freezer", href: "#glycol", range: [-36, -18], goods: ["Ice cream", "Frozen food and meat"], img: "birla-gly-600" },
 ];
 
+/* ── Priced models without published measurements ── */
+
+export interface More { id: string; model: string; type: string }
+const more = (type: string, ...models: string[]): More[] => models.map((model) => ({ id: id("elanpro", model), model, type }));
+
+export const MORE_VISI = [...more("Single glass door visi cooler", "ECG 335", "ECG 435", "ECG 535"), ...more("Double glass door visi cooler", "ECG 735", "ECG 1035")];
+export const MORE_CURVED = more("Curved glass chest freezer", "EKG 325", "EKG 425", "EKG 525");
+export const MORE_HARD = [...more("Single door chest freezer", "EF 125SD", "EF 225SD"), ...more("Double door chest freezer", "EF 315DD", "EF 325DD", "EF 325DD SS", "EF 425DD", "EF 525DD", "EF 525DD SS", "EF 625DD", "EF 335DDG", "EF 435DDG", "EF 535DDG")];
+export const MORE_COMBI = more("Double door combi freezer and cooler", "EF 315 combi", "EF 415 combi", "EF 515 combi");
+
 export const mm = (d?: [number, number, number]) => (d ? d.join(" × ") : "On request");
 
 /* ── Structured data ──────────────────────────────────────────────────────── */
@@ -167,6 +180,10 @@ const item = (kind: string, temp: string) => (u: Unit & { temp?: string }): Rang
 
 const group = (gid: string, name: string, category: string, kind: string, temp: string, description: string, units: (Unit & { temp?: string })[]): RangeGroup => ({ id: gid, name, category, description, items: units.map(item(kind, temp)) });
 
+const moreGroup = (gid: string, name: string, category: string, description: string, list: More[]): RangeGroup => ({
+  id: gid, name, category, description, items: list.map((u) => ({ id: u.id, brand: "Elanpro", model: u.model, name: `Elanpro ${u.model.replace(" combi", "")} ${u.type.toLowerCase()}`, size: u.model, specs: [["Type", u.type]] })),
+});
+
 export const FZ_GROUPS: RangeGroup[] = [
   group("visi", "Elanpro ECG visi coolers", "Visi Cooler", "visi cooler", "2 to 10 °C", "Glass-door display coolers from 200 to 1,500 litres, tested for a 40 °C room.", VISI),
   group("visi-birla", "Birla Aircon visi coolers", "Visi Cooler", "visi cooler", "Chiller", "Glass-door visi coolers from 200 to 1,000 litres, with or without a branding canopy.", VISI_BIRLA),
@@ -178,12 +195,17 @@ export const FZ_GROUPS: RangeGroup[] = [
   group("glycol", "Birla Aircon glycol deep freezers", "Deep Freezer", "deep freezer", "−18 to −36 °C", "Glycol freezers that hold their cold through long power cuts, 400 and 600 litres.", GLYCOL),
   group("visi-freezers", "Elanpro EFGV visi freezers", "Display Freezer", "glass door visi freezer", "−16 to −20 °C", "Upright frost-free glass-door freezers from 144 to 1,500 litres.", UPRIGHT),
   group("ice-cream", "Elanpro ice cream displays", "Display Freezer", "ice cream display freezer", "−16 to −22 °C", "Scooping parlours and a countertop display freezer.", SCOOP),
+  moreGroup("more-visi", "More Elanpro ECG visi coolers", "Visi Cooler", "Single and double glass door visi coolers.", MORE_VISI),
+  moreGroup("more-chest", "More Elanpro chest freezers", "Deep Freezer", "Hard top, curved glass and combi chest freezers.", [...MORE_HARD, ...MORE_CURVED, ...MORE_COMBI]),
   group("wheels", "Freezers on wheels", "Mobile Freezer", "freezer on wheels", "−18 to −30 °C", "Mobile freezers for ice cream carts and events.", WHEELS),
 ];
 
 export const UNIT_COUNT = FZ_GROUPS.reduce((n, g) => n + g.items.length, 0);
 
+const price = (model: string) => `₹${RATES[id("elanpro", model)].toLocaleString("en-IN")}`;
+
 export const FZ_FAQS = [
+  { q: "How much does a deep freezer or visi cooler cost?", a: `Our Elanpro prices, with GST: a single door chest freezer starts at ${price("EF 125SD")}, the 283 litre hard top is ${price("EF 305 GDD")} and the 363 litre glass top is ${price("EKG 405 AG")}. Visi coolers start at ${price("ECG 105")} for the 102 litre countertop model, and the 400 litre ECG 405 is ${price("ECG 405")}.` },
   { q: "What is the difference between a deep freezer and a visi cooler?", a: "A visi cooler keeps food and drinks cold at about 2 to 10 °C behind a glass door, so customers can see them. A deep freezer holds −18 °C or colder and keeps ice cream, meat and frozen food solid." },
   { q: "What is a glycol freezer?", a: "Its walls hold a glycol solution that freezes while the power is on and then keeps the box cold when it goes off. That helps ice cream and frozen food through long power cuts. How long it lasts depends on the load, the room and how often you open it." },
   { q: "Which freezer is best for an ice cream shop?", a: "Use a glass top freezer where customers choose packed cups and bars. The curved glass models show more from a distance. For loose scoops, use a scooping parlour with 9 or 12 pans. Keep the reserve stock in a hard top freezer, which uses less power." },

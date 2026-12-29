@@ -8,7 +8,7 @@ const path = "/products/deep-freezers";
 export const FZ_META = {
   path,
   title: "Deep Freezers & Visi Coolers in Bareilly | Elanpro",
-  description: "Deep freezers, glycol freezers, visi coolers and ice cream displays in Bareilly from Elanpro and Birla Aircon, 9 to 1,500 litres. Compare running cost.",
+  description: "Deep freezers, glycol freezers, visi coolers and ice cream displays in Bareilly from Elanpro and Birla Aircon. See Elanpro prices with GST and running cost.",
   image: `${FZ_IMG}/elanpro-ekg-505-ag.webp`,
   ogImage: "/og/deep-freezer.jpg",
 };

@@ -1,7 +1,9 @@
 // Water coolers and dispensers for /products/water-cooler.
 // Sources: "Birla Aircon Brochure .pdf" pp. 2-19 and 26-27; Atlantis (Vending Updates India) brochure "atlantis.pdf";
 // Elanpro "Water-Coolers-Catalogue.pdf"; Usha model list from our Usha price list, user ranges from ushawatersolutions.com.
-// Figures are as printed by each maker. No prices: they go in src/data/rates.ts when set.
+// Figures are as printed by each maker. Prices are in src/data/rates.ts.
+// The Birla Aircon and Beeco versions, taps and warranty are from the makers' lists of 15 November 2026.
+import { RATES } from "@/data/rates";
 import type { RangeGroup } from "@/lib/range";
 
 export const WC_IMG = "/img/water-coolers";
@@ -40,8 +42,20 @@ export const BIRLA_COLD: BirlaCooler[] = [
   bc("80/120", [730, 580, 1210], 120, 80, 950, 400, 2, 70),
   bc("150/150", [730, 550, 1330], 150, 150, 1550, 750, 2, 99),
   bc("150/300", [970, 705, 1310], 300, 150, 1550, 750, 4, 125),
-  bc("225/400", [970, 705, 1570], 400, 200, 2200, 1000, 4, 130),
+  bc("200/400", [970, 705, 1570], 400, 200, 2200, 1000, 4, 130),
 ];
+
+/** Each size in the four versions sold today. 15/30 is not on the current list. */
+export const BIRLA_LINES = [
+  { code: "bafss", brand: "Birla Aircon", steel: "SS 304", body: "Full steel", years: 2 },
+  { code: "bapss", brand: "Birla Aircon", steel: "SS 304", body: "Part steel", years: 2 },
+  { code: "befss", brand: "Beeco", steel: "SS 202", body: "Full steel", years: 1 },
+  { code: "bepss", brand: "Beeco", steel: "SS 202", body: "Part steel", years: 1 },
+] as const;
+export type BirlaLine = (typeof BIRLA_LINES)[number];
+export const lineId = (l: BirlaLine, b: BirlaCooler) => `birla-${l.code}-${b.label.replace("/", "")}`;
+export const lineModel = (l: BirlaLine, b: BirlaCooler) => `${l.code.toUpperCase()}-${b.label.replace("/", "")}`;
+export const BIRLA_PRICED = BIRLA_COLD.filter((b) => RATES[lineId(BIRLA_LINES[0], b)]);
 
 export interface BirlaHot {
   id: string;
@@ -92,6 +106,9 @@ export const ELANPRO_ESS: EssCooler[] = [
   es("150/150", 2, [740, 595, 1250], 1550, 75),
 ];
 
+/** Elanpro WC series, BIS marked. The code is cooling L/h then storage L. */
+export const ELANPRO_WC = ([[20, 20], [20, 40], [40, 40], [40, 80], [60, 80], [60, 120], [150, 150]] as const).map(([cool, store]) => ({ id: `elanpro-wc-${cool}${store}`, model: `WC ${cool}${store}`, label: `${cool}/${store}`, cool, store }));
+
 /** Usha storage coolers. The code is cooling L/h then storage L; body SS = stainless, SP = part steel; nc = normal and cold taps. */
 export const USHA_COOLERS: { code: string; cool: number; store: number; bodies: string; nc?: boolean; note?: string }[] = [
   { code: "1540", cool: 15, store: 40, bodies: "SS, SP", nc: true },
@@ -118,7 +135,7 @@ export const CLASSES = [15, 20, 30, 40, 60, 80, 150, 200].map((cool) => ({
   glasses: cool * 5,
   birla: BIRLA_COLD.filter((b) => b.cool === cool).map((b) => b.label),
   usha: USHA_COOLERS.filter((u) => u.cool === cool).map((u) => u.code),
-  elanpro: ELANPRO_ESS.filter((e) => e.cool === cool).map((e) => e.label),
+  elanpro: [...new Set([...ELANPRO_WC, ...ELANPRO_ESS].filter((e) => e.cool === cool).map((e) => e.label))],
 }));
 
 export type Form = "Floor standing" | "Cooling cabinet" | "Table top";
@@ -189,7 +206,7 @@ export const pickCooler = (glasses: number, hot: boolean): { unit: BirlaCooler |
   }
   const max = BIRLA_COLD[BIRLA_COLD.length - 1];
   // Among equal cooling rates, take the one that stores at least half the hour's water.
-  const able = BIRLA_COLD.filter((b) => b.glasses >= glasses);
+  const able = BIRLA_PRICED.filter((b) => b.glasses >= glasses);
   if (!able.length) return { unit: max, count: Math.ceil(glasses / max.glasses) };
   const rate = able[0].glasses;
   const same = able.filter((b) => b.glasses === rate);
@@ -198,14 +215,26 @@ export const pickCooler = (glasses: number, hot: boolean): { unit: BirlaCooler |
 
 const mm = (d: [number, number, number]) => d.join(" × ");
 
+const lineItems = (brand: BirlaLine["brand"]): RangeGroup["items"] =>
+  BIRLA_LINES.filter((l) => l.brand === brand).flatMap((l) =>
+    BIRLA_PRICED.map((b) => ({
+      id: lineId(l, b), brand, model: lineModel(l, b), name: `${brand} ${b.label} water cooler, ${l.body.toLowerCase()} body`, size: `${b.cool} L/h cooling, ${b.store} L storage`,
+      // Measurements and photos are of the Birla Aircon models.
+      ...(brand === "Birla Aircon" ? { img: b.img, dims: b.dims, kg: b.kg } : {}),
+      specs: [["Steel", l.steel], ["Body", l.body], ["Taps", b.taps], ["Warranty", `${l.years * 12} months`]] as [string, string | number][],
+    })),
+  );
+
 export const WC_GROUPS: RangeGroup[] = [
   {
-    id: "storage", name: "Birla Aircon stainless steel water coolers", category: "Water Cooler",
-    description: "ISI-marked storage water coolers with SS 304 tanks, from 15 to 200 litres of cooling an hour.",
-    items: BIRLA_COLD.map((b) => ({
-      id: b.id, brand: "Birla Aircon", model: b.label, name: `Birla Aircon ${b.label} water cooler`, img: b.img, size: `${b.cool} L/h cooling, ${b.store} L storage`, dims: b.dims, kg: b.kg,
-      specs: [["Glasses per hour", b.glasses], ["Taps", b.taps], ["Power", `${b.watts} W`], ["Tank", "SS 304"]],
-    })),
+    id: "storage", name: "Birla Aircon SS 304 water coolers", category: "Water Cooler",
+    description: "ISI-marked SS 304 storage water coolers with a 2-year warranty, from 20 to 200 litres of cooling an hour, with a full or part stainless steel body.",
+    items: lineItems("Birla Aircon"),
+  },
+  {
+    id: "beeco", name: "Beeco SS 202 water coolers", category: "Water Cooler",
+    description: "ISI-marked SS 202 storage water coolers by Birla Aircon with a 1-year warranty, from 20 to 200 litres of cooling an hour.",
+    items: lineItems("Beeco"),
   },
   {
     id: "hot-cold", name: "Birla Aircon hot and cold water coolers", category: "Water Cooler",
@@ -214,6 +243,10 @@ export const WC_GROUPS: RangeGroup[] = [
       id: b.id, brand: "Birla Aircon", model: b.label, name: `Birla Aircon ${b.label} hot and cold water cooler`, img: `${WC_IMG}/birla-hotcold.webp`, size: `${b.hotTank} L hot, ${b.coldTank} L cold`, dims: b.dims,
       specs: [["Cooling", `${b.cool} L/h`], ["Heating", `${b.heat} L/h`], ["Power", `${b.watts} W`]],
     })),
+  },
+  {
+    id: "elanpro-wc", name: "Elanpro WC water coolers", category: "Water Cooler", description: "BIS-marked storage water coolers from 20 to 150 litres an hour.",
+    items: ELANPRO_WC.map((e) => ({ id: e.id, brand: "Elanpro", model: e.model, name: `Elanpro ${e.model} water cooler`, size: `${e.cool} L/h cooling, ${e.store} L storage`, specs: [["Mark", "BIS"]] as [string, string][] })),
   },
   {
     id: "elanpro-ess", name: "Elanpro ESS water coolers", category: "Water Cooler", description: "ISI-marked SS 304 storage water coolers from 15 to 150 litres an hour.",
@@ -235,7 +268,12 @@ export const WC_GROUPS: RangeGroup[] = [
 
 export { mm };
 
+const price = (l: BirlaLine, label: string) => `₹${RATES[lineId(l, BIRLA_COLD.find((b) => b.label === label)!)].toLocaleString("en-IN")}`;
+const [FULL, PART, , BEECO_PART] = BIRLA_LINES;
+
 export const WC_FAQS = [
+  { q: "What is the price of a water cooler in Bareilly?", a: `With GST, our Birla Aircon prices run from ${price(PART, "20/10")} for a 20/10 to ${price(FULL, "200/400")} for a 200/400 in full SS 304. The popular 40/80 is ${price(FULL, "40/80")} in full SS 304, ${price(PART, "40/80")} in part steel, and ${price(BEECO_PART, "40/80")} as a Beeco SS 202 with part steel body.` },
+  { q: "What is the difference between Birla Aircon and Beeco?", a: "Both are ISI marked with copper refrigeration, in the same sizes. Birla Aircon coolers are SS 304 with a 24-month warranty. Beeco is Birla Aircon's lower-priced line in SS 202 with a 12-month warranty. SS 304 resists rust better, so choose it for hard water or a cooler kept outdoors." },
   { q: "What does 40/80 mean on a water cooler?", a: "The first number is how many litres it cools in an hour and the second is how many litres its tank holds. A 40/80 cools 40 L/h and stores 80 L. The larger tank helps when everyone drinks at once, such as a school break." },
   { q: "What size water cooler does a school need?", a: "Count the glasses poured in the busiest hour. 300 students drinking one 200 ml glass each at break is 60 L, which is a 60 L/h cooler with an 80 or 120 L tank. Two smaller coolers on different floors often work better than one large one, because the queue is shorter." },
   { q: "Water cooler or water dispenser?", a: "A dispenser takes a 20 litre bottle and suits a home or an office of up to about 20 people. A storage cooler is plumbed to your water line and suits schools, factories, hospitals and shops, where people fill glasses all day." },

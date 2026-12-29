@@ -12,7 +12,7 @@ const VISUALS: Record<Discipline["id"], { image: string; alt: string; text: stri
   cooling: {
     image: vrv,
     alt: "Daikin VRV outdoor units installed on site",
-    text: "VRV / VRF, water- and air-cooled chillers, concealed ductables, cassettes, towers and splits.",
+    text: "VRV / VRF, water- and air-cooled chillers, concealed ductables, cassettes, towers, splits and industrial cooling for factories.",
   },
   heating: {
     image: heatPump,
@@ -27,7 +27,7 @@ const VISUALS: Record<Discipline["id"], { image: string; alt: string; text: stri
   "cold-water": {
     image: coldRoom,
     alt: "Walk-in cold room with steel panels",
-    text: "Walk-in cold rooms, deep freezers, visi coolers, water coolers, dispensers, RO plants and pumps.",
+    text: "Walk-in cold rooms, deep freezers, visi coolers, commercial kitchen refrigeration, water coolers, dispensers, RO plants and pumps.",
   },
 };
 

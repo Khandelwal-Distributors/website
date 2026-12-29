@@ -32,6 +32,7 @@ export const DISCIPLINES: Discipline[] = [
       { name: "Split AC", path: "/products/split-ac" },
       { name: "Window AC", path: "/products/window-ac" },
       { name: "Portable AC", path: "/products/portable-ac" },
+      { name: "Industrial Cooling", path: "/products/industrial-cooling" },
       { name: "Stabilizers", path: "/products/stabilizers" },
     ],
   },
@@ -71,6 +72,7 @@ export const DISCIPLINES: Discipline[] = [
     categories: [
       { name: "Cold Rooms", path: "/products/cold-room" },
       { name: "Deep Freezers & Visi Coolers", path: "/products/deep-freezers" },
+      { name: "Commercial Kitchen Refrigeration", path: "/products/commercial-kitchen-refrigeration" },
       { name: "Central Cold Water & RO", path: "/products/central-cold-water-ro" },
       { name: "Water Coolers & Dispensers", path: "/products/water-cooler" },
       { name: "Alkaline RO", path: "/products/alkaline-ro" },
