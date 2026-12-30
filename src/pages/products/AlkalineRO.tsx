@@ -151,7 +151,7 @@ const AlkalineRO = () => {
               Multi-stage RO+UV+Alkaline technology for pure, healthy, mineral-rich water.
             </p>
             <div className="flex flex-wrap gap-4">
-              <Button variant="cta" size="lg" onClick={() => window.open('tel:+919897595000', '_self')}>
+              <Button variant="cta" size="lg" onClick={() => window.open('tel:+918035088873', '_self')}>
                 <Phone className="h-5 w-5" />
                 Get Best Price Quote
               </Button>
@@ -290,7 +290,7 @@ const AlkalineRO = () => {
                         </div>
                       ))}
                     </div>
-                    <Button className="w-full" onClick={() => window.open('tel:+919897595000', '_self')}>
+                    <Button className="w-full" onClick={() => window.open('tel:+918035088873', '_self')}>
                       <Phone className="h-4 w-4" />
                       Get Quote
                     </Button>
@@ -356,7 +356,7 @@ const AlkalineRO = () => {
                 regular maintenance, and 24/7 service support for healthy water systems.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button variant="secondary" size="lg" onClick={() => window.open('tel:+919897595000', '_self')}>
+                <Button variant="secondary" size="lg" onClick={() => window.open('tel:+918035088873', '_self')}>
                   <Phone className="h-5 w-5" />
                   Get Best Price Quote
                 </Button>

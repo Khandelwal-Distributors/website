@@ -247,7 +247,7 @@ function renderProjectsBody({ FEATURED, SECTORS, formatCapacity }, dbProjects) {
 <section><h2>Featured projects</h2><ul>${FEATURED.map(card).join('')}</ul></section>
 ${sectors}
 ${recent}
-<p>Discuss your project: <a href="tel:+919897595000">+91 98975 95000</a> · Free site visit: <a href="tel:+917017497935">+91 70174 97935</a></p>
+<p>Discuss your project: <a href="tel:+918035088873">+91 80350 88873</a> · Free site visit: <a href="tel:+917017497935">+91 70174 97935</a></p>
 </main>`;
 }
 

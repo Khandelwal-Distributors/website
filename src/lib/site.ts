@@ -5,7 +5,7 @@ export const SITE = {
   name: "Khandelwal Distributors",
   tagline: "End to end HVAC solutions",
   /** Projects & VRV sales: main number. */
-  phone: { display: "+91 98975 95000", tel: "+919897595000" },
+  phone: { display: "+91 80350 88873", tel: "+918035088873" },
   /** Projects & VRV sales: second line; the brochure's free-site-visit number. */
   phoneAlt: { display: "+91 70174 97935", tel: "+917017497935" },
   /** Service, AMC & repairs. */
